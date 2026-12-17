@@ -1,6 +1,9 @@
 /* ZINDIEN — vitrine Site Immersif. Seul window.SITE_CONTENT est à modifier.
    Les images sont locales, dans images/ (voir les noms ci-dessous). */
 
+// lien du globe : relatif sur GitHub (marche quel que soit le nom du compte), lien claude.ai sinon
+const ZGLOBE = /claudeusercontent\.com$/.test(location.hostname) ? "https://claude.ai/artifact/JFt5dYDdXV4zNJV4sscaJ6" : "globe.html";
+
 window.SITE_CONTENT = {
 
   brand: {
@@ -11,7 +14,7 @@ window.SITE_CONTENT = {
     copyright: '© 2026 — LE MOULE, GUADELOUPE',
     signature: 'FAIT EN GUADELOUPE',
     socials: [
-      { label: 'OUVRIR LE GLOBE ↗', url: 'https://bharim971.github.io/zindien/globe.html' }
+      { label: 'OUVRIR LE GLOBE ↗', url: ZGLOBE }
     ]
   },
 
@@ -505,7 +508,7 @@ window.SITE_I18N = {
    Le lien « GLOBE » du menu et le bouton du processus ouvrent le globe
    au lieu de défiler dans la page. */
 (() => {
-  const GLOBE = 'https://bharim971.github.io/zindien/globe.html';
+  const GLOBE = ZGLOBE;
   ['.dock-link[href="#explorer"]', '#stepsCtaLink'].forEach((sel) => {
     const a = document.querySelector(sel);
     if (!a) return;
