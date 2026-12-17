@@ -5,13 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZINDIEN</title>
+<meta name="claude:search" content="Globe interactif sur la diaspora indienne dans le monde. On fait tourner la Terre, on touche un pays et une fiche s'ouvre sur des thèmes illustrés de photos et de vidéos : histoire, récits, religion, cuisine, fêtes, chiffres et sources. Couleurs de Holi, en français, anglais, tamoul et hindi.">
 <meta name="description" content="ZINDIEN, les Indiens du monde : faites tourner la Terre, touchez un pays et découvrez ses temples, ses fêtes, sa cuisine et son histoire indienne.">
 <meta property="og:title" content="ZINDIEN, les Indiens du monde">
 <meta property="og:description" content="Faites tourner la Terre, touchez un pays et découvrez ses temples, ses fêtes, sa cuisine et son histoire indienne.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ff8a00'/%3E%3Cpath d='M7 24h26l-4 6H11z' fill='%23fff'/%3E%3Cpath d='M20 8v15M20 9l9 12h-9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arima:wght@500;700&family=Hind+Madurai:wght@400;500;600;700&family=Mukta:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE  festive, warm and human, like a Holi afternoon; still careful with facts
    IDEA   a toy globe in Holi colours: you spin the Earth, tap a country, and a card opens on themed tiles like a rangoli
@@ -19,7 +20,7 @@
    COLOUR  cream ground with drifting saffron, rani pink, peacock and violet clouds; each country takes its own palette
    TYPE    Rozha One (Devanagari-born display) + Mukta (text)
    LAYOUT  one screen: globe, top bar, dock; country card slides up (phone) or in from the right (tablet, laptop) */
-:root{color-scheme:light;--ink:#2b1d2e;--mut:#6d5f6e;--cream:#fff8ef;--line:#f0e2d3;--saf:#ff8a00;--rani:#e4007c;--pea:#00a3a3;--vio:#8e44ad;--gold:#ffb627}
+:root{color-scheme:light;--ink:#2b1d2e;--mut:#6d5f6e;--cream:#fff8ef;--line:#f0e2d3;--saf:#ff8a00;--rani:#e4007c;--pea:#00a3a3;--vio:#c2571a;--gold:#ffb627}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -28,14 +29,14 @@ h1,h2,h3{font-family:"Rozha One","Noto Sans Tamil",Georgia,serif;font-weight:400
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rani);outline-offset:2px}
-#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse 120% 90% at 50% 45%,#1b1546 0%,#0b0a26 42%,#04030d 100%)}
+#app{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse 120% 90% at 50% 45%,#12244a 0%,#08142c 42%,#04030d 100%)}
 .cloud{mix-blend-mode:screen;opacity:.5}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cloud{position:absolute;border-radius:50%;pointer-events:none}
 .cl1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(255,153,51,.5),rgba(255,153,51,0) 65%)}
 .cl2{width:60vmax;height:60vmax;right:-22vmax;top:-12vmax;background:radial-gradient(circle,rgba(228,0,124,.32),rgba(228,0,124,0) 65%)}
 .cl3{width:65vmax;height:65vmax;left:-15vmax;bottom:-35vmax;background:radial-gradient(circle,rgba(0,163,163,.32),rgba(0,163,163,0) 65%)}
-.cl4{width:50vmax;height:50vmax;right:-10vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(142,68,173,.28),rgba(142,68,173,0) 65%)}
+.cl4{width:50vmax;height:50vmax;right:-10vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(36,48,110,.28),rgba(36,48,110,0) 65%)}
 .cl5{width:40vmax;height:40vmax;left:35vw;top:30vh;background:radial-gradient(circle,rgba(255,182,39,.28),rgba(255,182,39,0) 65%)}
 @media(prefers-reduced-motion:no-preference){.cl1{animation:dr1 26s ease-in-out infinite alternate}.cl2{animation:dr2 32s ease-in-out infinite alternate}.cl3{animation:dr1 38s ease-in-out infinite alternate-reverse}.cl4{animation:dr2 29s ease-in-out infinite alternate-reverse}.cl5{animation:dr1 44s ease-in-out infinite alternate}}
 @keyframes dr1{to{transform:translate(8vw,6vh) scale(1.08)}}
@@ -45,23 +46,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #globe canvas{display:block;outline:none}
 .top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(2.5vw,12px);pointer-events:none}
 .top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 6px 20px rgba(120,40,90,.12)}
+.brand{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 16px 6px 6px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .brand svg{width:40px;height:40px;flex:none}
 .brand b{font-family:"Rozha One",serif;font-weight:400;font-size:24px;line-height:1;display:block}
 .brand span{font-size:13px;color:var(--mut);display:block;line-height:1.1}
 .tbtns{display:flex;gap:8px;align-items:center}
-.pillb{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(120,40,90,.12);font-weight:700;transition:transform .15s}
+.pillb{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.12);font-weight:700;transition:transform .15s}
 .pillb:hover{transform:translateY(-2px)}
 .pillb svg{width:20px;height:20px}
 .round{width:46px;padding:0;justify-content:center}
-.lang{display:flex;height:46px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(120,40,90,.12)}
+.lang{display:flex;height:46px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .lang button{border:0;background:none;padding:0 12px;font-weight:800;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--rani);color:#fff}
-.hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.88);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(120,40,90,.12);white-space:nowrap;transition:opacity .5s;pointer-events:none}
+.hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;background:rgba(255,255,255,.88);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.12);white-space:nowrap;transition:opacity .5s;pointer-events:none}
 .hint.off{opacity:0}
-@media(prefers-reduced-motion:no-preference){.hint:not(.off){animation:breathe 2.6s ease-in-out infinite}}
+
 @keyframes breathe{50%{transform:translateX(-50%) translateY(-4px)}}
-.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(120,40,90,.18);transition:opacity .3s,transform .3s;max-width:calc(100vw - 20px)}
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #fff;border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:opacity .3s,transform .3s;max-width:calc(100vw - 20px)}
 .dock.hide{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
 .tourb{border:0;border-radius:999px;height:46px;padding:0 16px;background:linear-gradient(135deg,var(--saf),var(--rani));color:#fff;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .tourb svg{width:16px;height:16px}
@@ -69,17 +70,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .rsel button{width:40px;height:40px;border-radius:50%;border:0;background:#fff3e6;font-size:22px;line-height:1;font-weight:800;flex:none}
 .rsel span{font-weight:700;font-size:14.5px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:13em;text-align:center}
 .rsel i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.glg{position:absolute;left:max(2.5vw,12px);top:50%;transform:translateY(-50%);z-index:5;background:rgba(255,255,255,.9);border-radius:14px;padding:9px 12px;font-size:12px;line-height:1.3;color:#2b1d2e;box-shadow:0 6px 20px rgba(120,40,90,.12);pointer-events:none;max-width:160px}
+.glg{position:absolute;left:max(2.5vw,12px);top:50%;transform:translateY(-50%);z-index:5;background:rgba(255,255,255,.9);border-radius:14px;padding:9px 12px;font-size:12px;line-height:1.3;color:#2b1d2e;box-shadow:0 6px 20px rgba(0,0,0,.12);pointer-events:none;max-width:160px}
 .glg b{display:block;font-size:12.5px;margin-bottom:4px}.glg span{display:flex;align-items:center;gap:7px;margin-top:3px}.glg i{display:inline-block;border-radius:50%;flex:none;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12)}.glg small{display:block;margin-top:6px;opacity:.75;font-size:11px}
 @media (max-width:520px){.glg{top:auto;bottom:150px;transform:none;left:10px;padding:7px 9px;font-size:11px}.glg small{display:none}}
 .zoom{position:absolute;right:max(2.5vw,12px);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:8px;transition:right .45s}
-.zoom button{width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.85);font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(120,40,90,.14)}
-.cap{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:6;background:#fff;border-radius:18px;padding:10px 18px;text-align:center;box-shadow:0 10px 30px rgba(120,40,90,.2);border:2px solid var(--gold);max-width:calc(100vw - 40px)}
+.zoom button{width:46px;height:46px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.85);font-size:22px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.cap{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:6;background:#fff;border-radius:18px;padding:10px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);border:2px solid var(--gold);max-width:calc(100vw - 40px)}
 .cap b{display:block;font-family:"Rozha One",serif;font-weight:400;font-size:30px;line-height:1;color:var(--saf)}
-@media(prefers-reduced-motion:no-preference){.cap{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}}
+@media(prefers-reduced-motion:no-preference){.cap{animation:pop .45s cubic-bezier(.23,1,.32,1)}}
 @keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}}
-.bubble{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px rgba(120,40,90,.22);max-width:calc(100vw - 24px)}
-@media(prefers-reduced-motion:no-preference){.bubble{animation:up .5s cubic-bezier(.3,1.4,.5,1)}}
+.bubble{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 14px 34px rgba(0,0,0,.22);max-width:calc(100vw - 24px)}
+@media(prefers-reduced-motion:no-preference){.bubble{animation:up .5s cubic-bezier(.23,1,.32,1)}}
 @keyframes up{from{opacity:0;transform:translate(-50%,24px)}}
 .bubble .pd{width:14px;height:14px;border-radius:50%;background:var(--rani);box-shadow:0 0 0 5px rgba(228,0,124,.2);flex:none}
 .bubble small{display:block;color:var(--mut);font-size:13px;line-height:1.1}
@@ -88,10 +89,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .bubble .x{border:0;background:none;font-size:22px;width:36px;height:36px;color:var(--mut)}
 .gpin{pointer-events:none;transform:translateY(-26px);background:#fff;color:var(--ink);border:2px solid var(--rani);border-radius:999px;padding:3px 11px;font:800 13px Mukta,sans-serif;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .gpin.me{border-color:var(--pea)}
-.float-tooltip-kap{background:#fff!important;color:var(--ink)!important;border-radius:12px!important;padding:7px 12px!important;font:14px/1.35 Mukta,sans-serif!important;box-shadow:0 8px 22px rgba(120,40,90,.22)}
+.float-tooltip-kap{background:#fff!important;color:var(--ink)!important;border-radius:12px!important;padding:7px 12px!important;font:14px/1.35 Mukta,sans-serif!important;box-shadow:0 8px 22px rgba(0,0,0,.22)}
 .gt b{display:block;font-size:15px}.gt span{color:var(--mut)}
 /* country sheet */
-.sheet{position:absolute;z-index:10;background:#fff;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(80,20,60,.22);transition:transform .5s cubic-bezier(.2,.85,.2,1);overflow:hidden}
+.sheet{position:absolute;z-index:10;background:#fff;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.22);transition:transform .42s cubic-bezier(.32,.72,0,1);overflow:hidden}
 .sheet .scroll{overflow:auto;flex:1;overscroll-behavior:contain;scrollbar-width:thin}
 @media(max-width:819px){.sheet{left:0;right:0;bottom:0;height:72dvh;border-radius:28px 28px 0 0;transform:translateY(108%)}.sheet.on{transform:none}.sheet.on.peek{transform:translateY(calc(100% - 150px))}.sheet.peek .scroll{overflow:hidden}}
 @media(min-width:820px){.sheet{top:78px;right:16px;bottom:16px;width:min(470px,44vw);border-radius:28px;transform:translateX(calc(100% + 40px))}.sheet.on{transform:none}}
@@ -116,13 +117,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .pick{font-weight:800;font-size:15px;color:var(--mut);margin:2px 0 10px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1px solid color-mix(in srgb,var(--c) 28%,#fff);background:color-mix(in srgb,var(--c) 10%,#fff);border-radius:20px;padding:12px 12px 14px;transition:transform .18s,box-shadow .18s;min-height:118px}
-.tile:hover{transform:translateY(-3px);box-shadow:0 12px 24px color-mix(in srgb,var(--c) 25%,transparent)}
+.tile:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
 .tile:active{transform:scale(.97)}
-.tile .ti{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.tile .ti{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.12)}
 .tile .ti svg{width:26px;height:26px}
 .tile b{font-size:16.5px;line-height:1.15}
 .tile span{font-size:13.5px;color:var(--mut);line-height:1.3}
-@media(prefers-reduced-motion:no-preference){.tile{animation:tin .5s cubic-bezier(.2,.9,.3,1.2) backwards}.tile:hover .ti{animation:wig .6s ease-in-out}}
+@media(prefers-reduced-motion:no-preference){.tile{animation:tin .5s cubic-bezier(.23,1,.32,1) backwards}.tile:hover .ti{animation:wig .6s ease-in-out}}
 @keyframes tin{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @keyframes wig{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 .thv{--c:#ff8a00}
@@ -143,7 +144,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .sec{font-weight:800;font-size:15px;margin:16px 0 8px}
 .meds{display:grid;gap:8px}
 .med{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px;background:#fff;transition:transform .15s,box-shadow .15s}
-.med:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(120,40,90,.12)}
+.med:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
 .med .pf{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff}
 .med .pf svg{width:20px;height:20px}
 .med b{font-size:15px;line-height:1.25;display:block}
@@ -151,7 +152,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .more{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
 .more span{font-size:14px;color:var(--mut);font-weight:700;margin-right:2px}
 .mb{text-decoration:none;font-size:14px;font-weight:800;color:#fff;border-radius:999px;padding:8px 13px}
-.yt{background:#e53935}.tk{background:#4a3fbf}.ig{background:#c13584}.ph{background:#0a8f6a}.ar{background:#3a2d8f}.rs{background:#1f8a7a}.lv{background:#b07a00}
+.yt{background:#e53935}.tk{background:#1a1838}.ig{background:#c13584}.ph{background:#0a8f6a}.ar{background:#24306e}.rs{background:#1f8a7a}.lv{background:#b07a00}
 .shipc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;border-radius:18px;padding:12px;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);margin:6px 0 12px}
 .shipc .y{font-family:"Rozha One",serif;font-size:34px;line-height:1;color:color-mix(in srgb,var(--c) 85%,#000)}
 .act{border:0;border-radius:999px;background:var(--c);color:#fff;font-weight:800;height:44px;padding:0 18px;margin-top:4px}
@@ -179,13 +180,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .ovb{overflow:auto;flex:1;padding:18px 18px 40px;overscroll-behavior:contain}
 .mlegal{margin:22px 0 4px;text-align:center;font-size:13px}.mlegal a{color:inherit;opacity:.75;margin:0 8px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:12px}
-.mtile{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:22px;padding:14px;background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:0 6px 18px rgba(120,40,90,.08);transition:transform .18s}
+.mtile{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:22px;padding:14px;background:color-mix(in srgb,var(--c) 9%,#fff);box-shadow:0 6px 18px rgba(0,0,0,.08);transition:transform .18s}
 .mtile:hover{transform:translateY(-3px)}
 .mtile .ti{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;background:var(--c)}
 .mtile .ti svg{width:30px;height:30px}
 .mtile b{display:block;font-size:17px}
 .mtile span{font-size:14px;color:var(--mut)}
-@media(prefers-reduced-motion:no-preference){.mtile{animation:tin .45s cubic-bezier(.2,.9,.3,1.2) backwards}}
+@media(prefers-reduced-motion:no-preference){.mtile{animation:tin .45s cubic-bezier(.23,1,.32,1) backwards}}
 .sinput{flex:1;font:inherit;font-size:17px;height:48px;border-radius:999px;border:2px solid var(--line);padding:0 18px;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;height:40px;padding:0 14px;font-size:14px;font-weight:700;white-space:nowrap;flex:none}
@@ -272,7 +273,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @keyframes pulse{50%{transform:scale(1.12)}}
 @keyframes dash{from{stroke-dashoffset:var(--len)}}
 
-.langsel{height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b1d2e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/11px;box-shadow:0 6px 20px rgba(120,40,90,.12);font:800 14px Mukta,sans-serif;color:var(--ink);padding:0 30px 0 14px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.langsel{height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232b1d2e' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/11px;box-shadow:0 6px 20px rgba(0,0,0,.12);font:800 14px Mukta,sans-serif;color:var(--ink);padding:0 30px 0 14px;appearance:none;-webkit-appearance:none;cursor:pointer}
 .head[class*=tex-]::before{background:linear-gradient(180deg,rgba(20,10,20,.12),rgba(20,10,20,.42));background-size:auto;opacity:1}
 .head.tex-madras{background:repeating-linear-gradient(90deg,transparent 0 13px,color-mix(in srgb,var(--p1) 75%,transparent) 13px 21px,transparent 21px 33px,rgba(255,255,255,.4) 33px 35px,transparent 35px 52px),repeating-linear-gradient(0deg,transparent 0 13px,color-mix(in srgb,var(--p1) 65%,transparent) 13px 21px,transparent 21px 33px,rgba(255,255,255,.4) 33px 35px,transparent 35px 52px),repeating-linear-gradient(90deg,var(--p0) 0 26px,color-mix(in srgb,var(--p2) 80%,var(--p0)) 26px 52px)}
 .head.tex-kente{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 3px,transparent 3px 11px),repeating-linear-gradient(90deg,var(--p0) 0 28px,#111 28px 34px,var(--p1) 34px 62px,#f2c200 62px 70px,var(--p2) 70px 98px,#111 98px 104px)}
@@ -301,7 +302,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pin .hl{fill:none;stroke-width:2;opacity:0}
 .pin.on .hl{opacity:1}
 .pin:focus-visible .bg{stroke:#2b1d2e;stroke-width:2.4}
-@media(prefers-reduced-motion:no-preference){.pin{animation:pdrop .55s cubic-bezier(.3,1.5,.5,1) backwards}.pin.on .hl{animation:ring 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
+@media(prefers-reduced-motion:no-preference){.pin{animation:pdrop .55s cubic-bezier(.23,1,.32,1) backwards}.pin.on .hl{animation:ring 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}}
 @keyframes pdrop{from{transform:translateY(-14px);opacity:0}}
 .pin.dim,.lead.dim{opacity:.18;pointer-events:none}
 .mchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
@@ -309,7 +310,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:800;font-size:13.5px}
 .mchip i{width:10px;height:10px;border-radius:50%}
 .mchip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pcard{border-radius:18px;background:#fff;border:1px solid var(--line);padding:12px 14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(120,40,90,.08)}
+.pcard{border-radius:18px;background:#fff;border:1px solid var(--line);padding:12px 14px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 @media(prefers-reduced-motion:no-preference){.pcard{animation:tin .35s ease-out}}
 .pcard .ct{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .pcard h4{font:400 22px/1.1 "Rozha One",serif;margin:2px 0 6px}
@@ -318,7 +319,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pbtn a{text-decoration:none;font-size:13.5px;font-weight:800;border-radius:999px;padding:7px 12px;background:#f5efe6;color:var(--ink)}
 .pbtn a.p1{background:var(--ink);color:#fff}
 .nomap{border-radius:18px;background:#f4fbff;border:1px dashed #9fd3ec;padding:12px 14px;margin-bottom:14px;font-size:15px}
-.poster{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border-radius:20px;padding:12px;background:#fff;border:2px solid var(--gold);box-shadow:0 12px 30px rgba(120,40,90,.16);margin-bottom:14px;position:relative}
+.poster{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border-radius:20px;padding:12px;background:#fff;border:2px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.16);margin-bottom:14px;position:relative}
 .poster .dd{border-radius:14px;text-align:center;color:#fff;padding:6px 0;background:linear-gradient(160deg,var(--saf),var(--rani))}
 .poster .dd b{display:block;font:400 30px/1 "Rozha One",serif}
 .poster .dd span{font-size:12px;font-weight:800;text-transform:uppercase}
@@ -356,7 +357,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dhead h2{font-size:clamp(26px,4.4vw,38px);text-shadow:0 2px 10px rgba(0,0,0,.3);padding-right:48px}
 .dhead .ib{position:absolute;right:14px;top:14px}
 .tline{display:flex;gap:10px;overflow-x:auto;padding:16px 18px 10px;scrollbar-width:thin}
-.tline div{flex:none;width:min(220px,62vw);background:#fff;border-radius:16px;padding:10px 12px;border-top:4px solid var(--saf);box-shadow:0 4px 14px rgba(120,40,90,.08)}
+.tline div{flex:none;width:min(220px,62vw);background:#fff;border-radius:16px;padding:10px 12px;border-top:4px solid var(--saf);box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .tline b{display:block;font:400 24px/1 "Rozha One",serif;color:var(--saf);margin-bottom:4px}
 .tline span{font-size:14px}
 .dsec{background:#fff;border-radius:20px;padding:16px;margin:0 18px 12px}
@@ -371,13 +372,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chaps{display:grid;gap:10px}
 @media(min-width:1100px){.chaps{grid-template-columns:1fr}}
 .chap{display:grid;grid-template-columns:112px minmax(0,1fr) 28px;align-items:center;gap:12px;text-align:left;border:1px solid color-mix(in srgb,var(--c) 28%,#fff);background:color-mix(in srgb,var(--c) 8%,#fff);border-radius:22px;padding:8px 10px 8px 8px;transition:transform .18s,box-shadow .18s}
-.chap:hover{transform:translateY(-2px);box-shadow:0 12px 24px color-mix(in srgb,var(--c) 22%,transparent)}
+.chap:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
 .chap .cv{width:112px;height:72px;border-radius:16px;overflow:hidden;display:block;background:#fff}
 .chap .cv svg,.chap .cv img{width:100%;height:100%;display:block;object-fit:cover}
 .chap .ctx b{display:block;font:400 21px/1.1 "Rozha One","Noto Sans Tamil",serif;color:color-mix(in srgb,var(--c) 85%,#000)}
 .chap .ctx span{display:block;font-size:13.5px;color:var(--mut);line-height:1.3;margin-top:3px}
 .chap .car{font-size:30px;font-weight:800;color:var(--c)}
-@media(prefers-reduced-motion:no-preference){.chap{animation:tin .45s cubic-bezier(.2,.9,.3,1.2) backwards}}
+@media(prefers-reduced-motion:no-preference){.chap{animation:tin .45s cubic-bezier(.23,1,.32,1) backwards}}
 .chn{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.06em}
 @media(max-width:819px){.sheet.on.read{height:93dvh}}
 .story{border-radius:20px;background:#fff;border:1px solid var(--line);padding:14px;margin-bottom:12px}
@@ -441,7 +442,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vtl li::before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #fff}
 .vtl b{display:block;font:400 22px/1 "Rozha One",serif;color:var(--c)}
 .vtl span{font-size:16px}
-.nextc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:22px;padding:10px;margin-top:28px;background:color-mix(in srgb,var(--nc) 12%,#fff);box-shadow:0 10px 26px color-mix(in srgb,var(--nc) 22%,transparent)}
+.nextc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:22px;padding:10px;margin-top:28px;background:color-mix(in srgb,var(--nc) 12%,#fff);box-shadow:0 10px 26px rgba(0,0,0,.12)}
 .nextc .ncv{width:120px;height:80px;border-radius:16px;overflow:hidden;display:block}
 .nextc .ncv svg{width:100%;height:100%}
 .nextc small{display:block;font-weight:800;color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
@@ -454,23 +455,171 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .agb{width:46px;height:46px;border-radius:50%;border:0;background:#fff3e6;display:grid;place-items:center;flex:none}
 .agb svg{width:22px;height:22px}
 .agh{font-size:24px;margin:8px 0 10px}
-.agi{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:0 4px 14px rgba(120,40,90,.07)}
+.agi{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
 .agd{border-radius:12px;background:linear-gradient(160deg,var(--saf),var(--rani));color:#fff;text-align:center;font-size:11.5px;font-weight:800;text-transform:uppercase;padding:6px 0}
 .agd b{display:block;font:400 24px/1 "Rozha One",serif}
 .agi b{display:block;font-size:16px}
 .agi em{display:block;font-style:normal;font-size:13.5px;color:var(--mut)}
 .agi small{display:block;font-size:12.5px;font-weight:800;color:var(--rani)}
 @media(max-width:600px){.brand span{display:none}.brand{padding-right:12px}.brand b{font-size:21px}.pillb .lbl{display:none}.pillb{padding:0;width:46px;justify-content:center}.hint{bottom:90px;font-size:14px}.rsel span{max-width:8.5em;font-size:13.5px}.tourb .lbl2{display:none}.zoom{top:44%}.zoom button{width:42px;height:42px}.row{grid-template-columns:7em minmax(0,1fr) max-content}}
+
+
+/* ZINDIEN v2 : madras et kolam
+   VOICE  cour de temple tamoul en Guadeloupe un matin de fête : chaleureux, tracé à la main, précis sur les faits
+   IDEA   le kolam tracé à la farine de riz devant la porte + le tissu madras des Antilles
+   COLOUR indigo madras, curcuma, kumkum, feuille de bananier, chaux blanche
+   TYPE   Arima (titres, dessinée pour le tamoul) + Hind Madurai (texte)
+   LAYOUT rubans de couleur à plat au lieu de cartes flottantes ; un seul motif fort : le kolam */
+:root{--ink:#1a1838;--mut:#57536e;--cream:#eef0f7;--line:#e2ded2;--saf:#f2a900;--rani:#b3131b;--pea:#1e6b5c;--vio:#24306e;--gold:#f2a900;--leaf:#2f7d3a;--indigo:#24306e;--kum:#b3131b}
+body{font-family:"Hind Madurai",Mukta,"Noto Sans Tamil",system-ui,sans-serif}
+h1,h2,h3,.brand b,.cap b,.bubble b,.head .num,.stat b,.shipc .y,.shipr .y,.cal .d,.poster h4,.poster .dd b,.dish h4,.story h4,.chap .ctx b,.tline b,.vtl b,.nextc b,.agd b,.cx .qq,.aq,.pcard h4,.cmap .mt,.abody p.dc::first-letter{font-family:Arima,"Noto Sans Tamil",Mukta,serif!important;font-weight:700}
+.cloud{opacity:.26}.cl2{background:radial-gradient(circle,rgba(179,19,27,.35),transparent 65%)}.cl4{background:radial-gradient(circle,rgba(36,48,110,.5),transparent 65%)}
+.brand{background:var(--indigo);border:0;border-radius:6px;box-shadow:none;padding:6px 14px 6px 6px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand b{color:var(--saf);font-size:25px}.brand span{color:#d9dcf0}.brand svg{border-radius:4px}
+.pillb,.lang,.langsel,.zoom button{background-color:#fff;border:2px solid var(--indigo);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.pillb,.langsel,.zoom button{border-radius:6px}
+.pillb:hover{transform:none;background:var(--saf)}
+.dock{background:var(--indigo);border:0;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tourb{background:var(--saf);color:var(--ink);border-radius:6px}
+.agb,.rsel button{background:rgba(255,255,255,.14);color:#fff;border-radius:6px}.rsel span{color:#fff}
+.hint{background:var(--ink);color:#fff;border-radius:6px;box-shadow:none}
+.cap{border:2px solid var(--saf);border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.25)}.cap b{color:var(--kum)}
+.bubble{border-radius:8px;border:2px solid var(--kum)}.bubble .go{background:var(--kum);border-radius:6px}
+.gpin{border-radius:6px;border-color:var(--kum)}.gpin.me{border-color:var(--leaf)}
+.sheet{border-radius:14px 14px 0 0}
+@media(min-width:820px){.sheet{border-radius:10px;box-shadow:0 0 0 3px var(--indigo),0 18px 40px rgba(0,0,0,.3)}}
+.head::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M15 5c8 0 10 10 0 10S5 25 15 25M45 5c-8 0-10 10 0 10s10 10 0 10M15 35c8 0 10 10 0 10S5 55 15 55M45 35c-8 0-10 10 0 10s10 10 0 10M5 30c0-8 10-10 10 0s10 10 15 0 10-10 15 0 10 8 10 0'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.8'%3E%3Ccircle cx='15' cy='15' r='1.8'/%3E%3Ccircle cx='45' cy='15' r='1.8'/%3E%3Ccircle cx='15' cy='45' r='1.8'/%3E%3Ccircle cx='45' cy='45' r='1.8'/%3E%3Ccircle cx='30' cy='30' r='1.8'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:96px 96px!important;opacity:.32!important}
+.head[class*=tex-]::before{background-image:linear-gradient(180deg,rgba(20,10,20,.12),rgba(20,10,20,.45))!important;background-size:auto!important;opacity:1!important}
+.head::after{display:none}
+.ribbon{height:10px}
+.shx{background:var(--ink);border-radius:6px}
+.pick{font-weight:700;color:var(--ink)}
+.tiles{gap:0;border-top:1px solid var(--line)}
+.tile{border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;padding:14px 10px 14px 16px;min-height:0;box-shadow:inset 5px 0 0 var(--c);animation:none!important}
+.tile:nth-child(odd){border-right:1px solid var(--line)}
+.tile:hover{transform:none;box-shadow:inset 10px 0 0 var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.tile .ti{border-radius:50%;box-shadow:none;width:40px;height:40px}
+.tile:hover .ti{animation:none!important}
+.chap{border-radius:8px;background:color-mix(in srgb,var(--c) 9%,#fff);border:0;box-shadow:none;animation:none!important}
+.chap:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 15%,#fff);box-shadow:none}
+.chap .cv{border-radius:4px}
+.mtile{border-radius:8px;background:#fff;border:0;box-shadow:inset 0 -4px 0 var(--c);animation:none!important}
+.mtile:hover{transform:none;box-shadow:inset 0 -9px 0 var(--c)}
+.mtile .ti{border-radius:50%}
+.med,.dish,.story,.pcard,.mc,.pc,.wave,.cal li,.shipr,.plc,.vcard,.sres button,.agi,.dsec,.tline div,.stat,.sfo{border-radius:8px;box-shadow:none;animation:none!important}
+.med:hover,.vcard:hover,.shipr:hover,.kw:hover{transform:none}
+.kw,.chip,.chipk,.mchip,.mb{border-radius:4px}
+.chip[aria-pressed=true],.lang button[aria-pressed=true]{background:var(--indigo);border-color:var(--indigo)}
+.act,.backb,.sf .go,.more2,.pc a.f{border-radius:6px!important}
+.sf .go{background:var(--kum)}
+.thv h3,.ah{color:var(--ink)}
+.ah{border-top:0;padding-top:0}
+.ah::before{content:"";display:block;width:58px;height:10px;margin-bottom:10px;background:radial-gradient(circle,var(--c) 2.5px,transparent 3px) 0 50%/14px 10px repeat-x}
+.poster{border:0;border-radius:8px;box-shadow:inset 0 0 0 2px var(--indigo)}
+.poster .dd,.agd{background:var(--kum);border-radius:6px}
+.ovh{background:var(--indigo);color:#fff;border:0}.ovh .ib{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.sinput{border-color:transparent;border-radius:6px}
+.mebox{border-radius:6px;background:#fff4cc;border:0;box-shadow:none}
+.glg{border-radius:6px;box-shadow:none;border:2px solid var(--indigo)}
+.bar .p{background:var(--saf)}.bar .n{background:var(--kum)}
+.aprog i{background:var(--kum)}
+/* une seule animation par action : la fiche qui s'ouvre ; le reste reste calme */
+.hint,.cal li.nx{animation:none!important}
+.mgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:0 28px}
+.mtile{background:none;border-radius:0;box-shadow:none;padding:16px 4px;border-bottom:0;background-image:radial-gradient(circle,var(--line) 1.6px,transparent 2px);background-size:9px 4px;background-repeat:repeat-x;background-position:0 100%}
+.mtile:hover{box-shadow:none;background-color:color-mix(in srgb,var(--c) 8%,transparent)}
+.mtile .ti{border-radius:14px 14px 14px 2px}
+.mtile b{font-family:Arima,"Noto Sans Tamil",serif;font-weight:700;font-size:21px;color:var(--ink)}
+@media(min-width:820px){#app:has(.sheet.on) .dock{left:calc((100% - min(470px,44vw) - 32px)/2)}}
+.cmap .un{cursor:pointer;transition:opacity .3s}.cmap .un.off{opacity:.3}.cmap .un.zon{stroke:var(--indigo);stroke-width:2}.mchip.zb{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+button,.mb,.kw,.pbtn a{transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms cubic-bezier(.23,1,.32,1)}
+button:active,.mb:active,.kw:active,.pbtn a:active{transform:scale(.97)}
+@media(hover:hover){.mtile:hover,.med:hover,.vcard:hover,.plc:hover{transform:translateY(-2px)}}
+
+/* Mouvement (philosophie Emil Kowalski) : transform/opacity seulement, sorties rapides, rien sur les actions répétées */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--edr:cubic-bezier(.32,.72,0,1)}
+@keyframes zin{from{opacity:0;transform:translateY(8px)}}
+@keyframes zpop{from{opacity:0;transform:scale(.94)}}
+@keyframes zdock{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes zslide{from{opacity:0;transform:translateX(32px)}}
+@keyframes kolam{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:no-preference){
+ .top .brand,.top .tbtns{animation:zin .5s var(--eo) backwards}.top .tbtns{animation-delay:.08s}
+ .dock{animation:zdock .55s var(--eo) .18s backwards}
+ .sheet.on .head h2{animation:zlead .6s var(--eo) .32s backwards}
+ .sheet.on .head .reg,.sheet.on .head .num,.sheet.on .head .lab{animation:zsup .45s var(--eo) .44s backwards}
+ .sheet.on .head .lab{animation-delay:.5s}
+ .scene .w1{animation:wv1 14s linear infinite}.scene .w2{animation:wv1 21s linear infinite reverse}.scene .w3{animation:wv1 30s linear infinite}
+ .scene .ship{animation:sail 38s cubic-bezier(.45,.05,.55,.95) infinite alternate}.scene .boat{animation:bob 3.4s ease-in-out infinite}
+ .scene .sun{animation:zsup 1.2s var(--eo) .3s backwards}
+ .sheet.on .head::before{animation:kolam 1s var(--eio) .12s backwards}
+ .chap,.tile,.mtile,.agi,.shipr,.wave{animation:none!important}
+ .pcard,.poster,.dish,.story{animation:zin .28s var(--eo) backwards!important}
+ .cmap .pin{animation:zpop .32s var(--eo) backwards;transform-box:fill-box;transform-origin:50% 100%}
+ .cmap .pin,.cmap .lead,.cmap .lT,.cmap .lR,.cmap .dT{transition:opacity .22s var(--eo)}
+ .cmap svg.zooming .pin,.cmap svg.zooming .lead,.cmap svg.zooming .lT,.cmap svg.zooming .lR,.cmap svg.zooming .dT{opacity:0}
+ .cmap .un{transition:opacity .35s var(--eo),filter .15s}
+ .ovin{animation:zslide .42s var(--edr)!important}
+ .mchip[aria-pressed=true]{transition:background-color .15s var(--eo),color .15s var(--eo)}
+}
+
+/* PAGE PAYS : le globe est l'affiche ; toucher un pays ouvre une vraie page plein écran qui naît du point touché */
+.sheet{inset:68px 0 0 0!important;width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important;transform:none!important;z-index:12;background:var(--cream);clip-path:circle(0px at var(--ox,50%) var(--oy,50%));visibility:hidden;transition:clip-path .55s var(--eio),visibility 0s .55s}
+.sheet.on,.sheet.on.peek{clip-path:circle(160% at var(--ox,50%) var(--oy,50%));visibility:visible;transform:none!important;transition:clip-path .7s var(--eio),visibility 0s}
+.sheet.peek .scroll{overflow:auto!important}.grab{display:none!important}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet.on{transition:none}}
+#app:has(.sheet.on) .top{background:var(--indigo);z-index:14;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#app:has(.sheet.on) :is(.dock,.hint,.zoom,.glg,.cap,.bubble){visibility:hidden}
+.shx{left:max(4vw,14px);right:auto;top:16px;width:auto;height:44px;padding:0 18px 0 14px;font-size:0;border-radius:999px!important;background:rgba(10,12,30,.55)!important;border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.shx::before{content:"‹  Globe";font:700 15px "Hind Madurai",Mukta,sans-serif;color:#fff;white-space:pre}
+.sheet .head:not(.sm){min-height:min(62vh,560px);display:flex;flex-direction:column;justify-content:flex-end;padding:84px max(6vw,20px) 40px}
+.sheet .head:not(.sm) h2{font-size:clamp(52px,10vw,112px);line-height:.95;margin:8px 0 10px}
+.sheet .head:not(.sm) .num{font-size:clamp(40px,6vw,72px)}
+.sheet .head:not(.sm) .lab{font-size:16px}
+.sheet .head.sm{padding:70px max(6vw,20px) 22px}
+.sheet .body{max-width:1120px;margin:0 auto;padding:30px max(4vw,18px) 72px}
+.sheet .askq{font-size:clamp(28px,4vw,40px);margin:26px 0 16px}
+.chaps{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:18px!important}
+.chap{grid-template-columns:1fr!important;padding:0!important;overflow:hidden;border-radius:16px!important;align-items:stretch!important;gap:0!important}
+.chap .cv{width:100%!important;height:auto!important;aspect-ratio:16/10;border-radius:0!important}
+.chap .cv svg,.chap .cv img{transition:transform .5s var(--eo)}
+@media(hover:hover){.chap:hover .cv svg,.chap:hover .cv img{transform:scale(1.04)}}
+.chap .ctx{padding:14px 18px 18px}.chap .ctx b{font-size:clamp(22px,2.4vw,27px)!important}
+.chap .car{display:none}
+.cmap,.mchips,.nomap,.pcard{max-width:860px;margin-inline:auto}
+.sheet.read .abody{max-width:720px}
+.hero{height:min(66vh,560px)!important}
+.sheet.read .shx{left:auto;right:12px;top:8px;z-index:6}.sheet.read .anav{padding-right:130px}
+@media(max-width:600px){.chaps{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.chap .cv{aspect-ratio:4/3}.chap .ctx{padding:10px 12px 12px}.chap .ctx b{font-size:19px!important}.chap .ctx span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}.sheet .head:not(.sm){min-height:52vh;padding:76px 20px 28px}}
+
+@keyframes zlead{from{opacity:0;transform:translateY(22px)}}
+@keyframes zsup{from{opacity:0;transform:translateY(6px)}}
+@keyframes wv1{to{transform:translateX(-200px)}}
+@keyframes sail{from{transform:translate(80px,128px)}to{transform:translate(760px,128px)}}
+.scene{position:absolute!important;left:0;right:0;bottom:0;height:46%;pointer-events:none;z-index:0}
+.scene svg{width:100%;height:100%;display:block}
+.scene .stag{position:absolute;right:max(6vw,20px);bottom:14px;font:600 13px "Hind Madurai",sans-serif;color:#fff;opacity:.85;letter-spacing:.02em}
+.head .reg,.head h2,.head .num,.head .lab{z-index:1}
+.cmap .pin:nth-of-type(3n){animation-duration:.4s}
+
+/* critique impeccable : un seul retour, dans la barre ; une carte vedette pour réduire la charge de choix */
+.shx{display:none!important}
+#app:has(.sheet.on) .brand{cursor:pointer;padding-left:4px}
+#app:has(.sheet.on) .brand::before{content:"‹";font:700 30px/1 Arima,serif;color:var(--saf);padding:0 2px 4px 6px}
+.sheet.read .anav{padding-right:16px}
+@media(min-width:601px){.chaps .chap:first-child{grid-column:span 2}.chaps .chap:first-child .cv{aspect-ratio:21/9}}
+@media(max-width:600px){.chaps .chap:first-child{grid-column:1/-1}.chaps .chap:first-child .cv{aspect-ratio:16/8}.chaps .chap:first-child .ctx b{font-size:24px!important}}
 </style>
-<script src="lib/topojson-client.min.js"></script>
-<script src="lib/globe.gl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js" integrity="sha384-1uolMBZ25k3zJcNwCLEv49+L+m2dZudqAzsoSAJfQTzDCSBxJzrMuZ2dkp/5JKiT" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="app">
   <div class="cloud cl1"></div><div class="cloud cl2"></div><div class="cloud cl3"></div><div class="cloud cl4"></div><div class="cloud cl5"></div><canvas id="stars" aria-hidden="true"></canvas><script>{const c=document.getElementById('stars'),x=c.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let S=[],w=0,h=0,d=1;
 function mk(){d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;const n=Math.round(w*h/700);S=[];let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
 for(let i=0;i<n;i++){const band=R()<.35;let px=R()*w,py=band?(px*.55+h*.15+(R()-.5)*h*.22):R()*h;S.push({x:px,y:py,r:R()<.07?1.4+R()*1.1:.45+R()*.75,a:.45+R()*.55,t:R()*6.28,v:.5+R()*2,k:['#ffffff','#ffe9c8','#cfe0ff','#ffd2e6'][R()*4|0]})}}
-function dr(t){x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.save();x.translate(w/2,h*.43);x.rotate(Math.atan2(h*.55,w*1.8));x.scale(1,.16);const L=Math.hypot(w,h)*.6,g=x.createRadialGradient(0,0,0,0,0,L);g.addColorStop(0,'rgba(190,160,255,.16)');g.addColorStop(.6,'rgba(150,120,230,.06)');g.addColorStop(1,'rgba(120,90,200,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,L,0,6.283);x.fill();x.restore();
+function dr(t){x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.save();x.translate(w/2,h*.43);x.rotate(Math.atan2(h*.55,w*1.8));x.scale(1,.16);const L=Math.hypot(w,h)*.6,g=x.createRadialGradient(0,0,0,0,0,L);g.addColorStop(0,'rgba(170,200,255,.16)');g.addColorStop(.6,'rgba(130,170,230,.06)');g.addColorStop(1,'rgba(100,140,200,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,L,0,6.283);x.fill();x.restore();
 for(const s of S){const a=rm?s.a:s.a*(.6+.4*Math.sin(t/1000*s.v+s.t));x.globalAlpha=a;x.fillStyle=s.k;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}x.globalAlpha=1}
 let last=0;function loop(t){if(t-last>66){dr(t);last=t}requestAnimationFrame(loop)}
 mk();addEventListener('resize',mk);rm?dr(0):requestAnimationFrame(loop)}</script>
@@ -500,8 +649,9 @@ mk();addEventListener('resize',mk);rm?dr(0):requestAnimationFrame(loop)}</script
 </div>
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s);addEventListener('pointerdown',e=>{window.LX=e.clientX;window.LY=e.clientY},true);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const su=v=>{const u=String(v??'').trim();return /^(https?:|mailto:)/i.test(u)||!/^[a-z][a-z0-9+.\-]*:/i.test(u.replace(/[\s\x00-\x1f]/g,''))?u:'#'};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LANGS=['fr','en','ta','hi'];let L='fr';try{const s=localStorage.getItem('zindien-lang');if(LANGS.includes(s))L=s;else{const n=(navigator.language||'fr').slice(0,2);L=LANGS.includes(n)?n:'en'}}catch(e){}
 const li=()=>L==='fr'?0:1,IX={fr:0,en:1,ta:2,hi:3},tr=a=>a?(a[IX[L]]||a[1]||a[0]):'',loc=()=>({fr:'fr-FR',en:'en-GB',ta:'ta-IN',hi:'hi-IN'})[L];
@@ -518,20 +668,20 @@ const TP={fr:{find:'Chercher un pays…'},en:{find:'Find a country…'},ta:{find
 const U={fr:{tour:'Visite guidée',stop:'Arrêter',allR:'Toutes les routes',people:'Indiens et personnes d\'origine indienne',noData:'Pas de chiffre publié par le MEA',rank:r=>r+(r===1?'er':'e')+' rang mondial',pick:'Choisissez un thème',nearYou:'Près de chez vous',youHere:'Chez vous ?',discover:'Découvrir',you:'Vous',meT:n=>'Le globe s\'est tourné vers <b>'+n+'</b>, d\'après le fuseau horaire de votre appareil. Rien n\'est envoyé.',back:'Thèmes',fbk:r=>'Pas encore de fiche détaillée pour ce pays : texte général pour la région '+r+'.',fbn:'Pas encore de fiche détaillée pour ce lieu.',kwHint:'Touchez un mot pour voir les vidéos',watch:'À voir',more:'Chercher plus :',photos:'Photos',first:'Premier navire',ppl:'pers.',engag:'engagés',seeRoute:'Voir la traversée sur le globe',arrival:'Jour de l\'arrivée',waves:'Les vagues de migration de ce pays',noteM:'Communauté surtout composée de citoyens indiens expatriés (NRI) : travail et études.',noteP:'Communauté surtout composée de citoyens du pays, d\'origine indienne (PIO), issus de migrations anciennes.',noteX:'Un mélange d\'anciennes familles d\'origine indienne et d\'expatriés récents.',total:'au total',pio:'PIO : citoyens du pays, d\'origine indienne',nri:'NRI : citoyens indiens expatriés',share:'de la diaspora mondiale',around:'Autour de ce lieu',srcs:'Sources et archives',noSrc:'Pas encore de source dédiée.',noNews:'Pas d\'actualité récente pour ce lieu ; voici les dernières de la diaspora.',km:'km',nearC:'La grande communauté la plus proche',menu:'Menu',routes:'Routes et vagues',routesS:'8 vagues, de la route des épices aux visas',ships:'Les premiers bateaux',shipsS:'Le Kala Pani, 1828-1879',rankP:'Classement',rankS:'Les 202 pays et territoires',cal:'Calendrier',calS:'Les journées d\'arrivée',lib:'Médiathèque',libS:'80 sources vérifiées',news:'Actus',newsS:'Mises à jour chaque jour',part:'Partenaires',partS:'Shakti, Folklore Inde, Dansé à zendyen',send:'Participer',sendS:'Envoyez photos, vidéos, lieux, infos',about:'À propos',aboutS:'Chiffres, méthode, votre lieu',onGlobe:'Voir sur le globe',all:'Tout',allL:'Toutes les langues',allC:'Tous les pays',nS:n=>n+' source'+(n>1?'s':''),upd:d=>'Mis à jour le '+d,nextD:'Prochaine',inD:n=>n===0?'aujourd\'hui':n===1?'demain':'dans '+n+' jours',mine:'Chez vous',follow:'Suivre',since:'depuis l\'Antiquité',today:'auj.',sortT:'Total',sortP:'PIO',sortN:'NRI',goR:'Voir les routes',nearMe:'Près de chez moi',allN:'Toutes',reu:'Premiers engagés dès 1828',regions:'Aller à',world:'Le monde',docs:'Documents',vids:'Vidéos'},
 en:{tour:'Guided tour',stop:'Stop',allR:'All routes',people:'Indians and people of Indian origin',noData:'No figure published by MEA',rank:r=>'#'+r+' worldwide',pick:'Pick a theme',nearYou:'Near you',youHere:'Is this home?',discover:'Discover',you:'You',meT:n=>'The globe turned to <b>'+n+'</b>, based on your device\'s time zone. Nothing is sent.',back:'Themes',fbk:r=>'No detailed profile for this country yet: general text for the '+r+' region.',fbn:'No detailed profile for this place yet.',kwHint:'Tap a word to watch videos',watch:'Watch',more:'Search more:',photos:'Photos',first:'First ship',ppl:'people',engag:'indentured',seeRoute:'See the crossing on the globe',arrival:'Arrival day',waves:'This country\'s migration waves',noteM:'Mostly Indian citizens working or studying abroad (NRIs).',noteP:'Mostly local citizens of Indian origin (PIOs), from older migrations.',noteX:'A mix of long-settled families of Indian origin and recent expatriates.',total:'in total',pio:'PIO: local citizens of Indian origin',nri:'NRI: Indian citizens abroad',share:'of the global diaspora',around:'Around this place',srcs:'Sources and archives',noSrc:'No dedicated source yet.',noNews:'No recent news for this place; here is the latest from the diaspora.',km:'km',nearC:'The nearest large community',menu:'Menu',routes:'Routes and waves',routesS:'8 waves, from spice routes to visas',ships:'The first ships',shipsS:'The Kala Pani, 1828-1879',rankP:'Ranking',rankS:'All 202 countries and territories',cal:'Calendar',calS:'Arrival days',lib:'Library',libS:'80 checked sources',news:'News',newsS:'Updated every day',part:'Partners',partS:'Shakti, Folklore Inde, Dansé à zendyen',send:'Contribute',sendS:'Send photos, videos, places, info',about:'About',aboutS:'Figures, method, your location',onGlobe:'See on the globe',all:'All',allL:'All languages',allC:'All countries',nS:n=>n+' source'+(n>1?'s':''),upd:d=>'Updated '+d,nextD:'Next',inD:n=>n===0?'today':n===1?'tomorrow':'in '+n+' days',mine:'Your place',follow:'Follow',since:'since antiquity',today:'today',sortT:'Total',sortP:'PIO',sortN:'NRI',goR:'See the routes',nearMe:'Near me',allN:'All',reu:'First indentured workers from 1828',regions:'Go to',world:'The world',docs:'Documents',vids:'Videos'}};
 
-Object.assign(U.fr,{ask:n=>'Que voulez-vous découvrir ?',noR:'Voir les routes',close:'Fermer',map:'La carte',mapHint:'Touchez un repère',mapNone:'Les repères de ce pays arrivent bientôt. En attendant, cherchez sur Google Maps :',gmT:'Temples hindous',gmF:'Restaurants indiens',gmE:'Diwali',photos:'Photos',route:'Y aller',vids:'Vidéos',src:'Source',upcoming:'Bientôt',interested:'Ça vous intéresse ?',addCal:'Ajouter à mon agenda',seeMap:'Voir sur la carte',trad:'',indiaLab:'Le point de départ',indiaPop:'habitants (ONU, 2024)',cats:{all:'Tout',r:'Temples',e:'Fêtes',f:'Cuisine',c:'Culture',h:'Mémoire'},wk:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.']});
-Object.assign(U.en,{ask:n=>'What would you like to discover?',noR:'Show routes',close:'Close',map:'The map',mapHint:'Tap a marker',mapNone:'Markers for this country are coming soon. Meanwhile, search Google Maps:',gmT:'Hindu temples',gmF:'Indian restaurants',gmE:'Diwali',photos:'Photos',route:'Directions',vids:'Videos',src:'Source',upcoming:'Coming up',interested:'Interested?',addCal:'Add to my calendar',seeMap:'See on the map',trad:'',indiaLab:'Where it all began',indiaPop:'people (UN, 2024)',cats:{all:'All',r:'Temples',e:'Festivals',f:'Food',c:'Culture',h:'Memory'},wk:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']});
-U.ta=Object.assign({},U.en,{ask:n=>'என்ன அறிய விரும்புகிறீர்கள்?',noR:'வழிகளைக் காட்டு',close:'மூடு',tour:'வழிகாட்டும் பயணம்',stop:'நிறுத்து',allR:'எல்லா வழிகளும்',people:'இந்தியர்களும் இந்திய வம்சாவளியினரும்',noData:'MEA வெளியிட்ட எண்ணிக்கை இல்லை',rank:r=>'உலகில் '+r+'-வது இடம்',pick:'ஒரு தலைப்பைத் தேர்ந்தெடுங்கள்',nearYou:'உங்கள் அருகில்',youHere:'உங்கள் இடமா?',discover:'கண்டறி',you:'நீங்கள்',meT:n=>'உங்கள் சாதனத்தின் நேர மண்டலத்தைக் கொண்டு உலகம் <b>'+n+'</b> நோக்கித் திரும்பியது. எதுவும் அனுப்பப்படவில்லை.',back:'தலைப்புகள்',fbk:r=>'இந்த நாட்டுக்குத் தனிப் பக்கம் இன்னும் இல்லை: '+r+' பகுதிக்கான பொது உரை.',fbn:'இந்த இடத்துக்கு இன்னும் விரிவான பக்கம் இல்லை.',kwHint:'காணொளிகளுக்கு ஒரு சொல்லைத் தொடுங்கள்',watch:'பார்க்க',more:'மேலும் தேட:',photos:'படங்கள்',first:'முதல் கப்பல்',ppl:'பேர்',engag:'ஒப்பந்தத் தொழிலாளர்கள்',seeRoute:'கடல் பயணத்தை உலகில் பார்',arrival:'வருகை நாள்',waves:'இந்த நாட்டின் புலம்பெயர்வு அலைகள்',noteM:'பெரும்பாலும் வேலை அல்லது படிப்புக்காக வெளிநாட்டில் வாழும் இந்தியக் குடிமக்கள் (NRI).',noteP:'பெரும்பாலும் பழைய புலம்பெயர்வுகளிலிருந்து வந்த, அந்நாட்டுக் குடியுரிமை பெற்ற இந்திய வம்சாவளியினர் (PIO).',noteX:'நீண்ட காலமாக வாழும் இந்திய வம்சாவளிக் குடும்பங்களும் புதிதாக வந்தவர்களும் கலந்த சமூகம்.',total:'மொத்தம்',pio:'PIO: இந்திய வம்சாவளி உள்ளூர்க் குடிமக்கள்',nri:'NRI: வெளிநாட்டில் வாழும் இந்தியக் குடிமக்கள்',share:'உலக இந்தியப் புலம்பெயர் சமூகத்தில்',around:'இந்த இடத்தைச் சுற்றி',srcs:'ஆதாரங்களும் ஆவணங்களும்',noSrc:'இன்னும் தனி ஆதாரம் இல்லை.',noNews:'இந்த இடத்துக்குச் சமீபத்திய செய்தி இல்லை; புலம்பெயர் சமூகத்தின் சமீபத்திய செய்திகள் இதோ.',km:'கி.மீ',nearC:'அருகிலுள்ள பெரிய சமூகம்',menu:'பட்டியல்',routes:'வழிகளும் அலைகளும்',routesS:'8 அலைகள்: மசாலா வழியிலிருந்து விசாக்கள் வரை',ships:'முதல் கப்பல்கள்',shipsS:'காலா பானி, 1828-1879',rankP:'தரவரிசை',rankS:'202 நாடுகளும் பகுதிகளும்',cal:'நாள்காட்டி',calS:'வருகை நாட்கள்',lib:'நூலகம்',libS:'80 சரிபார்க்கப்பட்ட ஆதாரங்கள்',news:'செய்திகள்',newsS:'தினமும் புதுப்பிக்கப்படுகிறது',part:'கூட்டாளிகள்',partS:'சக்தி, Folklore Inde, Dansé à zendyen',send:'பங்களிக்க',sendS:'புகைப்படம், காணொளி, இடம், தகவல் அனுப்புங்கள்',about:'எங்களைப் பற்றி',aboutS:'எண்கள், முறை, உங்கள் இடம்',onGlobe:'உலகில் பார்',all:'அனைத்தும்',allL:'எல்லா மொழிகளும்',allC:'எல்லா நாடுகளும்',nS:n=>n+' ஆதாரங்கள்',upd:d=>d+' அன்று புதுப்பிக்கப்பட்டது',nextD:'அடுத்தது',inD:n=>n===0?'இன்று':n===1?'நாளை':n+' நாட்களில்',mine:'உங்கள் இடம்',follow:'பின்தொடர்',since:'பண்டைக் காலம் முதல்',today:'இன்று',sortT:'மொத்தம்',goR:'வழிகளைப் பார்',nearMe:'என் அருகில்',allN:'அனைத்தும்',reu:'1828 முதல் ஒப்பந்தத் தொழிலாளர்கள்',regions:'செல்ல',world:'உலகம்',docs:'ஆவணங்கள்',vids:'காணொளிகள்',map:'வரைபடம்',mapHint:'ஒரு குறியைத் தொடுங்கள்',mapNone:'இந்த நாட்டின் குறிகள் விரைவில் வரும். இப்போதைக்கு Google Maps-ல் தேடுங்கள்:',gmT:'இந்துக் கோவில்கள்',gmF:'இந்திய உணவகங்கள்',gmE:'தீபாவளி',route:'வழி',src:'ஆதாரம்',upcoming:'விரைவில்',interested:'உங்களுக்கு ஆர்வமா?',addCal:'என் நாள்காட்டியில் சேர்',seeMap:'வரைபடத்தில் பார்',trad:'தமிழ் மொழிபெயர்ப்பு விரைவில் வரும் — தற்போது ஆங்கில உரை:',indiaLab:'எல்லாம் தொடங்கிய இடம்',indiaPop:'மக்கள் (ஐ.நா., 2024)',cats:{all:'அனைத்தும்',r:'கோவில்கள்',e:'திருவிழாக்கள்',f:'உணவு',c:'பண்பாடு',h:'நினைவு'},wk:['ஞாயி','திங்','செவ்','புத','வியா','வெள்','சனி']});
-U.hi=Object.assign({},U.en,{ask:n=>'आप क्या जानना चाहते हैं?',noR:'रास्ते दिखाएँ',close:'बंद करें',tour:'निर्देशित यात्रा',stop:'रोकें',allR:'सभी रास्ते',people:'भारतीय और भारतीय मूल के लोग',noData:'MEA का कोई आँकड़ा प्रकाशित नहीं',rank:r=>'दुनिया में '+r+'वाँ स्थान',pick:'एक विषय चुनें',nearYou:'आपके पास',youHere:'क्या यह आपका इलाक़ा है?',discover:'देखें',you:'आप',meT:n=>'आपके डिवाइस के टाइम ज़ोन के आधार पर ग्लोब <b>'+n+'</b> की ओर घूमा। कुछ भी भेजा नहीं गया।',back:'विषय',fbk:r=>'इस देश का विस्तृत पन्ना अभी नहीं है: '+r+' क्षेत्र का सामान्य पाठ।',fbn:'इस जगह का विस्तृत पन्ना अभी नहीं है।',kwHint:'वीडियो देखने के लिए कोई शब्द छुइए',watch:'देखें',more:'और खोजें:',photos:'तस्वीरें',first:'पहला जहाज़',ppl:'लोग',engag:'गिरमिटिया',seeRoute:'समुद्री यात्रा ग्लोब पर देखें',arrival:'आगमन दिवस',waves:'इस देश की प्रवास लहरें',noteM:'ज़्यादातर काम या पढ़ाई के लिए विदेश में रहने वाले भारतीय नागरिक (NRI)।',noteP:'ज़्यादातर पुराने प्रवास से आए, उस देश के नागरिक भारतीय मूल के लोग (PIO)।',noteX:'लंबे समय से बसे भारतीय मूल के परिवारों और हाल में आए लोगों का मिला-जुला समुदाय।',total:'कुल',pio:'PIO: भारतीय मूल के स्थानीय नागरिक',nri:'NRI: विदेश में रहने वाले भारतीय नागरिक',share:'दुनिया के प्रवासी भारतीयों में हिस्सा',around:'इस जगह के आसपास',srcs:'स्रोत और अभिलेख',noSrc:'अभी कोई अलग स्रोत नहीं।',noNews:'इस जगह की कोई ताज़ा ख़बर नहीं; प्रवासी समुदाय की ताज़ा ख़बरें ये हैं।',km:'किमी',nearC:'सबसे नज़दीकी बड़ा समुदाय',menu:'मेन्यू',routes:'रास्ते और लहरें',routesS:'8 लहरें: मसाला मार्ग से वीज़ा तक',ships:'पहले जहाज़',shipsS:'काला पानी, 1828-1879',rankP:'रैंकिंग',rankS:'सभी 202 देश और क्षेत्र',cal:'कैलेंडर',calS:'आगमन दिवस',lib:'पुस्तकालय',libS:'80 जाँचे गए स्रोत',news:'समाचार',newsS:'हर दिन अपडेट',part:'साझेदार',partS:'शक्ति, Folklore Inde, Dansé à zendyen',send:'योगदान दें',sendS:'फ़ोटो, वीडियो, जगहें, जानकारी भेजें',about:'परिचय',aboutS:'आँकड़े, तरीका, आपकी जगह',onGlobe:'ग्लोब पर देखें',all:'सभी',allL:'सभी भाषाएँ',allC:'सभी देश',nS:n=>n+' स्रोत',upd:d=>d+' को अपडेट किया गया',nextD:'अगला',inD:n=>n===0?'आज':n===1?'कल':n+' दिन में',mine:'आपकी जगह',follow:'फ़ॉलो करें',since:'प्राचीन काल से',today:'आज',sortT:'कुल',goR:'रास्ते देखें',nearMe:'मेरे पास',allN:'सभी',reu:'1828 से गिरमिटिया',regions:'जाएँ',world:'दुनिया',docs:'दस्तावेज़',vids:'वीडियो',map:'नक़्शा',mapHint:'किसी निशान को छुइए',mapNone:'इस देश के निशान जल्द आएँगे। तब तक Google Maps पर खोजें:',gmT:'हिंदू मंदिर',gmF:'भारतीय रेस्टोरेंट',gmE:'दीवाली',route:'रास्ता',src:'स्रोत',upcoming:'जल्द ही',interested:'क्या आपकी रुचि है?',addCal:'मेरे कैलेंडर में जोड़ें',seeMap:'नक़्शे पर देखें',trad:'हिंदी अनुवाद जल्द आएगा — अभी अंग्रेज़ी पाठ:',indiaLab:'जहाँ से सब शुरू हुआ',indiaPop:'लोग (संयुक्त राष्ट्र, 2024)',cats:{all:'सभी',r:'मंदिर',e:'त्योहार',f:'खान-पान',c:'संस्कृति',h:'स्मृति'},wk:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि']});
+Object.assign(U.fr,{ask:n=>'Que voulez-vous découvrir ?',noR:'Voir les routes',close:'Fermer',map:'La carte',mapHint:'Touchez un repère',zHint:'Touchez une commune pour zoomer dessus.',zEmpty:'Pas encore de lieu repéré dans cette commune. Envoyez-en un avec « Participer ».',mapNone:'Les repères de ce pays arrivent bientôt. En attendant, cherchez sur Google Maps :',gmT:'Temples hindous',gmF:'Restaurants indiens',gmE:'Diwali',photos:'Photos',route:'Y aller',vids:'Vidéos',src:'Source',upcoming:'Bientôt',interested:'Ça vous intéresse ?',addCal:'Ajouter à mon agenda',seeMap:'Voir sur la carte',trad:'',indiaLab:'Le point de départ',indiaPop:'habitants (ONU, 2024)',cats:{all:'Tout',r:'Temples',e:'Fêtes',f:'Cuisine',c:'Culture',h:'Mémoire'},wk:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.']});
+Object.assign(U.en,{ask:n=>'What would you like to discover?',noR:'Show routes',close:'Close',map:'The map',mapHint:'Tap a marker',zHint:'Tap a town to zoom in.',zEmpty:'No place listed in this town yet. Send one with Contribute.',mapNone:'Markers for this country are coming soon. Meanwhile, search Google Maps:',gmT:'Hindu temples',gmF:'Indian restaurants',gmE:'Diwali',photos:'Photos',route:'Directions',vids:'Videos',src:'Source',upcoming:'Coming up',interested:'Interested?',addCal:'Add to my calendar',seeMap:'See on the map',trad:'',indiaLab:'Where it all began',indiaPop:'people (UN, 2024)',cats:{all:'All',r:'Temples',e:'Festivals',f:'Food',c:'Culture',h:'Memory'},wk:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']});
+U.ta=Object.assign({},U.en,{ask:n=>'என்ன அறிய விரும்புகிறீர்கள்?',noR:'வழிகளைக் காட்டு',close:'மூடு',tour:'வழிகாட்டும் பயணம்',stop:'நிறுத்து',allR:'எல்லா வழிகளும்',people:'இந்தியர்களும் இந்திய வம்சாவளியினரும்',noData:'MEA வெளியிட்ட எண்ணிக்கை இல்லை',rank:r=>'உலகில் '+r+'-வது இடம்',pick:'ஒரு தலைப்பைத் தேர்ந்தெடுங்கள்',nearYou:'உங்கள் அருகில்',youHere:'உங்கள் இடமா?',discover:'கண்டறி',you:'நீங்கள்',meT:n=>'உங்கள் சாதனத்தின் நேர மண்டலத்தைக் கொண்டு உலகம் <b>'+n+'</b> நோக்கித் திரும்பியது. எதுவும் அனுப்பப்படவில்லை.',back:'தலைப்புகள்',fbk:r=>'இந்த நாட்டுக்குத் தனிப் பக்கம் இன்னும் இல்லை: '+r+' பகுதிக்கான பொது உரை.',fbn:'இந்த இடத்துக்கு இன்னும் விரிவான பக்கம் இல்லை.',kwHint:'காணொளிகளுக்கு ஒரு சொல்லைத் தொடுங்கள்',watch:'பார்க்க',more:'மேலும் தேட:',photos:'படங்கள்',first:'முதல் கப்பல்',ppl:'பேர்',engag:'ஒப்பந்தத் தொழிலாளர்கள்',seeRoute:'கடல் பயணத்தை உலகில் பார்',arrival:'வருகை நாள்',waves:'இந்த நாட்டின் புலம்பெயர்வு அலைகள்',noteM:'பெரும்பாலும் வேலை அல்லது படிப்புக்காக வெளிநாட்டில் வாழும் இந்தியக் குடிமக்கள் (NRI).',noteP:'பெரும்பாலும் பழைய புலம்பெயர்வுகளிலிருந்து வந்த, அந்நாட்டுக் குடியுரிமை பெற்ற இந்திய வம்சாவளியினர் (PIO).',noteX:'நீண்ட காலமாக வாழும் இந்திய வம்சாவளிக் குடும்பங்களும் புதிதாக வந்தவர்களும் கலந்த சமூகம்.',total:'மொத்தம்',pio:'PIO: இந்திய வம்சாவளி உள்ளூர்க் குடிமக்கள்',nri:'NRI: வெளிநாட்டில் வாழும் இந்தியக் குடிமக்கள்',share:'உலக இந்தியப் புலம்பெயர் சமூகத்தில்',around:'இந்த இடத்தைச் சுற்றி',srcs:'ஆதாரங்களும் ஆவணங்களும்',noSrc:'இன்னும் தனி ஆதாரம் இல்லை.',noNews:'இந்த இடத்துக்குச் சமீபத்திய செய்தி இல்லை; புலம்பெயர் சமூகத்தின் சமீபத்திய செய்திகள் இதோ.',km:'கி.மீ',nearC:'அருகிலுள்ள பெரிய சமூகம்',menu:'பட்டியல்',routes:'வழிகளும் அலைகளும்',routesS:'8 அலைகள்: மசாலா வழியிலிருந்து விசாக்கள் வரை',ships:'முதல் கப்பல்கள்',shipsS:'காலா பானி, 1828-1879',rankP:'தரவரிசை',rankS:'202 நாடுகளும் பகுதிகளும்',cal:'நாள்காட்டி',calS:'வருகை நாட்கள்',lib:'நூலகம்',libS:'80 சரிபார்க்கப்பட்ட ஆதாரங்கள்',news:'செய்திகள்',newsS:'தினமும் புதுப்பிக்கப்படுகிறது',part:'கூட்டாளிகள்',partS:'சக்தி, Folklore Inde, Dansé à zendyen',send:'பங்களிக்க',sendS:'புகைப்படம், காணொளி, இடம், தகவல் அனுப்புங்கள்',about:'எங்களைப் பற்றி',aboutS:'எண்கள், முறை, உங்கள் இடம்',onGlobe:'உலகில் பார்',all:'அனைத்தும்',allL:'எல்லா மொழிகளும்',allC:'எல்லா நாடுகளும்',nS:n=>n+' ஆதாரங்கள்',upd:d=>d+' அன்று புதுப்பிக்கப்பட்டது',nextD:'அடுத்தது',inD:n=>n===0?'இன்று':n===1?'நாளை':n+' நாட்களில்',mine:'உங்கள் இடம்',follow:'பின்தொடர்',since:'பண்டைக் காலம் முதல்',today:'இன்று',sortT:'மொத்தம்',goR:'வழிகளைப் பார்',nearMe:'என் அருகில்',allN:'அனைத்தும்',reu:'1828 முதல் ஒப்பந்தத் தொழிலாளர்கள்',regions:'செல்ல',world:'உலகம்',docs:'ஆவணங்கள்',vids:'காணொளிகள்',map:'வரைபடம்',mapHint:'ஒரு குறியைத் தொடுங்கள்',zHint:'பெரிதாக்க ஒரு நகரைத் தொடுங்கள்.',zEmpty:'இந்த நகரில் இன்னும் இடம் இல்லை.',mapNone:'இந்த நாட்டின் குறிகள் விரைவில் வரும். இப்போதைக்கு Google Maps-ல் தேடுங்கள்:',gmT:'இந்துக் கோவில்கள்',gmF:'இந்திய உணவகங்கள்',gmE:'தீபாவளி',route:'வழி',src:'ஆதாரம்',upcoming:'விரைவில்',interested:'உங்களுக்கு ஆர்வமா?',addCal:'என் நாள்காட்டியில் சேர்',seeMap:'வரைபடத்தில் பார்',trad:'தமிழ் மொழிபெயர்ப்பு விரைவில் வரும் — தற்போது ஆங்கில உரை:',indiaLab:'எல்லாம் தொடங்கிய இடம்',indiaPop:'மக்கள் (ஐ.நா., 2024)',cats:{all:'அனைத்தும்',r:'கோவில்கள்',e:'திருவிழாக்கள்',f:'உணவு',c:'பண்பாடு',h:'நினைவு'},wk:['ஞாயி','திங்','செவ்','புத','வியா','வெள்','சனி']});
+U.hi=Object.assign({},U.en,{ask:n=>'आप क्या जानना चाहते हैं?',noR:'रास्ते दिखाएँ',close:'बंद करें',tour:'निर्देशित यात्रा',stop:'रोकें',allR:'सभी रास्ते',people:'भारतीय और भारतीय मूल के लोग',noData:'MEA का कोई आँकड़ा प्रकाशित नहीं',rank:r=>'दुनिया में '+r+'वाँ स्थान',pick:'एक विषय चुनें',nearYou:'आपके पास',youHere:'क्या यह आपका इलाक़ा है?',discover:'देखें',you:'आप',meT:n=>'आपके डिवाइस के टाइम ज़ोन के आधार पर ग्लोब <b>'+n+'</b> की ओर घूमा। कुछ भी भेजा नहीं गया।',back:'विषय',fbk:r=>'इस देश का विस्तृत पन्ना अभी नहीं है: '+r+' क्षेत्र का सामान्य पाठ।',fbn:'इस जगह का विस्तृत पन्ना अभी नहीं है।',kwHint:'वीडियो देखने के लिए कोई शब्द छुइए',watch:'देखें',more:'और खोजें:',photos:'तस्वीरें',first:'पहला जहाज़',ppl:'लोग',engag:'गिरमिटिया',seeRoute:'समुद्री यात्रा ग्लोब पर देखें',arrival:'आगमन दिवस',waves:'इस देश की प्रवास लहरें',noteM:'ज़्यादातर काम या पढ़ाई के लिए विदेश में रहने वाले भारतीय नागरिक (NRI)।',noteP:'ज़्यादातर पुराने प्रवास से आए, उस देश के नागरिक भारतीय मूल के लोग (PIO)।',noteX:'लंबे समय से बसे भारतीय मूल के परिवारों और हाल में आए लोगों का मिला-जुला समुदाय।',total:'कुल',pio:'PIO: भारतीय मूल के स्थानीय नागरिक',nri:'NRI: विदेश में रहने वाले भारतीय नागरिक',share:'दुनिया के प्रवासी भारतीयों में हिस्सा',around:'इस जगह के आसपास',srcs:'स्रोत और अभिलेख',noSrc:'अभी कोई अलग स्रोत नहीं।',noNews:'इस जगह की कोई ताज़ा ख़बर नहीं; प्रवासी समुदाय की ताज़ा ख़बरें ये हैं।',km:'किमी',nearC:'सबसे नज़दीकी बड़ा समुदाय',menu:'मेन्यू',routes:'रास्ते और लहरें',routesS:'8 लहरें: मसाला मार्ग से वीज़ा तक',ships:'पहले जहाज़',shipsS:'काला पानी, 1828-1879',rankP:'रैंकिंग',rankS:'सभी 202 देश और क्षेत्र',cal:'कैलेंडर',calS:'आगमन दिवस',lib:'पुस्तकालय',libS:'80 जाँचे गए स्रोत',news:'समाचार',newsS:'हर दिन अपडेट',part:'साझेदार',partS:'शक्ति, Folklore Inde, Dansé à zendyen',send:'योगदान दें',sendS:'फ़ोटो, वीडियो, जगहें, जानकारी भेजें',about:'परिचय',aboutS:'आँकड़े, तरीका, आपकी जगह',onGlobe:'ग्लोब पर देखें',all:'सभी',allL:'सभी भाषाएँ',allC:'सभी देश',nS:n=>n+' स्रोत',upd:d=>d+' को अपडेट किया गया',nextD:'अगला',inD:n=>n===0?'आज':n===1?'कल':n+' दिन में',mine:'आपकी जगह',follow:'फ़ॉलो करें',since:'प्राचीन काल से',today:'आज',sortT:'कुल',goR:'रास्ते देखें',nearMe:'मेरे पास',allN:'सभी',reu:'1828 से गिरमिटिया',regions:'जाएँ',world:'दुनिया',docs:'दस्तावेज़',vids:'वीडियो',map:'नक़्शा',mapHint:'किसी निशान को छुइए',zHint:'ज़ूम करने के लिए किसी शहर को छुइए।',zEmpty:'इस शहर में अभी कोई जगह नहीं।',mapNone:'इस देश के निशान जल्द आएँगे। तब तक Google Maps पर खोजें:',gmT:'हिंदू मंदिर',gmF:'भारतीय रेस्टोरेंट',gmE:'दीवाली',route:'रास्ता',src:'स्रोत',upcoming:'जल्द ही',interested:'क्या आपकी रुचि है?',addCal:'मेरे कैलेंडर में जोड़ें',seeMap:'नक़्शे पर देखें',trad:'हिंदी अनुवाद जल्द आएगा — अभी अंग्रेज़ी पाठ:',indiaLab:'जहाँ से सब शुरू हुआ',indiaPop:'लोग (संयुक्त राष्ट्र, 2024)',cats:{all:'सभी',r:'मंदिर',e:'त्योहार',f:'खान-पान',c:'संस्कृति',h:'स्मृति'},wk:['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि']});
 const TH=[
 {k:'histoire',c:'#ff7a00',t:['Histoire','History','வரலாறு','इतिहास'],s:['Comment ils sont arrivés','How they arrived','அவர்கள் எப்படி வந்தார்கள்','वे कैसे पहुँचे']},
 {k:'recits',c:'#c0392b',t:['Récits et légendes','Stories and legends','கதைகளும் புராணங்களும்','कथाएँ और किंवदंतियाँ'],s:['Les histoires et leurs variantes','Stories and their variants','கதைகளும் அவற்றின் வடிவங்களும்','कहानियाँ और उनके रूप']},
 {k:'culture',c:'#e4007c',t:['Culture','Culture','பண்பாடு','संस्कृति'],s:['Musique, danse, langue','Music, dance, language','இசை, நடனம், மொழி','संगीत, नृत्य, भाषा']},
 {k:'religion',c:'#009b9b',t:['Religion','Religion','சமயம்','धर्म'],s:['Dieux, temples, rites','Gods, temples, rites','தெய்வங்கள், கோவில்கள், சடங்குகள்','देवता, मंदिर, अनुष्ठान']},
 {k:'cuisine',c:'#e63946',t:['Cuisine','Food','உணவு','खान-पान'],s:['Plats et épices','Dishes and spices','உணவுகளும் மசாலாக்களும்','व्यंजन और मसाले']},
-{k:'traditions',c:'#8e44ad',t:['Traditions et fêtes','Traditions and festivals','மரபுகளும் திருவிழாக்களும்','परंपराएँ और त्योहार'],s:['Fêtes et cérémonies','Festivals and ceremonies','விழாக்கள், சடங்குகள்','उत्सव और संस्कार']},
+{k:'traditions',c:'#c2571a',t:['Traditions et fêtes','Traditions and festivals','மரபுகளும் திருவிழாக்களும்','परंपराएँ और त्योहार'],s:['Fêtes et cérémonies','Festivals and ceremonies','விழாக்கள், சடங்குகள்','उत्सव और संस्कार']},
 {k:'change',c:'#1f9d7a',t:['Ce qui a changé','What changed','என்ன மாறியது','क्या बदला'],s:['Par rapport à l\'Inde','Compared with India','இந்தியாவுடன் ஒப்பிடுகையில்','भारत की तुलना में']},
-{k:'critique',c:'#4b4f9f',t:['Regard critique','Critical view','விமர்சனப் பார்வை','आलोचनात्मक दृष्टि'],s:['Les débats, en restant neutre','The debates, kept neutral','விவாதங்கள், நடுநிலையாக','बहसें, निष्पक्ष रूप से']},
-{k:'chiffres',c:'#3a2d8f',t:['Chiffres','Figures','எண்ணிக்கைகள்','आँकड़े'],s:['Combien et où','How many and where','எத்தனை, எங்கே','कितने और कहाँ']},
+{k:'critique',c:'#2b5c8a',t:['Regard critique','Critical view','விமர்சனப் பார்வை','आलोचनात्मक दृष्टि'],s:['Les débats, en restant neutre','The debates, kept neutral','விவாதங்கள், நடுநிலையாக','बहसें, निष्पक्ष रूप से']},
+{k:'chiffres',c:'#24306e',t:['Chiffres','Figures','எண்ணிக்கைகள்','आँकड़े'],s:['Combien et où','How many and where','எத்தனை, எங்கே','कितने और कहाँ']},
 {k:'medias',c:'#138808',t:['Vidéos et sources','Videos and sources','காணொளிகளும் ஆதாரங்களும்','वीडियो और स्रोत'],s:['YouTube, TikTok, Insta, archives','YouTube, TikTok, Insta, archives','YouTube, TikTok, Insta, ஆவணங்கள்','YouTube, TikTok, Insta, अभिलेख']},
 {k:'actus',c:'#ff5e57',t:['Actus','News','செய்திகள்','समाचार'],s:['Dans la presse','In the press','ஊடகங்களில்','मीडिया में']}];
 const TXT=new Set(['culture','religion','cuisine','traditions','change','critique']);
@@ -565,8 +715,8 @@ const WV=[
 {k:'engagisme',y0:1834,y1:1920,c:'#ff7a00',t:["L'engagisme","Indenture"],d:["Après l'abolition de l'esclavage, plus d'un million d'Indiens signent un contrat de cinq ans et traversent le Kala Pani vers les colonies sucrières.","After slavery was abolished, over a million Indians signed five-year contracts and crossed the Kala Pani to the sugar colonies."],c2:['mus','guy','tto','jam','mtq','glp','reu','zaf','sur','fji']},
 {k:'kangani',y0:1840,y1:1938,c:'#1f9d7a',t:['Kangani et maistry','Kangani and maistry'],d:["Des recruteurs de village (kangani) envoient des familles tamoules vers les plantations de Ceylan, de Malaisie et de Birmanie, jusqu'à l'interdiction de 1938.","Village recruiters (kangani) sent Tamil families to plantations in Ceylon, Malaya and Burma until the 1938 ban."],c2:['lka','mys','mmr','sgp']},
 {k:'libres',y0:1860,y1:1960,c:'#009b9b',t:['Passagers libres','Free passengers'],d:["Commerçants et artisans paient leur voyage vers l'Afrique de l'Est et australe ; le chemin de fer de l'Ouganda (1896-1901) emploie des milliers d'ouvriers indiens.","Traders and artisans paid their own way to East and Southern Africa; the Uganda Railway (1896-1901) employed thousands of Indian workers."],c2:['ken','uga','tza','zaf','moz']},
-{k:'postcol',y0:1947,y1:1975,c:'#3a2d8f',t:["Après l'indépendance","After independence"],d:["La reconstruction de l'après-guerre attire Pendjabis et Gujaratis au Royaume-Uni : usines, transports, hôpitaux.","Post-war rebuilding drew Punjabis and Gujaratis to Britain: factories, transport, hospitals."],c2:['gbr','fra']},
-{k:'double',y0:1965,y1:2005,c:'#8e44ad',t:['Doubles migrations','Twice migrants'],d:["Les Indiens d'Ouganda (1972), du Suriname (1975), de Fidji (1987, 2000) ou des Caraïbes repartent vers le Royaume-Uni, les Pays-Bas, le Canada, les États-Unis ou l'Australie.","Indians from Uganda (1972), Suriname (1975), Fiji (1987, 2000) or the Caribbean moved on to the UK, the Netherlands, Canada, the US or Australia."],c2:['gbr','nld','can','usa','aus','nzl']},
+{k:'postcol',y0:1947,y1:1975,c:'#24306e',t:["Après l'indépendance","After independence"],d:["La reconstruction de l'après-guerre attire Pendjabis et Gujaratis au Royaume-Uni : usines, transports, hôpitaux.","Post-war rebuilding drew Punjabis and Gujaratis to Britain: factories, transport, hospitals."],c2:['gbr','fra']},
+{k:'double',y0:1965,y1:2005,c:'#c2571a',t:['Doubles migrations','Twice migrants'],d:["Les Indiens d'Ouganda (1972), du Suriname (1975), de Fidji (1987, 2000) ou des Caraïbes repartent vers le Royaume-Uni, les Pays-Bas, le Canada, les États-Unis ou l'Australie.","Indians from Uganda (1972), Suriname (1975), Fiji (1987, 2000) or the Caribbean moved on to the UK, the Netherlands, Canada, the US or Australia."],c2:['gbr','nld','can','usa','aus','nzl']},
 {k:'golfe',y0:1973,y1:2026,c:'#e63946',t:['Le Golfe','The Gulf'],d:["Le choc pétrolier de 1973 ouvre d'immenses chantiers ; le Kerala devient le cœur de cette migration de travail, sans accès à la nationalité.","The 1973 oil shock opened huge building sites; Kerala became the heart of this labour migration, with no path to citizenship."],c2:['are','sau','kwt','qat','omn','bhr']},
 {k:'qualif',y0:1965,y1:2026,c:'#e4007c',t:['Qualifiés et étudiants','Professionals and students'],d:["Médecins et ingénieurs après 1965, informaticiens à partir des années 1990, et aujourd'hui des centaines de milliers d'étudiants.","Doctors and engineers after 1965, IT specialists from the 1990s, and today hundreds of thousands of students."],c2:['usa','can','aus','gbr','deu']}];
 const WVT={commerce:['வணிகர்களும் வணிக மையங்களும்','व्यापारी और व्यापार केंद्र'],engagisme:['ஒப்பந்தத் தொழில் (கிர்மிட்)','गिरमिट (अनुबंधित श्रम)'],kangani:['கங்காணி முறை','कंगानी प्रथा'],libres:['சுதந்திரப் பயணிகள்','स्वतंत्र यात्री'],postcol:['சுதந்திரத்திற்குப் பின்','आज़ादी के बाद'],double:['இரட்டைப் புலம்பெயர்வு','दोहरा प्रवास'],golfe:['வளைகுடா','खाड़ी'],qualif:['தொழில் வல்லுநர்களும் மாணவர்களும்','पेशेवर और छात्र']};WV.forEach(w=>{w.t=w.t.concat(WVT[w.k])});
@@ -577,11 +727,11 @@ const ROUTES={engagisme:[['pon','reu',1828],['cal','mus',1834],['cal','guy',1838
 const MODES=['none','engagisme','kangani','commerce','libres','postcol','double','golfe','qualif','all'];
 const SH=[{id:'reu',port:'pon',ship:'',d:'1828',f:0,n:118000,p:'1828-1882'},{id:'mus',port:'cal',ship:'Atlas',d:'1834-11-02',f:36,n:453063,p:'1834-1917'},{id:'guy',port:'cal',ship:'Whitby & Hesperus',d:'1838-05-05',f:396,n:238909,p:'1838-1917'},{id:'jam',port:'cal',ship:'Blundell',d:'1845-05-10',f:261,n:36412,p:'1845-1917'},{id:'tto',port:'cal',ship:'Fatel Razack',d:'1845-05-30',f:225,n:143939,p:'1845-1917'},{id:'mtq',port:'pon',ship:"L'Aurélie",d:'1853-05-06',f:313,n:25509,p:'1853-1883'},{id:'glp',port:'pon',ship:"L'Aurélie",d:'1854-12-24',f:314,n:42873,p:'1854-1889'},{id:'zaf',port:'mad',ship:'Truro',d:'1860-11-16',f:342,n:152184,p:'1860-1911'},{id:'sur',port:'cal',ship:'Lalla Rookh',d:'1873-06-05',f:399,n:34304,p:'1873-1916'},{id:'fji',port:'cal',ship:'Leonidas',d:'1879-05-14',f:463,n:60553,p:'1879-1916'}];
 const CAL=[['01-09',null,['Pravasi Bharatiya Divas','Pravasi Bharatiya Divas'],['Journée de la diaspora en Inde (retour de Gandhi d\'Afrique du Sud, 1915). Édition 2027 à Calcutta, du 7 au 9 janvier.','India\'s diaspora day (Gandhi\'s return from South Africa, 1915). 2027 edition in Kolkata, 7-9 January.']],['05-05','guy',['Guyana, Arrival Day','Guyana, Arrival Day'],['Whitby et Hesperus, 1838.','Whitby and Hesperus, 1838.']],['05-06','mtq',['Martinique','Martinique'],["L'Aurélie à Saint-Pierre, 1853.",'The Aurélie at Saint-Pierre, 1853.']],['05-10','jam',['Jamaïque, Indian Heritage Day','Jamaica, Indian Heritage Day'],['Le Blundell à Old Harbour, 1845.','The Blundell at Old Harbour, 1845.']],['05-14','fji',['Fidji, Girmit Day','Fiji, Girmit Day'],['Le Leonidas à Levuka, 1879.','The Leonidas at Levuka, 1879.']],['05-30','tto',['Trinité-et-Tobago, Indian Arrival Day','Trinidad and Tobago, Indian Arrival Day'],['Le Fatel Razack, 1845.','The Fatel Razack, 1845.']],['06-01','vct',['Saint-Vincent, Indian Arrival Day','Saint Vincent, Indian Arrival Day'],['Arrivée des premiers engagés, 1861.','First indentured workers, 1861.']],['06-05','sur',['Suriname','Suriname'],['Le Lalla Rookh, 1873.','The Lalla Rookh, 1873.']],['11-02','mus',['Maurice, Aapravasi Day','Mauritius, Aapravasi Day'],["L'Atlas, 1834.",'The Atlas, 1834.']],['11-16','zaf',['Afrique du Sud','South Africa'],['Le Truro à Durban, 1860.','The Truro at Durban, 1860.']],['12-24','glp',['Guadeloupe','Guadeloupe'],["L'Aurélie à Pointe-à-Pitre, 1854.",'The Aurélie at Pointe-à-Pitre, 1854.']]];
-const MT={video:['Vidéos','Videos','#e53935'],tiktok:['TikTok','TikTok','#4a3fbf'],insta:['Instagram','Instagram','#c13584'],archive:['Archives et données','Archives and data','#3a2d8f'],recherche:['Recherche','Research','#1f8a7a'],livre:['Livres','Books','#b07a00']};
-const PA=[{n:'Folklore Inde',h:'TikTok · @folklore.inde',u:'https://www.tiktok.com/@folklore.inde',c:'#ff7a00',d:['Légendes, dieux et nadrons de Guadeloupe racontés en vidéo.','Legends, gods and Guadeloupe nadrons told on video.']},{n:'Folklore Inde ENG',h:'TikTok',u:'https://www.tiktok.com/search?q=Folklore%20Inde%20ENG',c:'#e4007c',d:['La version anglaise, pour toute la diaspora.','The English version, for the whole diaspora.']},{n:'Association Shakti',h:'Le Moule, Guadeloupe',u:'https://www.facebook.com/100064352337016/',c:'#8e44ad',d:['Danse, musique et traditions indiennes ; Miss et Mister India Guadeloupe.','Indian dance, music and traditions; Miss and Mister India Guadeloupe.']},{n:'Dansé à zendyen',h:'Instagram · @danse_a_zendyen',u:'https://www.instagram.com/danse_a_zendyen/',c:'#009b9b',d:['Honorer les anciens et faire vivre les traditions.','Honouring the elders and keeping traditions alive.']}];
+const MT={video:['Vidéos','Videos','#e53935'],tiktok:['TikTok','TikTok','#1a1838'],insta:['Instagram','Instagram','#c13584'],archive:['Archives et données','Archives and data','#24306e'],recherche:['Recherche','Research','#1f8a7a'],livre:['Livres','Books','#b07a00']};
+const PA=[{n:'Folklore Inde',h:'TikTok · @folklore.inde',u:'https://www.tiktok.com/@folklore.inde',c:'#ff7a00',d:['Légendes, dieux et nadrons de Guadeloupe racontés en vidéo.','Legends, gods and Guadeloupe nadrons told on video.']},{n:'Folklore Inde ENG',h:'TikTok',u:'https://www.tiktok.com/search?q=Folklore%20Inde%20ENG',c:'#e4007c',d:['La version anglaise, pour toute la diaspora.','The English version, for the whole diaspora.']},{n:'Association Shakti',h:'Le Moule, Guadeloupe',u:'https://www.facebook.com/100064352337016/',c:'#c2571a',d:['Danse, musique et traditions indiennes ; Miss et Mister India Guadeloupe.','Indian dance, music and traditions; Miss and Mister India Guadeloupe.']},{n:'Dansé à zendyen',h:'Instagram · @danse_a_zendyen',u:'https://www.instagram.com/danse_a_zendyen/',c:'#009b9b',d:['Honorer les anciens et faire vivre les traditions.','Honouring the elders and keeping traditions alive.']}];
 let NAMES={},peek=false,ready=false,COMM=[],BY={},PL={},A2K={},FEATS=[],S=[],N=null,ALL=[],TZ={},THM={c:{},r:{}},me=null,sel=null,hov=null,cur=null,mode='none',G=null,tourOn=false,tourT=0,touched=false,baseAlt=2.4,open=false,MAX=1,page=null,sortK='t',mt='all',ml='all',mc='all',nfl='all',noGlobe=false;
 /* places & themes */
-function buildPlaces(){PL={};A2K={};FEATS.forEach(f=>{if(f.properties.a2==='IN')f.properties.cid='ind'});
+function buildPlaces(){PL={};A2K={};FEATS.forEach(f=>{if(f.properties.a2==='IN')f.properties.cid='ind';let x0=999,x1=-999,y0=999,y1=-999;const w=c=>{if(typeof c[0]==='number'){x0=Math.min(x0,c[0]);x1=Math.max(x1,c[0]);y0=Math.min(y0,c[1]);y1=Math.max(y1,c[1])}else c.forEach(w)};try{w(f.geometry.coordinates)}catch(e){}f.sm=Math.max(x1-x0,y1-y0)<3});
   PL.ind={key:'ind',a2:'IN',fr:'Inde',en:'India',lat:22,lon:79,india:1};A2K.IN='ind';
   COMM.forEach(c=>{PL[c.id]={key:c.id,c,a2:c.a2,fr:c.fr,en:c.en,lat:c.lat,lon:c.lon,pio:c.pio,nri:c.nri,t:c.t};A2K[c.a2]=c.id});
   FEATS.forEach((f,i)=>{const p=f.properties,k=p.cid||p.a2||('f'+i);f.key=k;if(!PL[k])PL[k]={key:k,a2:p.a2,fr:p.fr,en:p.en,lat:p.lat,lon:p.lon,pio:p.pio,nri:p.nri,t:p.t};if(p.a2&&!A2K[p.a2])A2K[p.a2]=k});
@@ -596,13 +746,13 @@ function locate(){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZ
   const z=TZ[tz];let a2='',lat=15,lon=0;if(z)[a2,lat,lon]=z;else lon=Math.max(-170,Math.min(175,-new Date().getTimezoneOffset()/4));
   const k=a2&&A2K[a2],nb=nearest({lat,lon},1)[0],exact=!!(k&&PL[k]&&PL[k].t);me={lat,lon,key:exact?k:nb.c.id,exact}}
 /* globe */
-const STOPS=[[0,[255,236,200]],[.3,[255,205,130]],[.55,[255,150,60]],[.8,[236,40,120]],[1,[120,30,150]]];
-function ramp(t){if(!t)return'#fbf3e4';const u=Math.max(0,Math.min(1,(Math.log10(t)-1.6)/(6.8-1.6)));for(let i=1;i<STOPS.length;i++)if(u<=STOPS[i][0]){const a=STOPS[i-1],b=STOPS[i],k=(u-a[0])/(b[0]-a[0]);return'rgb('+a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*k)).join(',')+')'}return'#781e96'}
+const STOPS=[[0,[255,236,200]],[.3,[255,205,130]],[.55,[255,150,60]],[.8,[236,40,120]],[1,[122,15,20]]];
+function ramp(t){if(!t)return'#fbf3e4';const u=Math.max(0,Math.min(1,(Math.log10(t)-1.6)/(6.8-1.6)));for(let i=1;i<STOPS.length;i++)if(u<=STOPS[i][0]){const a=STOPS[i-1],b=STOPS[i],k=(u-a[0])/(b[0]-a[0]);return'rgb('+a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*k)).join(',')+')'}return'#7a0f14'}
 const tip=p=>p?`<div class="gt"><b>${esc(nm(p))}</b><span>${p.india?esc(U[L].indiaLab):p.t?nf(p.t)+' · '+esc(U[L].people):esc(U[L].noData)}</span></div>`:'';
 const DESERT=new Set('EG LY DZ SA AE OM QA KW YE IQ JO NE ML TD MR SD EH NA BW TN IR AF PK TM UZ KZ MN AU SY IL BH ER DJ SO'.split(' ')),COLD=new Set(['GL','AQ','IS','SJ','TF']),BOREAL=new Set(['RU','CA','NO','SE','FI','EE','LV','LT','BY']);
 function nat(f){const a=f.properties.a2||'',la=f.properties.lat||0;if(COLD.has(a))return'#eef3f5';if(DESERT.has(a))return'#dcc792';if(BOREAL.has(a))return'#75a05f';if(Math.abs(la)<20)return'#5d9e4c';let h=0;for(const ch of a)h=(h*31+ch.charCodeAt(0))%997;return['#7db36a','#6fa95c','#88bd71','#79ac62'][h%4]}
 function polys(){if(!G)return;const sp=PL[sel],c0=sp?palOf(sp)[0]:'#e4007c';
-  G.polygonCapColor(f=>f.key===sel?c0:f===hov?'#fff3a6':nat(f)).polygonSideColor(f=>f.key===sel?c0:'rgba(60,90,40,.5)').polygonAltitude(f=>f.key===sel?.055:f===hov?.022:.008)}
+  G.polygonCapColor(f=>f.key===sel?c0:f===hov?'#fff3a6':nat(f)).polygonSideColor(f=>f.sm?'rgba(0,0,0,0)':f.key===sel?c0:'rgba(60,90,40,.5)').polygonAltitude(f=>f.sm?(f.key===sel?.012:f===hov?.008:.004):f.key===sel?.055:f===hov?.022:.008)}
 function pin(t,c){const w=document.createElement('div');w.style.pointerEvents='none';w.style.transition='opacity .3s';const d=document.createElement('div');d.className='gpin '+c;d.textContent=t;w.appendChild(d);return w}
 function marks(){if(!G)return;polys();const p=PL[sel],rg=[],ps=[];
   if(p&&p.lat!=null){rg.push({lat:p.lat,lng:p.lon,c:'228,0,124',m:5.5});ps.push({lat:p.lat,lng:p.lon,el:pin(nm(p),'')})}
@@ -649,7 +799,7 @@ function pick(f,c){touch();if(tourOn)stopTour();
   if(f){openPlace(f.key);return}
   if(open)closeSheet()}
 /* sheet */
-function openPlace(k,o={}){const p=PL[k];if(!p)return;const was=open;if(sel!==k)cx={};sel=k;cur=o.theme||null;open=true;peek=false;if(!was){try{history.pushState({zs:1},'')}catch(e){}}$('#bubble').hidden=true;$('#sheet').classList.add('on');$('#dock').classList.toggle('hide',innerWidth<820);
+function openPlace(k,o={}){const p=PL[k];if(!p)return;const was=open;if(sel!==k)cx={};sel=k;cur=o.theme||null;open=true;peek=false;if(!was){try{history.pushState({zs:1},'')}catch(e){}}$('#bubble').hidden=true;{const sh=$('#sheet'),ap=$('#app');if(!was){ap.style.setProperty('--ox',(window.LX??innerWidth/2)+'px');ap.style.setProperty('--oy',(window.LY??innerHeight/2)+'px')}sh.classList.add('on');sh.querySelector('.scroll').scrollTop=0}$('#dock').classList.toggle('hide',innerWidth<820);
   sheet();marks();refreshArcs();requestAnimationFrame(()=>{layout();if(o.fly!==false)fly(p,innerWidth<820?Math.max(1.3,baseAlt*.45):Math.max(1.5,baseAlt*.92))})}
 function closeSheet(fromPop){if(!open)return;open=false;peek=false;cur=null;$('#sheet').className='sheet';$('#sheet').style.transform='';$('#dock').classList.remove('hide');refreshArcs();setTimeout(layout,60);if(!fromPop&&history.state&&history.state.zs){try{history.back()}catch(e){}}}
 addEventListener('popstate',()=>{if(open)closeSheet(true)});
@@ -664,7 +814,7 @@ $('#grab').onclick=()=>setPeek(!peek);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#dos').hidden)$('#dos').hidden=true;else if(!$('#menu').hidden)closeMenu();else if(!$('#srch').hidden)closeSearch();else if(open)closeSheet()}});
 function texOf(p){return(THM.c[p.key]&&THM.c[p.key].tex)||(THM.r[regionOf(p)]||{}).tex||'madras'}
 function head(p){const u=U[L],pal=palOf(p),r=regionOf(p),rk=rankOf(p),tx=texOf(p);
-  return`<div class="head${cur?' sm':''} tex-${tx}" style="--p0:${pal[0]};--p1:${pal[1]};--p2:${pal[2]||pal[0]}"><div class="reg">${p.india?esc(U[L].indiaLab):r?esc(tr(RG[r])):''}${rk?' · '+esc(u.rank(rk)):''}</div><h2>${esc(nm(p))}</h2>${p.india?`<div class="num">≈ ${(1.45).toLocaleString(loc())} ${L==='fr'?'milliard':L==='en'?'billion':L==='ta'?'பில்லியன்':'अरब'}</div><div class="lab">${esc(u.indiaPop)}</div>`:p.t?`<div class="num" id="bign">${nf(p.t)}</div><div class="lab">${esc(u.people)}</div>`:`<div class="lab">${esc(u.noData)}</div>`}</div><div class="ribbon">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`}
+  return`<div class="head${cur?' sm':''} tex-${tx}" style="--p0:${pal[0]};--p1:${pal[1]};--p2:${pal[2]||pal[0]}"><div class="reg">${p.india?esc(U[L].indiaLab):r?esc(tr(RG[r])):''}${rk?', '+esc(u.rank(rk)):''}</div><h2>${esc(nm(p))}</h2>${p.india?`<div class="num">≈ ${(1.45).toLocaleString(loc())} ${L==='fr'?'milliard':L==='en'?'billion':L==='ta'?'பில்லியன்':'अरब'}</div><div class="lab">${esc(u.indiaPop)}</div>`:p.t?`<div class="num" id="bign">${nf(p.t)}</div><div class="lab">${esc(u.people)}</div>`:`<div class="lab">${esc(u.noData)}</div>`}</div><div class="ribbon">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`}
 function sheet(){const p=PL[sel];if(!p)return;const box=$('#shs'),pal=palOf(p);$('#sheet').className='sheet on tex-'+texOf(p)+(cur?' read':'')+(peek?' peek':'');$('#sheet').style.cssText=`--p0:${pal[0]};--p1:${pal[1]};--p2:${pal[2]||pal[0]}`;
   box.innerHTML=(cur?'':head(p))+(cur?themeView(p,cur):homeView(p));box.scrollTop=0;
   if(!cur){countUp($('#bign'),p.t||0,nf);loadMap(p)}else afterArticle(p,cur)}
@@ -672,23 +822,23 @@ function teaser(p,t){if(TXT.has(t.k)){const d=themeOf(p,t.k);if(d){const s=d.d[L
 function homeView(p){const u=U[L];
   const mb=me&&sel===me.key?`<div class="mebox"><span class="pd"></span><div>${u.meT(esc(nm(p)))}</div></div>`:'';
   const ev=nextEvents(p,120)[0];
-  return`<div class="body">${mb}<div id="cmapbox">${MAPIDX[p.key]?`<div class="cmap" style="aspect-ratio:400/300"></div>`:noMapHTML(p)}</div>${ev?posterHTML(ev,1):''}<h3 class="askq">${esc(u.ask(nm(p)))}</h3><div class="chaps">${TH.map((t,i)=>`<button class="chap" data-th="${t.k}" style="--c:${t.c};animation-delay:${i*45}ms"><span class="cv">${MEDIA['chap:'+p.key+':'+t.k]?`<img src="${esc(MEDIA['chap:'+p.key+':'+t.k].src)}" alt="">`:ill(t.k,p).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="ctx"><b>${esc(tr(t.t))}</b><span>${esc(teaser(p,t))}</span></span><span class="car">›</span></button>`).join('')}</div></div>`}
+  return`<div class="body">${mb}<div id="cmapbox">${MAPIDX[p.key]?`<div class="cmap" style="aspect-ratio:400/300"></div>`:noMapHTML(p)}</div>${ev?posterHTML(ev,1):''}<h3 class="askq">${esc(u.ask(nm(p)))}</h3><div class="chaps">${TH.map((t,i)=>`<button class="chap" data-th="${t.k}" style="--c:${t.c};animation-delay:${i*45}ms"><span class="cv">${MEDIA['chap:'+p.key+':'+t.k]?`<img src="${esc(su(MEDIA['chap:'+p.key+':'+t.k].src))}" alt="">`:ill(t.k,p).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</span><span class="ctx"><b>${esc(tr(t.t))}</b><span>${esc(teaser(p,t))}</span></span><span class="car">›</span></button>`).join('')}</div></div>`}
 const yt=q=>'https://www.youtube.com/results?search_query='+enc(q),tk=q=>'https://www.tiktok.com/search?q='+enc(q),ig=q=>'https://www.instagram.com/explore/search/keyword/?q='+enc(q),ph=q=>'https://www.google.com/search?udm=2&q='+enc(q);
 function moreRow(q){const u=U[L];return`<div class="more"><span>${esc(u.more)}</span><a class="mb yt" href="${yt(q)}" target="_blank" rel="noopener">YouTube</a><a class="mb tk" href="${tk(q)}" target="_blank" rel="noopener">TikTok</a><a class="mb ig" href="${ig(q)}" target="_blank" rel="noopener">Instagram</a><a class="mb ph" href="${ph(q)}" target="_blank" rel="noopener">${esc(u.photos)}</a></div>`}
-const PF={yt:['#e53935','<path d="M9 7l9 5-9 5z" fill="currentColor"/>'],tk:['#4a3fbf','<rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9l4 3-4 3z" fill="currentColor"/>'],ig:['#c13584','<path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/>'],doc:['#3a2d8f','<path d="M6 3h8l4 4v14H6zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="2"/>']};
+const PF={yt:['#e53935','<path d="M9 7l9 5-9 5z" fill="currentColor"/>'],tk:['#1a1838','<rect x="7" y="3" width="10" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 9l4 3-4 3z" fill="currentColor"/>'],ig:['#c13584','<path d="M4 8h3.5l1.8-2.5h5.4L16.5 8H20v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/>'],doc:['#24306e','<path d="M6 3h8l4 4v14H6zM9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="2"/>']};
 const pfOf=u=>/youtu/.test(u)?'yt':/tiktok/.test(u)?'tk':/instagram/.test(u)?'ig':'doc';
 const PFN={yt:'YouTube',tk:'TikTok',ig:'Instagram',doc:'Web'};
-function medItem(title,u,sub){const k=pfOf(u);return`<a class="med" href="${esc(u)}" target="_blank" rel="noopener"><span class="pf" style="background:${PF[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${PF[k][1]}</svg></span><span><b>${esc(title)}</b><em>${esc(sub||PFN[k])}</em></span></a>`}
+function medItem(title,u,sub){const k=pfOf(u);return`<a class="med" href="${esc(su(u))}" target="_blank" rel="noopener"><span class="pf" style="background:${PF[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${PF[k][1]}</svg></span><span><b>${esc(title)}</b><em>${esc(sub||PFN[k])}</em></span></a>`}
 function kwLinks(ks,p){if(!ks||!ks.length)return'';return`<div class="kws" title="${esc(U[L].kwHint)}">${ks.map(k=>`<a class="kw" href="${yt(k+' '+(p.fr||p.en))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l10 6-10 6z" fill="currentColor"/></svg>${esc(k)}</a>`).join('')}</div>`}
 let ARTIDX={},ARTS={};
 const CATOF={religion:'r',traditions:'e',cuisine:'f',culture:'c',histoire:'h'};
 const AL={fr:{min:n=>n+' min de lecture',chaps:'Chapitres',next:'Chapitre suivant',know:'Le saviez-vous ?',src:'Sources',places:'Sur la carte',dishes:'Au menu ici',events:'À venir',full:'Article complet disponible en français.',vids:'À regarder'},en:{min:n=>n+' min read',chaps:'Chapters',next:'Next chapter',know:'Did you know?',src:'Sources',places:'On the map',dishes:'On the menu here',events:'Coming up',full:'Full article available in French.',vids:'Watch'},ta:{min:n=>n+' நிமிட வாசிப்பு',chaps:'அத்தியாயங்கள்',next:'அடுத்த அத்தியாயம்',know:'உங்களுக்குத் தெரியுமா?',src:'ஆதாரங்கள்',places:'வரைபடத்தில்',dishes:'இங்குள்ள உணவுகள்',events:'விரைவில்',full:'முழுக் கட்டுரை பிரெஞ்சில் உள்ளது.',vids:'பார்க்க'},hi:{min:n=>n+' मिनट पढ़ाई',chaps:'अध्याय',next:'अगला अध्याय',know:'क्या आप जानते हैं?',src:'स्रोत',places:'नक़्शे पर',dishes:'यहाँ के व्यंजन',events:'आने वाले कार्यक्रम',full:'पूरा लेख फ़्रेंच में उपलब्ध है।',vids:'देखें'}};
-function srcList(lst){lst=(lst||[]).filter(x=>x[1]);return lst.length?`<div class="asrc rv"><h4>${esc(AL[L].src)}</h4><ul class="dsrc">${lst.map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul></div>`:''}
-function vidCards(lst){lst=(lst||[]).filter(m=>/youtu|la1ere|tiktok|instagram/.test(m[1]));if(!lst.length)return'';return`<h3 class="ah rv">${esc(AL[L].vids)}</h3><div class="vgrid">${lst.map((m,i)=>`<a class="vcard rv" href="${esc(m[1])}" target="_blank" rel="noopener" style="--d:${i*80}ms"><span class="vth"><span class="vpl"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></span></span><b>${esc(m[0])}</b><em>${esc(PFN[pfOf(m[1])])}</em></a>`).join('')}</div>`}
+function srcList(lst){lst=(lst||[]).filter(x=>x[1]);return lst.length?`<div class="asrc rv"><h4>${esc(AL[L].src)}</h4><ul class="dsrc">${lst.map(x=>`<li><a href="${esc(su(x[1]))}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul></div>`:''}
+function vidCards(lst){lst=(lst||[]).filter(m=>/youtu|la1ere|tiktok|instagram/.test(m[1]));if(!lst.length)return'';return`<h3 class="ah rv">${esc(AL[L].vids)}</h3><div class="vgrid">${lst.map((m,i)=>`<a class="vcard rv" href="${esc(su(m[1]))}" target="_blank" rel="noopener" style="--d:${i*80}ms"><span class="vth"><span class="vpl"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg></span></span><b>${esc(m[0])}</b><em>${esc(PFN[pfOf(m[1])])}</em></a>`).join('')}</div>`}
 function placeCards(p,k){const m=MAPS[p.key],cat=CATOF[k];if(!MAPIDX[p.key]||!cat)return'';if(!m){get('data/lieux/'+p.key+'.json').then(x=>{MAPS[p.key]=x;const b=$('#aplaces');if(b&&cur===k)b.outerHTML=placeCards(p,k);obs()}).catch(()=>{});return'<div id="aplaces"></div>'}
   const ps=m.p.map((q,i)=>Object.assign({i},q)).filter(q=>q.c===cat);if(!ps.length)return'<div id="aplaces"></div>';
-  return`<div id="aplaces"><h3 class="ah rv">${esc(AL[L].places)}</h3><div class="pgrid">${ps.map(q=>`<button class="plc rv" data-goto="${q.i}" style="--pc:${CATC[q.c]}">${MEDIA['lieu:'+p.key+':'+q.i]?`<img src="${esc(MEDIA['lieu:'+p.key+':'+q.i].src)}" alt="">`:`<span class="pic">${svgI(CATI[q.c],2)}</span>`}<span><b>${esc(q.n)}</b><em>${esc((q[L]||q.en||q.fr).slice(0,110))}${(q[L]||q.en||q.fr).length>110?'…':''}</em></span></button>`).join('')}</div></div>`}
-function dishCards(p){if(!PLATS)return'';const r=PLATS.filter(d=>d.c.includes(p.key));if(!r.length)return'';return`<h3 class="ah rv">${esc(AL[L].dishes)}</h3><div class="pgrid">${r.map(d=>`<div class="plc rv" style="--pc:#e63946">${MEDIA['plat:'+d.id]?`<img src="${esc(MEDIA['plat:'+d.id].src)}" alt="">`:`<span class="pic">${svgI('cuisine',2)}</span>`}<span><b>${esc(d.n)}</b><em>${esc((d.d[L]||d.d.en||d.d.fr).slice(0,110))}…</em></span></div>`).join('')}</div>`}
+  return`<div id="aplaces"><h3 class="ah rv">${esc(AL[L].places)}</h3><div class="pgrid">${ps.map(q=>`<button class="plc rv" data-goto="${q.i}" style="--pc:${CATC[q.c]}">${MEDIA['lieu:'+p.key+':'+q.i]?`<img src="${esc(su(MEDIA['lieu:'+p.key+':'+q.i].src))}" alt="">`:`<span class="pic">${svgI(CATI[q.c],2)}</span>`}<span><b>${esc(q.n)}</b><em>${esc((q[L]||q.en||q.fr).slice(0,110))}${(q[L]||q.en||q.fr).length>110?'…':''}</em></span></button>`).join('')}</div></div>`}
+function dishCards(p){if(!PLATS)return'';const r=PLATS.filter(d=>d.c.includes(p.key));if(!r.length)return'';return`<h3 class="ah rv">${esc(AL[L].dishes)}</h3><div class="pgrid">${r.map(d=>`<div class="plc rv" style="--pc:#e63946">${MEDIA['plat:'+d.id]?`<img src="${esc(su(MEDIA['plat:'+d.id].src))}" alt="">`:`<span class="pic">${svgI('cuisine',2)}</span>`}<span><b>${esc(d.n)}</b><em>${esc((d.d[L]||d.d.en||d.d.fr).slice(0,110))}…</em></span></div>`).join('')}</div>`}
 function evCards(p){const ev=nextEvents(p,365).slice(0,3);return ev.length?`<h3 class="ah rv">${esc(AL[L].events)}</h3>${ev.map(e=>`<div class="rv">${posterHTML(e,1)}</div>`).join('')}`:''}
 function secHTML(x,first){return`<section class="asec rv">${x.h?`<h3 class="ah">${esc(x.h)}</h3>`:''}${(x.p||[]).map((t,j)=>`<p${first&&!j?' class="dc"':''}>${esc(t)}</p>`).join('')}${x.q?`<blockquote class="aq">${esc(x.q)}</blockquote>`:''}${x.fact?`<aside class="afact"><b>${esc(AL[L].know)}</b>${esc(x.fact)}</aside>`:''}</section>`}
 function themeView(p,k){const t=TH.find(x=>x.k===k),i=TH.indexOf(t),u=U[L],A=ARTIDX[p.key]?(ARTS[p.key]||null):null;
@@ -710,7 +860,7 @@ function themeView(p,k){const t=TH.find(x=>x.k===k),i=TH.indexOf(t),u=U[L],A=ART
   if(TXT.has(k)||k==='histoire')body+=`<div class="rv">${moreRow((D&&D.q)||(nm(p)+' '+(L==='fr'?'indiens ':'indian ')+(QW[k]||['histoire','history'])[li()]))}</div>${moreBtn(k)}`;
   const nx=TH[(i+1)%TH.length],ph=MEDIA['chap:'+p.key+':'+k],mins=Math.max(1,Math.round((words+120)/200));
   return`<article class="art" style="--c:${t.c}"><div class="aprog"><i id="aprog"></i></div>
-   <header class="hero">${ph?`<img class="kb" src="${esc(ph.src)}" alt="${esc(ph.alt||'')}">`:`<div class="hill">${ill(k,p).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div>`}<div class="hov"></div>
+   <header class="hero">${ph?`<img class="kb" src="${esc(su(ph.src))}" alt="${esc(ph.alt||'')}">`:`<div class="hill">${ill(k,p).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}</div>`}<div class="hov"></div>
     <div class="htx"><div class="hmeta">${esc(nm(p))} · ${i+1}/${TH.length} · ${esc(AL[L].min(mins))}</div><h2>${esc(tr(t.t))}</h2><p>${esc(chap.length>260?chap.slice(0,258).replace(/\s+\S*$/,'')+'…':chap)}</p></div>${ph&&ph.cr?`<span class="hcr">${esc(ph.cr)} · ${esc(ph.lic||'')}</span>`:''}</header>
    <div class="anav"><button class="backb" id="thBack">‹ ${esc(AL[L].chaps)}</button><div class="arr"><button id="thPrev" aria-label="‹">‹</button><button id="thNext" aria-label="›">›</button></div></div>
    <div class="abody">${body}
@@ -744,7 +894,7 @@ function medView(p){const u=U[L];let h='',vids=[];
 function newsView(p){const u=U[L];if(!N)return'';let it=p.c?N.items.filter(x=>(x.c||[]).includes(p.c.id)):[];let h='';
   if(!it.length){h+=`<p class="fb">${esc(u.noNews)}</p>`;it=N.items}
   it=[...it].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8);
-  return h+`<ul class="nlist">${it.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ti)}</a><small>${esc(x.src)} · ${dfmt(x.d)}</small></li>`).join('')}</ul>`}
+  return h+`<ul class="nlist">${it.map(x=>`<li><a href="${esc(su(x.u))}" target="_blank" rel="noopener">${esc(x.ti)}</a><small>${esc(x.src)} · ${dfmt(x.d)}</small></li>`).join('')}</ul>`}
 /* illustrations */
 function ill(k,p){const pal=palOf(p),[a,b,c]=pal,t=(TH.find(x=>x.k===k)||{}).c;
   const sky='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1db"/><stop offset="1" stop-color="#ffd6e6"/></linearGradient></defs><rect width="360" height="160" fill="url(#sk)"/>';
@@ -756,36 +906,39 @@ function ill(k,p){const pal=palOf(p),[a,b,c]=pal,t=(TH.find(x=>x.k===k)||{}).c;
   if(k==='cuisine')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#fff3d1"/><ellipse cx="180" cy="104" rx="150" ry="46" fill="#2e9e4f" transform="rotate(-6 180 104)"/><path d="M40 118L320 90" stroke="#9fd8a8" stroke-width="3"/><ellipse cx="180" cy="104" rx="38" ry="20" fill="#fff"/>${[[100,96,'#f4b400'],[250,92,'#e63946'],[178,58,a]].map((b2,i)=>`<g><ellipse cx="${b2[0]}" cy="${b2[1]+8}" rx="30" ry="10" fill="#c98a3a"/><ellipse cx="${b2[0]}" cy="${b2[1]}" rx="30" ry="13" fill="${b2[2]}"/><ellipse cx="${b2[0]}" cy="${b2[1]-3}" rx="22" ry="7" fill="#fff" opacity=".25"/>${[0,1,2].map(j=>`<g class="a-steam${j?' d'+(j+1):''}"><path d="M${b2[0]-12+j*12} ${b2[1]-16}c-6-8 6-12 0-20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>`).join('')}</g>`).join('')}${Array.from({length:14},(_,i)=>`<circle cx="${60+i*18}" cy="${142-(i%3)*4}" r="2.5" fill="${['#e63946','#f4b400','#8a4b08'][i%3]}"/>`).join('')}</svg>`;
   if(k==='traditions')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#f3e6ff"/>${[[60,50,'#ff8a00'],[300,46,'#e4007c'],[90,120,'#00a3a3'],[280,122,'#ffb627']].map((q,i)=>`<g class="a-puff${i%2?' d2':''}"><circle cx="${q[0]}" cy="${q[1]}" r="26" fill="${q[2]}" opacity=".3"/></g>`).join('')}<g class="a-spin" style="animation-duration:20s">${Array.from({length:8},(_,i)=>`<ellipse cx="180" cy="52" rx="13" ry="30" fill="${[a,'#ff8a00',b,'#e4007c'][i%4]}" transform="rotate(${i*45} 180 82)"/>`).join('')}<circle cx="180" cy="82" r="16" fill="#fff"/><circle cx="180" cy="82" r="8" fill="#ffb627"/></g>${[110,250].map(x=>`<path d="M${x-16} 150c0-8 32-8 32 0z" fill="#c2571a"/><g class="a-flame"><path d="M${x} 144c-7-7-5-14 0-22 5 8 7 15 0 22z" fill="#ff8a00"/></g>`).join('')}</svg>`;
   if(k==='change')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#dff4ec"/><path d="M48 120c6-30 22-56 34-70 10 6 14 22 8 40-6 16-24 26-42 30z" fill="#ff8a00"/><text x="70" y="148" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="15" fill="#2b1d2e">${L==='fr'?'Inde':'India'}</text><ellipse cx="292" cy="104" rx="34" ry="16" fill="${a}"/><text x="292" y="148" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="15" fill="#2b1d2e">${esc((nm(p)||'').slice(0,18))}</text><path id="cp" d="M90 88 Q190 -6 288 92" fill="none" stroke="${t}" stroke-width="3" stroke-dasharray="6 8"/><g><path d="M-14 0h28l-5 7h-18z" fill="${b}"/><path d="M0 0v-16l9 12z" fill="#fff" stroke="#6b3e26" stroke-width="1.5"/>${RM?'<animateMotion dur="1s" fill="freeze" keyPoints="0.5;0.5" keyTimes="0;1" path="M90 88 Q190 -6 288 92"/>':'<animateMotion dur="5s" repeatCount="indefinite" path="M90 88 Q190 -6 288 92"/>'}</g></svg>`;
-  if(k==='critique')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#e9eaff"/><path d="M180 38v100M150 140h60" stroke="#4b4f9f" stroke-width="6" stroke-linecap="round"/><circle cx="180" cy="34" r="8" fill="#ffb627"/><g class="a-tilt"><path d="M100 38h160" stroke="#4b4f9f" stroke-width="6" stroke-linecap="round"/><path d="M100 38l-22 46M100 38l22 46M260 38l-22 46M260 38l22 46" stroke="#4b4f9f" stroke-width="2"/><path d="M72 84h56a28 12 0 0 1-56 0z" fill="${a}"/><path d="M232 84h56a28 12 0 0 1-56 0z" fill="${b}"/><circle cx="92" cy="78" r="7" fill="#fff"/><circle cx="108" cy="80" r="5" fill="#fff"/><circle cx="268" cy="78" r="7" fill="#fff"/></g></svg>`;
+  if(k==='critique')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#e9eaff"/><path d="M180 38v100M150 140h60" stroke="#2b5c8a" stroke-width="6" stroke-linecap="round"/><circle cx="180" cy="34" r="8" fill="#ffb627"/><g class="a-tilt"><path d="M100 38h160" stroke="#2b5c8a" stroke-width="6" stroke-linecap="round"/><path d="M100 38l-22 46M100 38l22 46M260 38l-22 46M260 38l22 46" stroke="#2b5c8a" stroke-width="2"/><path d="M72 84h56a28 12 0 0 1-56 0z" fill="${a}"/><path d="M232 84h56a28 12 0 0 1-56 0z" fill="${b}"/><circle cx="92" cy="78" r="7" fill="#fff"/><circle cx="108" cy="80" r="5" fill="#fff"/><circle cx="268" cy="78" r="7" fill="#fff"/></g></svg>`;
   if(k==='chiffres'){const fp=p.t?p.pio/p.t:0,L1=2*Math.PI*44;return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#ecebff"/><circle cx="110" cy="80" r="44" fill="none" stroke="#e4007c" stroke-width="20"/><circle class="a-dash" cx="110" cy="80" r="44" fill="none" stroke="#ff7a00" stroke-width="20" stroke-dasharray="${(L1*fp).toFixed(1)} ${L1.toFixed(1)}" style="--len:${(L1*fp).toFixed(1)}" transform="rotate(-90 110 80)"/><text x="110" y="86" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="18" fill="#2b1d2e">${p.t?esc(sh(p.t)):'—'}</text>${[[190,46,'#ff7a00','PIO'],[190,96,'#e4007c','NRI']].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="22" height="22" rx="6" fill="${r[2]}"/><text x="${r[0]+32}" y="${r[1]+17}" font-family="Mukta" font-weight="800" font-size="17" fill="#2b1d2e">${r[3]} ${p.t?Math.round((r[3]==='PIO'?fp:1-fp)*100)+' %':''}</text>`).join('')}</svg>`}
-  if(k==='medias')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#e5f6e5"/><rect x="40" y="36" width="120" height="86" rx="14" fill="#e53935"/><g class="a-pulse"><path d="M88 62l26 17-26 17z" fill="#fff"/></g><rect x="184" y="30" width="58" height="100" rx="12" fill="#4a3fbf"/><path d="M205 70l16 10-16 10z" fill="#fff"/><rect x="262" y="44" width="62" height="62" rx="16" fill="#c13584"/><circle cx="293" cy="75" r="15" fill="none" stroke="#fff" stroke-width="5"/>${[0,1,2].map(i=>`<rect class="a-line${i?' d'+(i+1):''}" x="40" y="${134+i*0}" width="${280-i*60}" height="6" rx="3" fill="#138808" opacity="${.9-i*.25}" style="transform:translateY(${i*0}px)"/>`).join('')}</svg>`;
+  if(k==='medias')return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#e5f6e5"/><rect x="40" y="36" width="120" height="86" rx="14" fill="#e53935"/><g class="a-pulse"><path d="M88 62l26 17-26 17z" fill="#fff"/></g><rect x="184" y="30" width="58" height="100" rx="12" fill="#1a1838"/><path d="M205 70l16 10-16 10z" fill="#fff"/><rect x="262" y="44" width="62" height="62" rx="16" fill="#c13584"/><circle cx="293" cy="75" r="15" fill="none" stroke="#fff" stroke-width="5"/>${[0,1,2].map(i=>`<rect class="a-line${i?' d'+(i+1):''}" x="40" y="${134+i*0}" width="${280-i*60}" height="6" rx="3" fill="#138808" opacity="${.9-i*.25}" style="transform:translateY(${i*0}px)"/>`).join('')}</svg>`;
   return`<svg viewBox="0 0 360 160"><rect width="360" height="160" fill="#ffe6e4"/><rect x="90" y="24" width="180" height="116" rx="12" fill="#fff" stroke="#ff5e57" stroke-width="4"/><rect x="108" y="40" width="144" height="18" rx="4" fill="#ff5e57"/>${[0,1,2,3].map(i=>`<rect class="a-line${i%3?' d'+(i%3+1):''}" x="108" y="${70+i*16}" width="${144-(i%2)*40}" height="7" rx="3.5" fill="#2b1d2e" opacity=".55"/>`).join('')}</svg>`}
 /* theme nav */
 $('#shs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.th){cur=b.dataset.th;sheet();return}
   if(b.id==='thBack'){cur=null;sheet();return}
   if(b.id==='thNext2'){const i=TH.findIndex(t=>t.k===cur);cur=TH[(i+1)%TH.length].k;sheet();return}
-  if(b.dataset.goto!=null){const i=+b.dataset.goto;cur=null;sheet();setTimeout(()=>{mpin=i;mcat='all';if(MAPS[sel])drawMap(MAPS[sel]);const c=$('.cmap');if(c)toView(c,1)},120);return}
+  if(b.dataset.goto!=null){const i=+b.dataset.goto;cur=null;sheet();setTimeout(()=>{mpin=i;mcat='all';mzone=null;if(MAPS[sel])drawMap(MAPS[sel]);const c=$('.cmap');if(c)toView(c,1)},120);return}
   if(b.id==='thPrev'||b.id==='thNext'){const i=TH.findIndex(t=>t.k===cur),j=(i+(b.id==='thNext'?1:-1)+TH.length)%TH.length;cur=TH[j].k;sheet();return}
   if(b.dataset.k){openPlace(b.dataset.k);return}
   if(b.dataset.m){setMode(b.dataset.m);if(innerWidth<820)closeSheet();return}
   if(b.dataset.sh){showShip(b.dataset.sh);return}});
 
 /* country map, landmarks and event posters */
-const CATC={r:'#ee3377',e:'#ee7733',f:'#0077bb',c:'#7b3fa0',h:'#009988'},CATI={r:'religion',e:'traditions',f:'cuisine',c:'culture',h:'histoire'};
-let MAPIDX={},MAPS={},EVT=[],mcat='all',mpin=null,evHide=false;
+const CATC={r:'#ee3377',e:'#ee7733',f:'#0077bb',c:'#c2571a',h:'#009988'},CATI={r:'religion',e:'traditions',f:'cuisine',c:'culture',h:'histoire'};
+let MAPIDX={},MAPS={},EVT=[],mcat='all',mpin=null,mzone=null,evHide=false;
 const gmaps=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
 function toView(el,top){const b=$('#shs'),r=el.getBoundingClientRect(),br=b.getBoundingClientRect();let t=b.scrollTop+r.top-br.top-(top?70:0);if(!top){if(r.bottom<=br.bottom&&r.top>=br.top)return;t=b.scrollTop+r.bottom-br.bottom+12}b.scrollTo({top:Math.max(0,t),behavior:RM?'auto':'smooth'})}
 function noMapHTML(p){const u=U[L],n=p.en||p.fr;return`<div class="nomap">${esc(u.mapNone)}<div class="pbtn" style="margin-top:8px"><a href="${gmaps('Hindu temple '+n)}" target="_blank" rel="noopener">${esc(u.gmT)}</a><a href="${gmaps('Indian restaurant '+n)}" target="_blank" rel="noopener">${esc(u.gmF)}</a><a href="https://www.google.com/search?q=${enc('Diwali '+n+' '+new Date().getFullYear())}" target="_blank" rel="noopener">${esc(u.gmE)}</a></div></div>`}
 function pinXY(m,q){if(q.x!=null)return[q.x,q.y];const [k,tx,ty]=m.pr;return[tx+k*q.lo*Math.PI/180,ty-k*Math.log(Math.tan(Math.PI/4+q.la*Math.PI/360))]}
-function loadMap(p){if(!MAPIDX[p.key])return;const k=p.key;mcat='all';mpin=null;
+function loadMap(p){if(!MAPIDX[p.key])return;const k=p.key;mcat='all';mzone=null;mpin=null;
   (MAPS[k]?Promise.resolve(MAPS[k]):get('data/lieux/'+k+'.json').then(m=>MAPS[k]=m)).then(m=>{if(sel===k&&!cur)drawMap(m)}).catch(()=>{const b=$('#cmapbox');if(b)b.innerHTML=noMapHTML(p)})}
-function spread(m,ps){const W=m.w,H=m.h,D=20,seen=new Set();
+const ringsOf=d=>String(d).split(/M/i).filter(Boolean).map(r=>{const n=r.match(/-?\d*\.?\d+/g)||[],o=[];for(let i=0;i+1<n.length;i+=2)o.push([+n[i],+n[i+1]]);return o});
+const bboxR=R=>{let a=[1e9,1e9,-1e9,-1e9];R.forEach(r=>r.forEach(([x,y])=>{a=[Math.min(a[0],x),Math.min(a[1],y),Math.max(a[2],x),Math.max(a[3],y)]}));return a};
+const inR=(R,[x,y])=>{let c=false;R.forEach(r=>{for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}});return c};
+function spread(m,ps,vb,s){vb=vb||[0,0,m.w,m.h];s=s||1;const X0=vb[0],Y0=vb[1],W=vb[0]+vb[2],H=vb[1]+vb[3],D=20*s,seen=new Set();
   ps.forEach(q=>{const[x,y]=pinXY(m,q);q.px=x;q.py=y;q.dx=x;q.dy=y});
   for(const q of ps){if(seen.has(q.i))continue;const g=[q];seen.add(q.i);
     for(let k=0;k<g.length;k++)for(const o of ps)if(!seen.has(o.i)&&Math.hypot(o.px-g[k].px,o.py-g[k].py)<D){g.push(o);seen.add(o.i)}
-    if(g.length<2)continue;const n=g.length,cx=g.reduce((a,o)=>a+o.px,0)/n,cy=g.reduce((a,o)=>a+o.py,0)/n,r=Math.max(16,n*25/(2*Math.PI)),a0=n===2?Math.PI:-Math.PI/2;
-    g.forEach((o,j)=>{const a=a0+j*2*Math.PI/n;o.dx=Math.min(W-12,Math.max(12,cx+r*Math.cos(a)));o.dy=Math.min(H-4,Math.max(26,cy+r*Math.sin(a)+(n>2?8:0)))})}}
+    if(g.length<2)continue;const n=g.length,cx=g.reduce((a,o)=>a+o.px,0)/n,cy=g.reduce((a,o)=>a+o.py,0)/n,r=s*Math.max(16,n*25/(2*Math.PI)),a0=n===2?Math.PI:-Math.PI/2;
+    g.forEach((o,j)=>{const a=a0+j*2*Math.PI/n;o.dx=Math.min(W-12*s,Math.max(X0+12*s,cx+r*Math.cos(a)));o.dy=Math.min(H-4*s,Math.max(Y0+26*s,cy+r*Math.sin(a)+(n>2?8*s:0)))})}}
 function placeLabs(m,ps){const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],boxes=ps.map(q=>[q.dx-11,q.dy-23,q.dx+11,q.dy+4]),free=b=>!boxes.some(p=>hit(b,p));
   return m.lab.map(([n,x,y,k])=>{if(k==='R')return{n,x,y,k};const w=n.length*4.6;
     if(free([x+4,y-6,x+4+w,y+3]))return{n,x,y,k,tx:x+4,ty:y+3,an:'start'};
@@ -794,38 +947,46 @@ function placeLabs(m,ps){const hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>
     if(free([x-w/2,y-16,x+w/2,y-7]))return{n,x,y,k,tx:x,ty:y-8,an:'middle'};
     return{n,x,y,k,tx:x+4,ty:y+3,an:'start',top:1}})}
 function mixW(h,t){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=c=>Math.round(c+(255-c)*t);return`rgb(${m(r)},${m(g)},${m(b)})`}
-function drawMap(m){const box=$('#cmapbox');if(!box)return;const u=U[L],p=PL[sel],pal=palOf(p),ps=m.p.map((q,i)=>Object.assign({i},q));spread(m,ps);
+function drawMap(m){const box=$('#cmapbox');if(!box)return;const u=U[L],p=PL[sel],pal=palOf(p);
+  const UN=(m.units||[]).map(x=>ringsOf(x.d)),Z=mzone!=null&&UN[mzone]?mzone:null;let vb=[0,0,m.w,m.h],s=1;
+  if(Z!=null){const b=bboxR(UN[Z]);let w=b[2]-b[0],h=b[3]-b[1];const pd=Math.max(w,h)*.2;w+=2*pd;h+=2*pd;const ar=m.w/m.h;if(w/h<ar)w=h*ar;else h=w/ar;vb=[(b[0]+b[2]-w)/2,(b[1]+b[3]-h)/2,w,h];s=w/m.w}
+  const ps=m.p.map((q,i)=>Object.assign({i},q)).filter(q=>Z==null||inR(UN[Z],pinXY(m,q)));spread(m,ps,vb,s);
   const cats=['all',...['r','e','f','c','h'].filter(c=>ps.some(q=>q.c===c))];
-  const cols=[...pal,'#ffb627','#2bb3a3','#e4007c','#8e44ad'].map((c,i)=>mixW(c,i%2?.62:.72));
-  const lead=q=>q.dx===q.px&&q.dy===q.py?'':`<g class="lead${mcat!=='all'&&q.c!==mcat?' dim':''}" pointer-events="none"><line x1="${q.px}" y1="${q.py}" x2="${q.dx}" y2="${q.dy}" stroke="${CATC[q.c]}" stroke-width="1.3"/><circle cx="${q.px}" cy="${q.py}" r="2.6" fill="${CATC[q.c]}" stroke="#fff" stroke-width="1"/></g>`;
-  const pin=(q,i)=>{const x=q.dx,y=q.dy,c=CATC[q.c],on=q.i===mpin;return`<g class="pin${on?' on':''}${mcat!=='all'&&q.c!==mcat?' dim':''}" data-pi="${q.i}" tabindex="0" role="button" aria-label="${esc(q.n)}" style="animation-delay:${200+i*60}ms"><circle class="hl" cx="${x}" cy="${y}" r="13" stroke="${c}"/><ellipse cx="${x}" cy="${y+3}" rx="5" ry="1.8" fill="rgba(0,0,0,.25)"/><path class="bg" d="M${x} ${y+3}c-5-6-11-9.5-11-15.5a11 11 0 0 1 22 0c0 6-6 9.5-11 15.5z" fill="${c}"/><g transform="translate(${x-6.5},${y-19}) scale(.54)"><g class="ic">${I[CATI[q.c]]}</g></g>${on?`<text class="lP" x="${x}" y="${y-27}" text-anchor="middle">${esc(q.n.length>30?q.n.slice(0,29)+'…':q.n)}</text>`:''}</g>`};
-  const LB=placeLabs(m,ps),labT=LB.filter(o=>o.top).map(o=>`<text class="lT" x="${o.tx}" y="${o.ty}" text-anchor="${o.an}">${esc(o.n)}</text>`).join(''),lab=LB.map(({n,x,y,k,tx,ty,an,top})=>k==='R'?`<text class="lR" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`:`<circle class="dT" cx="${x}" cy="${y}" r="1.8"/>${top?'':`<text class="lT" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text>`}`).join('');
+  const cols=[...pal,'#ffb627','#2bb3a3','#e4007c','#c2571a'].map((c,i)=>mixW(c,i%2?.62:.72));
+  const lead=q=>q.dx===q.px&&q.dy===q.py?'':`<g class="lead${mcat!=='all'&&q.c!==mcat?' dim':''}" pointer-events="none"><line x1="${q.px}" y1="${q.py}" x2="${q.dx}" y2="${q.dy}" stroke="${CATC[q.c]}" stroke-width="${1.3*s}"/><circle cx="${q.px}" cy="${q.py}" r="${2.6*s}" fill="${CATC[q.c]}" stroke="#fff" stroke-width="${s}"/></g>`;
+  const pin=(q,i)=>{const x=q.dx,y=q.dy,c=CATC[q.c],on=q.i===mpin;return`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><g class="pin${on?' on':''}${mcat!=='all'&&q.c!==mcat?' dim':''}" data-pi="${q.i}" tabindex="0" role="button" aria-label="${esc(q.n)}" style="animation-delay:${60+Math.min(i,10)*35}ms"><circle class="hl" cx="${x}" cy="${y}" r="13" stroke="${c}"/><ellipse cx="${x}" cy="${y+3}" rx="5" ry="1.8" fill="rgba(0,0,0,.25)"/><path class="bg" d="M${x} ${y+3}c-5-6-11-9.5-11-15.5a11 11 0 0 1 22 0c0 6-6 9.5-11 15.5z" fill="${c}"/><g transform="translate(${x-6.5},${y-19}) scale(.54)"><g class="ic">${I[CATI[q.c]]}</g></g>${on?`<text class="lP" x="${x}" y="${y-27}" text-anchor="middle">${esc(q.n.length>30?q.n.slice(0,29)+'…':q.n)}</text>`:''}</g></g>`};
+  const LB=Z!=null?[]:placeLabs(m,ps),labT=LB.filter(o=>o.top).map(o=>`<text class="lT" x="${o.tx}" y="${o.ty}" text-anchor="${o.an}">${esc(o.n)}</text>`).join(''),lab=LB.map(({n,x,y,k,tx,ty,an,top})=>k==='R'?`<text class="lR" x="${x}" y="${y}" text-anchor="middle">${esc(n)}</text>`:`<circle class="dT" cx="${x}" cy="${y}" r="1.8"/>${top?'':`<text class="lT" x="${tx}" y="${ty}" text-anchor="${an}">${esc(n)}</text>`}`).join('');
   const main=m.land.filter(l=>l.m).map(l=>l.d).join('');
   const W=m.w,H=m.h,cx=W-30,cy=H-30;
-  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(u.map)}"><defs>
+  const svg=`<svg viewBox="${vb.join(' ')}" role="img" aria-label="${esc(u.map)}"><defs>
    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7eefc"/><stop offset="1" stop-color="#86cbe9"/></linearGradient>
-   <pattern id="wv" width="26" height="13" patternUnits="userSpaceOnUse"><path d="M0 7q6.5-4 13 0t13 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"/></pattern>
-   <pattern id="mad" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="none"/><path d="M0 4h18M0 13h18" stroke="${pal[1]}" stroke-width="2" opacity=".35"/><path d="M5 0v18M14 0v18" stroke="${pal[2]||pal[0]}" stroke-width="2" opacity=".3"/><path d="M0 9h18M9 0v18" stroke="#fff" stroke-width=".6" opacity=".6"/></pattern>
+   <pattern id="wv" width="26" height="13" patternUnits="userSpaceOnUse" patternTransform="scale(${s})"><path d="M0 7q6.5-4 13 0t13 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".7"/></pattern>
+   <pattern id="mad" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="scale(${s})"><rect width="18" height="18" fill="none"/><path d="M0 4h18M0 13h18" stroke="${pal[1]}" stroke-width="2" opacity=".35"/><path d="M5 0v18M14 0v18" stroke="${pal[2]||pal[0]}" stroke-width="2" opacity=".3"/><path d="M0 9h18M9 0v18" stroke="#fff" stroke-width=".6" opacity=".6"/></pattern>
    <filter id="shd" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0b4a6b" flood-opacity=".38"/></filter>
    <radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b4a6b" stop-opacity=".18"/></radialGradient></defs>
-   <rect width="${W}" height="${H}" fill="url(#sea)"/><rect width="${W}" height="${H}" fill="url(#wv)"/>
+   <rect x="${-W}" y="${-H}" width="${3*W}" height="${3*H}" fill="#a8dcf2"/><rect x="${-W}" y="${-H}" width="${3*W}" height="${3*H}" fill="url(#wv)"/>
    ${m.land.filter(l=>!l.m).map(l=>`<path class="ld" d="${l.d}"/>`).join('')}
-   <path d="${main}" fill="#fff8e8" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" filter="url(#shd)"/>
-   ${(m.units&&m.units.length?m.units:[{d:main,n:''}]).map((x,i)=>`<path class="un" d="${x.d}" fill="${cols[i%cols.length]}"><title>${esc(x.n)}</title></path>`).join('')}
+   <path d="${main}" fill="#fff8e8" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#shd)"/>
+   ${(m.units&&m.units.length?m.units:[{d:main,n:''}]).map((x,i)=>`<path class="un${Z!=null&&i!==Z?' off':''}${Z===i?' zon':''}" data-u="${m.units&&m.units.length?i:''}" d="${x.d}" fill="${cols[i%cols.length]}" vector-effect="non-scaling-stroke"><title>${esc(x.n)}</title></path>`).join('')}
    <path d="${main}" fill="url(#mad)" pointer-events="none"/>
    ${m.riv?`<path d="${m.riv}" fill="none" stroke="#5aaed8" stroke-width=".8" stroke-linecap="round" opacity=".8" pointer-events="none"/>`:''}
    <path d="${main}" fill="none" stroke="${pal[0]}" stroke-width="1.1" stroke-linejoin="round" opacity=".7" pointer-events="none"/>
-   <rect width="${W}" height="${H}" fill="url(#vg)" pointer-events="none"/>
-   <g transform="translate(${cx},${cy})" opacity=".85" pointer-events="none"><circle r="14" fill="rgba(255,255,255,.75)" stroke="${pal[0]}" stroke-width="1"/><path d="M0-12L3.2 0 0 12-3.2 0z" fill="${pal[1]}"/><path d="M0-12L3.2 0H-3.2z" fill="${pal[0]}"/><path d="M-12 0L0-2.4 12 0 0 2.4z" fill="${pal[2]||pal[0]}" opacity=".7"/><text y="-16" text-anchor="middle" class="lN">N</text></g>
+   ${Z!=null?'':`<rect width="${W}" height="${H}" fill="url(#vg)" pointer-events="none"/>`}
+   <g ${Z!=null?'display="none" ':''}transform="translate(${cx},${cy})" opacity=".85" pointer-events="none"><circle r="14" fill="rgba(255,255,255,.75)" stroke="${pal[0]}" stroke-width="1"/><path d="M0-12L3.2 0 0 12-3.2 0z" fill="${pal[1]}"/><path d="M0-12L3.2 0H-3.2z" fill="${pal[0]}"/><path d="M-12 0L0-2.4 12 0 0 2.4z" fill="${pal[2]||pal[0]}" opacity=".7"/><text y="-16" text-anchor="middle" class="lN">N</text></g>
    ${lab}${ps.map(lead).join('')}${ps.map(pin).join('')}${labT}</svg>`;
-  const sel2=mpin!=null?ps[mpin]:null;
-  box.innerHTML=`<div class="cmap"><span class="mt"><i style="background:${pal[0]}"></i><i style="background:${pal[1]}"></i><i style="background:${pal[2]||pal[0]}"></i>${esc(m.t?m.t[li()]:nm(p))}</span>${svg}</div>
-  <div class="mchips" role="group">${cats.map(c=>`<button class="mchip" data-mc="${c}" aria-pressed="${c===mcat}">${c!=='all'?`<i style="background:${CATC[c]}"></i>`:''}${esc(u.cats[c])} <span style="opacity:.6">${c==='all'?ps.length:ps.filter(q=>q.c===c).length}</span></button>`).join('')}</div>
+  const sel2=mpin!=null?ps.find(q=>q.i===mpin):null;
+  box.innerHTML=`<div class="cmap"><span class="mt"><i style="background:${pal[0]}"></i><i style="background:${pal[1]}"></i><i style="background:${pal[2]||pal[0]}"></i>${esc(Z!=null?m.units[Z].n+', '+nm(p):m.t?m.t[li()]:nm(p))}</span>${svg}</div>
+  <div class="mchips" role="group">${Z!=null?`<button class="mchip zb" data-mz="-1">‹ ${esc(nm(p))}</button>`:''}${cats.map(c=>`<button class="mchip" data-mc="${c}" aria-pressed="${c===mcat}">${c!=='all'?`<i style="background:${CATC[c]}"></i>`:''}${esc(u.cats[c])} <span style="opacity:.6">${c==='all'?ps.length:ps.filter(q=>q.c===c).length}</span></button>`).join('')}</div>
   <div class="mchips" role="group">${ps.filter(q=>mcat==='all'||q.c===mcat).map(q=>`<button class="mchip" data-pi2="${q.i}" aria-pressed="${q.i===mpin}" style="font-weight:700"><i style="background:${CATC[q.c]}"></i>${esc(q.n)}</button>`).join('')}</div>
-  ${sel2?pcardHTML(sel2):`<p class="fb" style="margin-top:0">${esc(u.mapHint)}</p>`}`}
+  ${sel2?pcardHTML(sel2):`<p class="fb" style="margin-top:0">${esc(ps.length?u.mapHint:u.zEmpty)}${Z==null&&UN.length?' '+esc(u.zHint):''}</p>`}`;
+  {const sv=box.querySelector('.cmap svg'),to=vb.slice(),fr=drawMap.vb;
+   if(sv&&!RM&&fr&&drawMap.k===sel&&fr.join()!==to.join()){const t0=performance.now(),D=520,E=t=>t<.5?8*t**4:1-((-2*t+2)**4)/2;sv.classList.add('zooming');sv.setAttribute('viewBox',fr.join(' '));
+    const st=n=>{const k=Math.min(1,(n-t0)/D),e=E(k);sv.setAttribute('viewBox',fr.map((v,i)=>v+(to[i]-v)*e).join(' '));if(k<1)requestAnimationFrame(st);else sv.classList.remove('zooming')};requestAnimationFrame(st)}
+   drawMap.vb=to;drawMap.k=sel}}
 function pcardHTML(q){const u=U[L],p=PL[sel],c=CATC[q.c],txt=q[L]||q.en||q.fr,nm2=q.n+', '+(p.en||p.fr);
-  return`<div class="pcard" style="border-left:5px solid ${c}">${mediaImg('lieu:'+sel+':'+q.i)}<div class="ct" style="color:${c}">${esc(u.cats[q.c])}</div><h4>${esc(q.n)}</h4>${!q[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(txt)}</p><div class="pbtn"><a class="p1" href="https://www.google.com/search?udm=2&q=${enc(nm2)}" target="_blank" rel="noopener">${esc(u.photos)}</a><a href="${gmaps(q.la+','+q.lo)}" target="_blank" rel="noopener">${esc(u.route)}</a><a href="${yt(nm2)}" target="_blank" rel="noopener">${esc(u.vids)}</a><a href="${tk(q.n)}" target="_blank" rel="noopener">TikTok</a>${q.u?`<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(u.src)}</a>`:''}</div></div>`}
+  return`<div class="pcard" style="border-left:5px solid ${c}">${mediaImg('lieu:'+sel+':'+q.i)}<div class="ct" style="color:${c}">${esc(u.cats[q.c])}</div><h4>${esc(q.n)}</h4>${!q[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(txt)}</p><div class="pbtn"><a class="p1" href="https://www.google.com/search?udm=2&q=${enc(nm2)}" target="_blank" rel="noopener">${esc(u.photos)}</a><a href="${gmaps(q.la!=null?q.la+','+q.lo:q.n+', '+(q.v?q.v+', ':'')+(p.en||p.fr))}" target="_blank" rel="noopener">${esc(u.route)}</a><a href="${yt(nm2)}" target="_blank" rel="noopener">${esc(u.vids)}</a><a href="${tk(q.n)}" target="_blank" rel="noopener">TikTok</a>${q.u?`<a href="${esc(su(q.u))}" target="_blank" rel="noopener">${esc(u.src)}</a>`:''}</div></div>`}
 $('#shs').addEventListener('click',e=>{const g=e.target.closest('.pin,[data-pi2]');if(g){mpin=+(g.dataset.pi??g.dataset.pi2);const m=MAPS[sel];if(m)drawMap(m);const c=$('.pcard');if(c)toView(c);return}
+  const z=e.target.closest('[data-u]:not([data-u=""]),[data-mz]');if(z&&MAPS[sel]){const v=+(z.dataset.u??z.dataset.mz);mzone=v<0||v===mzone?null:v;mpin=null;drawMap(MAPS[sel]);const c=$('.cmap');if(c)toView(c,1);return}
   const b=e.target.closest('[data-mc]');if(b){mcat=b.dataset.mc;if(mpin!=null&&MAPS[sel]&&mcat!=='all'&&MAPS[sel].p[mpin].c!==mcat)mpin=null;drawMap(MAPS[sel]);return}
   const x=e.target.closest('[data-evx]');if(x){x.closest('.poster').remove();return}
   const v=e.target.closest('[data-evm]');if(v){e.preventDefault();focusEvent(v.dataset.evm)}});
@@ -842,9 +1003,9 @@ function posterHTML(e,inSheet){const u=U[L],n=dayN(e.d),p=e.d.split('-'),dt=new 
   const mon=dt.toLocaleDateString(loc(),{month:'short',timeZone:'UTC'}),wd=u.wk[dt.getUTCDay()];
   const d1=e.d.replace(/-/g,''),d2=(e.d2||e.d).split('-'),end=new Date(Date.UTC(+d2[0],+d2[1]-1,+d2[2]+1)).toISOString().slice(0,10).replace(/-/g,'');
   const gc='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc(ti)+'&dates='+d1+'/'+end+'&location='+enc(e.pl||'')+'&details='+enc(no+(e.u?'\n'+e.u:''));
-  return`<div class="poster"><button class="x" ${inSheet?'data-evx="1"':'id="bX"'} aria-label="×">×</button><div class="dd"><b>${dt.getUTCDate()}</b><span>${esc(mon)}</span></div><div><small>${esc(u.upcoming)} · ${esc(wd)} · ${esc(u.inD(n))}${e.t?' · '+esc(e.t):''}</small><h4>${esc(ti)}</h4><p>${esc(e.pl||'')}${no&&inSheet?' — '+esc(no):''}</p><div class="q">${esc(u.interested)}</div><div class="pbtn"><a class="p1" href="${gc}" target="_blank" rel="noopener">${esc(u.addCal)}</a>${e.la!=null?`<a href="#" data-evm="${esc(e.id)}">${esc(u.seeMap)}</a>`:''}${e.u?`<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(u.src)}</a>`:''}</div></div></div>`}
+  return`<div class="poster"><button class="x" ${inSheet?'data-evx="1"':'id="bX"'} aria-label="×">×</button><div class="dd"><b>${dt.getUTCDate()}</b><span>${esc(mon)}</span></div><div><small>${esc(u.upcoming)} · ${esc(wd)} · ${esc(u.inD(n))}${e.t?' · '+esc(e.t):''}</small><h4>${esc(ti)}</h4><p>${esc(e.pl||'')}${no&&inSheet?' — '+esc(no):''}</p><div class="q">${esc(u.interested)}</div><div class="pbtn"><a class="p1" href="${gc}" target="_blank" rel="noopener">${esc(u.addCal)}</a>${e.la!=null?`<a href="#" data-evm="${esc(e.id)}">${esc(u.seeMap)}</a>`:''}${e.u?`<a href="${esc(su(e.u))}" target="_blank" rel="noopener">${esc(u.src)}</a>`:''}</div></div></div>`}
 function focusEvent(id){const e=EVT.find(x=>x.id===id);if(!e)return;const k=(e.c||[])[0];if(!k||!PL[k])return;touch();
-  if(!(open&&sel===k))openPlace(k);if(MAPIDX[k]){const go=m=>{const i=m.p.findIndex(q=>Math.abs(q.la-e.la)<.01&&Math.abs(q.lo-e.lo)<.01);mpin=i>=0?i:null;mcat='all';drawMap(m);const c=$('.cmap');if(c)toView(c,1)};MAPS[k]?setTimeout(()=>go(MAPS[k]),60):get('data/lieux/'+k+'.json').then(m=>{MAPS[k]=m;setTimeout(()=>go(m),60)})}}
+  if(!(open&&sel===k))openPlace(k);if(MAPIDX[k]){const go=m=>{const i=m.p.findIndex(q=>Math.abs(q.la-e.la)<.01&&Math.abs(q.lo-e.lo)<.01);mpin=i>=0?i:null;mcat='all';mzone=null;drawMap(m);const c=$('.cmap');if(c)toView(c,1)};MAPS[k]?setTimeout(()=>go(MAPS[k]),60):get('data/lieux/'+k+'.json').then(m=>{MAPS[k]=m;setTimeout(()=>go(m),60)})}}
 
 
 let RECITS=null;
@@ -852,12 +1013,12 @@ function recitsView(p){const u=U[L],T2=o=>o?(o[L]||o.en||o.fr):'';if(!RECITS){ge
   const rg=regionOf(p),near=v=>v.c===p.key||(PL[v.c]&&regionOf(PL[v.c])===rg);
   const list=[...RECITS].sort((a,b)=>(b.var.some(v=>v.c===p.key)-a.var.some(v=>v.c===p.key))||(b.var.some(near)-a.var.some(near)));
   const RL={fr:['La version d\'ici','Les autres versions','L\'histoire commune','Voir les vidéos','Sources'],en:['The local version','Other versions','The shared story','Watch videos','Sources'],ta:['இங்குள்ள வடிவம்','பிற வடிவங்கள்','பொதுக் கதை','காணொளிகள்','ஆதாரங்கள்'],hi:['यहाँ का रूप','दूसरे रूप','साझा कहानी','वीडियो देखें','स्रोत']}[L];
-  const vHTML=(v,open)=>`<details class="rvar"${open?' open':''}><summary><b>${esc(v.n)}</b></summary>${!v.t[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(T2(v.t))}</p>${v.src.filter(x=>x[1]).length?`<ul class="dsrc">${v.src.filter(x=>x[1]).map(x=>`<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul>`:''}</details>`;
+  const vHTML=(v,open)=>`<details class="rvar"${open?' open':''}><summary><b>${esc(v.n)}</b></summary>${!v.t[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(T2(v.t))}</p>${v.src.filter(x=>x[1]).length?`<ul class="dsrc">${v.src.filter(x=>x[1]).map(x=>`<li><a href="${esc(su(x[1]))}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul>`:''}</details>`;
   return list.map(r=>{const here=r.var.filter(v=>v.c===p.key||(p.key==='mtq'&&v.c==='glp')),other=r.var.filter(v=>!here.includes(v));
     return`<div class="story">${mediaImg('recit:'+r.id)}<h4>${esc(r.n)}</h4><div class="al">${esc(r.al||'')}</div><div class="sec">${esc(RL[2])}</div><p>${esc(T2(r.core))}</p>${here.length?`<div class="sec">${esc(RL[0])}</div>${here.map(v=>vHTML(v,1)).join('')}`:''}${other.length?`<div class="sec">${esc(RL[1])}</div>${other.map(v=>vHTML(v,0)).join('')}`:''}<div class="pbtn" style="margin-top:8px">${r.lk?`<a class="p1" href="${esc(r.lk)}" target="_blank" rel="noopener">${esc(T2(r.lkt))} ↗</a>`:''}<a class="p1" href="${yt(r.q)}" target="_blank" rel="noopener">${esc(RL[3])}</a><a href="${tk(r.n)}" target="_blank" rel="noopener">TikTok</a><a href="https://www.google.com/search?udm=2&q=${enc(r.n)}" target="_blank" rel="noopener">${esc(u.photos)}</a></div></div>`}).join('')}
 /* photos (data/medias.json, filled week after week) */
 let MEDIA={};
-function mediaImg(key,cls){const m=MEDIA[key];if(!m)return'';if(m.vid)return`<figure class="ph ${cls||''}"><video class="zvid" src="${esc(m.vid)}" poster="${esc(m.vpo||m.src)}" muted loop playsinline preload="none" aria-label="${esc(m.valt||m.alt||'')}"></video><figcaption>▶ ${esc(m.vcr||'')}${m.vlic?' · '+esc(m.vlic):''}${m.vu?` · <a href="${esc(m.vu)}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`;return`<figure class="ph ${cls||''}"><img src="${esc(m.src)}" alt="${esc(m.alt||'')}" loading="lazy"><figcaption>${esc(m.cr||'')}${m.lic?' · '+esc(m.lic):''}${m.u?` · <a href="${esc(m.u)}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`}
+function mediaImg(key,cls){const m=MEDIA[key];if(!m)return'';if(m.vid)return`<figure class="ph ${cls||''}"><video class="zvid" src="${esc(su(m.vid))}" poster="${esc(su(m.vpo||m.src))}" muted loop playsinline preload="none" aria-label="${esc(m.valt||m.alt||'')}"></video><figcaption>▶ ${esc(m.vcr||'')}${m.vlic?' · '+esc(m.vlic):''}${m.vu?` · <a href="${esc(su(m.vu))}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`;return`<figure class="ph ${cls||''}"><img src="${esc(su(m.src))}" alt="${esc(m.alt||'')}" loading="lazy"><figcaption>${esc(m.cr||'')}${m.lic?' · '+esc(m.lic):''}${m.u?` · <a href="${esc(su(m.u))}" target="_blank" rel="noopener">source</a>`:''}</figcaption></figure>`}
 /* cuisine explorer */
 const CXL={fr:{q1:'Qu\'est-ce qui vous fait envie ?',q2s:'Plutôt sucré, salé ou épicé ?',q2v:'Viande, poisson ou végétarien ?',q3:'Où ça ?',t:{plat:'Un plat',dessert:'Un dessert',encas:'Un en-cas',pain:'Du pain',boisson:'Une boisson',epice:'Épices et achards'},g:{sucre:'Sucré',sale:'Salé',pimente:'Épicé'},v:{viande:'Viande',poisson:'Poisson',vege:'Végétarien'},here:n=>'En '+n,world:'Dans tout le monde indien',none:n=>'Pas encore de réponse pour '+n+' : voici ce qu\'on mange ailleurs.',res:n=>n+' idée'+(n>1?'s':''),again:'Recommencer',recipe:'Recette',video:'Vidéo',eat:'Où en manger',rq:'recette'},
 en:{q1:'What do you feel like?',q2s:'Sweet, savoury or spicy?',q2v:'Meat, fish or vegetarian?',q3:'Where?',t:{plat:'A main dish',dessert:'A dessert',encas:'A snack',pain:'Bread',boisson:'A drink',epice:'Spices and pickles'},g:{sucre:'Sweet',sale:'Savoury',pimente:'Spicy'},v:{viande:'Meat',poisson:'Fish',vege:'Vegetarian'},here:n=>'In '+n,world:'Across the Indian world',none:n=>'Nothing listed for '+n+' yet: here is what people eat elsewhere.',res:n=>n+' idea'+(n>1?'s':''),again:'Start again',recipe:'Recipe',video:'Video',eat:'Where to eat',rq:'recipe'},
@@ -900,7 +1061,7 @@ function renderDossier(p,d,focus){const D=DL[L],u=U[L],pal=palOf(p),tx=texOf(p),
   const q=nm(p)+(L==='fr'?' histoire indiens':' Indian history');
   $('#dosin').innerHTML=`<div class="head dhead tex-${tx}" style="--p0:${pal[0]};--p1:${pal[1]};--p2:${pal[2]||pal[0]}"><div class="reg">${esc(nm(p))}</div><h2>${esc(T2(d.ti))}</h2><button class="ib" id="dosx" aria-label="${esc(u.close)}">✕</button></div><div class="ovb" style="padding:0 0 40px">
    ${d.tl&&d.tl.length?`<div class="sec" style="margin:16px 18px 0">${esc(D.tl)}</div><div class="tline">${d.tl.map(([y,t])=>`<div><b>${esc(y)}</b><span>${esc(T2(t))}</span></div>`).join('')}</div>`:''}
-   ${d.sec.map(x=>`<div class="dsec" id="ds-${x.k||''}"><h3>${esc(H(x.h))}</h3>${!x.p[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(T2(x.p))}</p>${x.src&&x.src.length?`<div class="sec">${esc(D.src)}</div><ul class="dsrc">${x.src.map(s2=>`<li><a href="${esc(s2[1])}" target="_blank" rel="noopener">${esc(s2[0])}</a></li>`).join('')}</ul>`:''}</div>`).join('')}
+   ${d.sec.map(x=>`<div class="dsec" id="ds-${x.k||''}"><h3>${esc(H(x.h))}</h3>${!x.p[L]&&U[L].trad?`<div class="fb">${esc(U[L].trad)}</div>`:''}<p>${esc(T2(x.p))}</p>${x.src&&x.src.length?`<div class="sec">${esc(D.src)}</div><ul class="dsrc">${x.src.map(s2=>`<li><a href="${esc(su(s2[1]))}" target="_blank" rel="noopener">${esc(s2[0])}</a></li>`).join('')}</ul>`:''}</div>`).join('')}
    ${d.vid&&d.vid.length?`<div class="sec" style="margin:4px 18px 8px">${esc(D.vid)}</div><div class="dgrid">${d.vid.map(v=>medItem(v[0],v[1])).join('')}</div>`:''}
    ${d.bk&&d.bk.length?`<div class="sec" style="margin:4px 18px 8px">${esc(D.bk)}</div><div class="dgrid">${d.bk.map(v=>medItem(v[0],v[1],'')).join('')}</div>`:''}
    <div style="margin:0 18px">${moreRow(q)}</div></div>`;
@@ -937,7 +1098,7 @@ function sres(){const q=$('#q').value.trim().toLowerCase(),u=U[L];
 $('#q').addEventListener('input',sres);
 $('#srch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){closeSearch();touch();openPlace(b.dataset.k)}if(b.dataset.z){closeSearch();touch();if(open)closeSheet();const v=ZN[b.dataset.z];if(G)G.pointOfView({lat:v[2],lng:v[3],altitude:v[4]||baseAlt},1500)}});
 /* menu pages */
-const PAGES=[['routes','#ff7a00'],['ships','#009b9b'],['rank','#3a2d8f'],['cal','#ffb627'],['lib','#138808'],['news','#ff5e57'],['send','#ff7a00'],['part','#e4007c'],['about','#8e44ad']];
+const PAGES=[['routes','#ff7a00'],['ships','#009b9b'],['rank','#24306e'],['cal','#ffb627'],['lib','#138808'],['news','#ff5e57'],['send','#ff7a00'],['part','#e4007c'],['about','#c2571a']];
 function openMenu(pg){$('#menu').hidden=false;page=pg||null;menu()}
 function closeMenu(){$('#menu').hidden=true;page=null}
 $('#bMenu').onclick=()=>openMenu();$('#mClose').onclick=closeMenu;$('#mBack').onclick=()=>{page=null;menu()};$('#menu').addEventListener('click',e=>{if(e.target.id==='menu')closeMenu()});
@@ -954,7 +1115,7 @@ function pCal(){const i=li(),u=U[L],now=new Date(),y=now.getFullYear(),td=Date.U
   return`<ul class="cal">${CAL.map(c=>`<li class="${c===nx?'nx':''}"><span class="d">${new Date(Date.UTC(2000,+c[0].slice(0,2)-1,+c[0].slice(3))).toLocaleDateString(loc(),{day:'numeric',month:'short',timeZone:'UTC'})}</span><span><b>${esc(c[2][i])}</b>${c===nx?`<span class="tg">${esc(u.nextD)} · ${esc(u.inD(days(c)))}</span>`:''}${me&&c[1]===me.key?`<span class="tg">${esc(u.mine)}</span>`:''}<small>${esc(c[3][i])}</small>${c[1]?`<button class="chip" data-k="${c[1]}" style="height:32px;margin-top:6px">${esc(u.onGlobe)}</button>`:''}</span></li>`).join('')}</ul>`}
 function pLib(){const i=li(),u=U[L];const used=[...new Set(S.flatMap(x=>x.c))].filter(id=>BY[id]).sort((a,b)=>nm(BY[a]).localeCompare(nm(BY[b])));
   const r=S.filter(x=>(mt==='all'||x.t===mt)&&(ml==='all'||x.l===ml)&&(mc==='all'||x.c.includes(mc)));
-  return`<div class="filt">${[['all',[u.all,u.all]],...Object.entries(MT)].map(([k,v])=>`<button class="chip" data-mt="${k}" aria-pressed="${k===mt}">${esc(v[i])}</button>`).join('')}<select class="sel" id="mlang" aria-label="Langue">${[['all',u.allL],['fr','Français'],['en','English'],['nl','Nederlands']].map(o=>`<option value="${o[0]}"${o[0]===ml?' selected':''}>${esc(o[1])}</option>`).join('')}</select><select class="sel" id="mctry" aria-label="Pays"><option value="all">${esc(u.allC)}</option>${used.map(id=>`<option value="${id}"${id===mc?' selected':''}>${esc(nm(BY[id]))}</option>`).join('')}</select></div><p class="lede">${esc(u.nS(r.length))}</p><div class="mcards">${r.map(x=>`<div class="mc"><small style="color:${MT[x.t][2]};font-weight:800">${esc(MT[x.t][i])} · ${esc(x.l.toUpperCase())}</small>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ti)}</a>`:`<b>${esc(x.ti)}</b>`}<small>${esc(x.by)}</small><span style="font-size:14.5px">${esc(x.d[L])}</span></div>`).join('')}</div>`}
+  return`<div class="filt">${[['all',[u.all,u.all]],...Object.entries(MT)].map(([k,v])=>`<button class="chip" data-mt="${k}" aria-pressed="${k===mt}">${esc(v[i])}</button>`).join('')}<select class="sel" id="mlang" aria-label="Langue">${[['all',u.allL],['fr','Français'],['en','English'],['nl','Nederlands']].map(o=>`<option value="${o[0]}"${o[0]===ml?' selected':''}>${esc(o[1])}</option>`).join('')}</select><select class="sel" id="mctry" aria-label="Pays"><option value="all">${esc(u.allC)}</option>${used.map(id=>`<option value="${id}"${id===mc?' selected':''}>${esc(nm(BY[id]))}</option>`).join('')}</select></div><p class="lede">${esc(u.nS(r.length))}</p><div class="mcards">${r.map(x=>`<div class="mc"><small style="color:${MT[x.t][2]};font-weight:800">${esc(MT[x.t][i])} · ${esc(x.l.toUpperCase())}</small>${x.u?`<a href="${esc(su(x.u))}" target="_blank" rel="noopener">${esc(x.ti)}</a>`:`<b>${esc(x.ti)}</b>`}<small>${esc(x.by)}</small><span style="font-size:14.5px">${esc(x.d[L])}</span></div>`).join('')}</div>`}
 function agendaHTML(){const A={fr:['Cette semaine dans le monde','Ce mois-ci','Rien de prévu cette semaine dans notre agenda.'],en:['This week around the world','This month','Nothing listed this week yet.'],ta:['இந்த வாரம் உலகெங்கும்','இந்த மாதம்','இந்த வாரம் எதுவும் பதிவில் இல்லை.'],hi:['इस हफ़्ते दुनिया भर में','इस महीने','इस हफ़्ते अभी कुछ दर्ज नहीं है।']}[L];
   const it=EVT.map(e=>({e,n:dayN(e.d),n2:dayN(e.d2||e.d)})).filter(x=>x.n2>=0&&x.n<=31).sort((a,b)=>a.n-b.n);
   const row=x=>{const e=x.e,p2=e.d.split('-'),dt=new Date(Date.UTC(+p2[0],+p2[1]-1,+p2[2])),k=(e.c||[])[0],P=PL[k];return`<button class="agi" data-k="${k||''}"><span class="agd"><b>${dt.getUTCDate()}</b>${esc(dt.toLocaleDateString(loc(),{month:'short',timeZone:'UTC'}))}</span><span><b>${esc(e.ti[L]||e.ti.en||e.ti.fr)}</b><em>${esc((e.c||[]).map(c=>PL[c]?nm(PL[c]):c).slice(0,4).join(', '))}${e.pl?' · '+esc(e.pl):''}</em><small>${esc(U[L].inD(x.n<0?0:x.n))}${e.t?' · '+esc(e.t):''}</small></span></button>`};
@@ -962,8 +1123,8 @@ function agendaHTML(){const A={fr:['Cette semaine dans le monde','Ce mois-ci','R
   return`<h3 class="agh">${esc(A[0])}</h3>${wk.length?wk.map(row).join(''):`<p class="lede">${esc(A[2])}</p>`}${mo.length?`<h3 class="agh">${esc(A[1])}</h3>${mo.map(row).join('')}`:''}<div style="height:14px"></div>`}
 function pNews(){const u=U[L];if(!N)return'';let near=null;if(me){const ids=new Set([me.key,...nearest(me,6).map(n=>n.c.id)]);near=x=>(x.c||[]).some(id=>ids.has(id))}
   const it=[...N.items].filter(x=>nfl==='all'||!near||near(x)).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,40);
-  return agendaHTML()+`<h3 class="agh">${esc(u.news)}</h3><div class="chips" style="margin-bottom:10px">${[['all',u.allN],['near',u.nearMe]].map(o=>`<button class="chip" data-nf="${o[0]}" aria-pressed="${nfl===o[0]}">${esc(o[1])}</button>`).join('')}</div><p class="lede">${esc(u.upd(dfmt(N.updated)))}</p><ul class="nlist">${it.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.ti)}</a><small>${esc(x.src)} · ${dfmt(x.d)}</small></li>`).join('')||'<li>—</li>'}</ul>`}
-function pPart(){const i=li();return`<div class="pa">${PA.map(p=>`<div class="pc"><span class="av" style="background:${p.c}">${esc(p.n[0])}</span><b style="font-size:18px">${esc(p.n)}</b><small style="color:var(--mut)">${esc(p.h)}</small><span>${esc(p.d[i])}</span><a class="f" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(U[L].follow)}</a></div>`).join('')}</div>`}
+  return agendaHTML()+`<h3 class="agh">${esc(u.news)}</h3><div class="chips" style="margin-bottom:10px">${[['all',u.allN],['near',u.nearMe]].map(o=>`<button class="chip" data-nf="${o[0]}" aria-pressed="${nfl===o[0]}">${esc(o[1])}</button>`).join('')}</div><p class="lede">${esc(u.upd(dfmt(N.updated)))}</p><ul class="nlist">${it.map(x=>`<li><a href="${esc(su(x.u))}" target="_blank" rel="noopener">${esc(x.ti)}</a><small>${esc(x.src)} · ${dfmt(x.d)}</small></li>`).join('')||'<li>—</li>'}</ul>`}
+function pPart(){const i=li();return`<div class="pa">${PA.map(p=>`<div class="pc"><span class="av" style="background:${p.c}">${esc(p.n[0])}</span><b style="font-size:18px">${esc(p.n)}</b><small style="color:var(--mut)">${esc(p.h)}</small><span>${esc(p.d[i])}</span><a class="f" href="${esc(su(p.u))}" target="_blank" rel="noopener">${esc(U[L].follow)}</a></div>`).join('')}</div>`}
 function pAbout(){return L==='fr'?`<p>Les chiffres par pays viennent du ministère indien des Affaires extérieures (MEA), « Population of Overseas Indians », janvier 2026 : 37 280 845 personnes, dont 17 760 528 NRI (citoyens indiens vivant à l'étranger) et 19 520 317 PIO (personnes d'origine indienne d'une autre nationalité). Ce sont des estimations des ambassades, qui diffèrent parfois des recensements nationaux.</p><p>L'ONU (International Migrant Stock 2024) compte les personnes nées en Inde vivant ailleurs : 18,5 millions, la première diaspora du monde. Selon la Banque mondiale, les Indiens de l'étranger ont envoyé 129,1 milliards de dollars vers l'Inde en 2024.</p><p>Les fiches par thème résument les sources de la médiathèque ; le « regard critique » présente les débats sans prendre parti. Le globe s'ouvre sur votre région, estimée d'après le fuseau horaire de votre appareil : rien n'est envoyé ni enregistré. Les actus sont actualisées chaque jour.</p>`:`<p>Country figures come from India's Ministry of External Affairs (MEA), "Population of Overseas Indians", January 2026: 37,280,845 people, including 17,760,528 NRIs (Indian citizens living abroad) and 19,520,317 PIOs (people of Indian origin with another nationality). These are embassy estimates and sometimes differ from national censuses.</p><p>The UN (International Migrant Stock 2024) counts people born in India living elsewhere: 18.5 million, the world's largest diaspora. According to the World Bank, Indians abroad sent 129.1 billion dollars to India in 2024.</p><p>Theme pages summarise the sources in the library; the "critical view" presents debates without taking sides. The globe opens on your region, estimated from your device's time zone: nothing is sent or stored. News is refreshed every day.</p>`}
 $('#mBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.pg){page=b.dataset.pg;menu();return}
@@ -1020,6 +1181,26 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='sform')return;e.p
     await ref.set({items:[...cur,it].slice(-200)});SDONE='ok'}catch(err){SDONE='err'}
   SBUSY=false;menu();const b=$('#mBody');if(b)b.scrollTop=0;sMine();setTimeout(()=>{SDONE=''},8000)});
 /* language */
+
+/* mini-film du bateau d'arrivée + glisser pour revenir au globe (gestes, Emil Kowalski) */
+function shipScene(h){const p=PL[sel];if(!p)return;const sh=SH.find(x=>x.id===sel);if(!sh||!h||h.querySelector('.scene'))return;
+  const wave=(y,c,o)=>`<path d="M0 ${y} ${Array.from({length:13},(_,i)=>`q50 ${i%2?14:-14} 100 0`).join(' ')} V200 H0Z" fill="${c}" opacity="${o}"/>`;
+  const boat=`<g class="boat"><path d="M-46 0h92l-12 16h-68z" fill="#120c1c"/><path d="M-24 0V-58M4 0V-66M28 0V-46" stroke="#120c1c" stroke-width="2.4"/><path d="M-22-54q16 12 0 26zM6-62q20 15 0 32zM30-42q13 10 0 22z" fill="#fff6e0" opacity=".92"/><path d="M-46 0l-10-8" stroke="#120c1c" stroke-width="2"/></g>`;
+  const d=document.createElement('div');d.className='scene';d.setAttribute('aria-hidden','true');
+  d.innerHTML=`<svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice"><circle class="sun" cx="930" cy="70" r="46" fill="#ffd36b" opacity=".85"/>
+   <g class="w3">${wave(120,'#0f2a4f',.55)}</g><g class="ship" transform="translate(0 128)">${boat}</g><g class="w2">${wave(140,'#12305a',.8)}</g><g class="w1">${wave(160,'#0b1d3a',1)}</g></svg>
+   <span class="stag">${esc(sh.ship||'')}${sh.ship?' · ':''}${esc(sh.d.slice(0,4))}</span>`;
+  h.prepend(d)}
+new MutationObserver(()=>shipScene($('#shs .head:not(.sm)'))).observe($('#shs'),{childList:true});
+{const sh=$('#sheet');let x0=null,t0=0,dx=0,drag=false;
+ sh.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.clientX>28||!open)return;x0=e.clientX;t0=performance.now();dx=0;drag=true;sh.style.transition='none'},{passive:true});
+ addEventListener('pointermove',e=>{if(!drag)return;dx=Math.max(0,e.clientX-x0);sh.style.translate=dx+'px 0'},{passive:true});
+ const end=()=>{if(!drag)return;drag=false;const v=dx/Math.max(1,performance.now()-t0);sh.style.transition='translate .32s cubic-bezier(.32,.72,0,1)';
+   if(v>.11||dx>innerWidth*.35){sh.style.translate=innerWidth+'px 0';setTimeout(()=>{$('#shx').click();sh.style.transition='none';sh.style.translate='';requestAnimationFrame(()=>sh.style.transition='')},300)}else{sh.style.translate='';setTimeout(()=>sh.style.transition='',340)}};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end)}
+
+/* critique F1 : le logo sert de retour au globe quand une page pays est ouverte */
+{const br=document.querySelector('.brand');br.setAttribute('role','button');br.tabIndex=0;const go=()=>{if(open)$('#shx').click()};br.addEventListener('click',go);br.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})}
 function legendG(){const e=$('#glg');if(!e)return;if(!G){e.hidden=true;return}
   const R=[['#7a1268',14,["plus de 500 000","over 500,000","5 லட்சத்துக்கு மேல்","5 लाख से अधिक"]],['#c2307a',10,["100 000 à 500 000","100,000 to 500,000","1 முதல் 5 லட்சம்","1 से 5 लाख"]],['#f28cb8',7,["moins de 100 000","under 100,000","1 லட்சத்துக்குக் குறைவு","1 लाख से कम"]]];
   e.innerHTML=`<b>${esc(tr(["Nombre d'Indiens","Number of Indians","இந்தியர்களின் எண்ணிக்கை","भारतीयों की संख्या"]))}</b>${R.map(([c,z,t])=>`<span><i style="background:${c};width:${z}px;height:${z}px"></i>${esc(tr(t))}</span>`).join('')}<small>${esc(tr(["Plus le cylindre est haut, plus ils sont nombreux","The taller the bar, the more people","உயரமான தூண் = அதிகம் பேர்","ऊँचा स्तंभ = अधिक लोग"]))}</small>`;e.hidden=false}
