@@ -79,6 +79,26 @@
       <div id="collGrid"></div>
     </section>
 
+    <section class="zv" id="videos">
+      <style>
+        .zv{padding:0 max(5vw,16px) 22vh;position:relative;z-index:1}
+        .zv-head{text-align:center;margin-bottom:8vh}
+        .zv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;max-width:1240px;margin:0 auto}
+        .zv figure{margin:0}
+        .zv video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;border-radius:3px;cursor:pointer}
+        .zv figcaption{margin-top:12px;font-family:var(--sans);font-size:17px;line-height:1.3}
+        .zv figcaption .mono{display:block;margin-top:4px;font-size:12px;letter-spacing:.06em;color:var(--ash)}
+        .zv figcaption small{display:block;margin-top:2px;font-size:11px;color:var(--ash)}
+      </style>
+      <header class="zv-head">
+        <p class="mono ash" id="zvK">LE MONDE EN MOUVEMENT</p>
+        <h2 class="coll-title" id="zvT">Quatre fêtes, de 1913 à aujourd’hui</h2>
+        <p class="coll-sub" id="zvS">Singapour, Paris, New York : la diaspora en images animées.</p>
+        <p class="mono ash" id="zvM">VIDÉOS — WIKIMEDIA COMMONS</p>
+      </header>
+      <div class="zv-grid" id="zvGrid"></div>
+    </section>
+
     <!-- ─── 5 · DEVISE — train de mots-clés géants sur bande lime ─── -->
     <div class="band" id="temps">
       <div class="diag to-lime" aria-hidden="true"></div>
@@ -203,5 +223,6 @@
 
   <script src="content.js"></script>
   <script src="app.js"></script>
+  <script src="videos.js"></script>
 </body>
 </html>
