@@ -37,10 +37,10 @@ window.SITE_CONTENT = {
 
   proof: {
     layout: 'masonry',
-    kicker: 'HUIT ESCALES',
-    title: 'Une même origine, huit histoires',
+    kicker: 'VINGT ESCALES',
+    title: 'Une même origine, vingt histoires',
     sub: 'Chaque pays a reçu l’Inde à sa façon, et l’a faite sienne.',
-    meta: 'HUIT PAYS — 1834 → AUJOURD’HUI',
+    meta: 'VINGT PAYS — 1834 → AUJOURD’HUI · CHIFFRES : MEA',
     projects: [
       { img: 'images/pr-1.jpg', title: 'Guadeloupe', meta: 'ANTILLES — DEPUIS 1854' },
       { img: 'images/pr-2.jpg', title: 'Martinique', meta: 'ANTILLES — DEPUIS 1853' },
@@ -49,7 +49,19 @@ window.SITE_CONTENT = {
       { img: 'images/pr-5.jpg', title: 'Trinité-et-Tobago', meta: 'CARAÏBES — DEPUIS 1845' },
       { img: 'images/pr-6.jpg', title: 'Guyana', meta: 'AMÉRIQUE DU SUD — DEPUIS 1838' },
       { img: 'images/pr-7.jpg', title: 'Afrique du Sud', meta: 'NATAL — DEPUIS 1860' },
-      { img: 'images/pr-8.jpg', title: 'Fidji', meta: 'PACIFIQUE — DEPUIS 1879' }
+      { img: 'images/pr-8.jpg', title: 'Fidji', meta: 'PACIFIQUE — DEPUIS 1879' },
+      { img: 'img/ind/ind-5-meenakshi-temple-madurai-india.jpg', title: 'Inde', meta: 'ASIE — LE POINT DE DÉPART' },
+      { img: 'img/usa/usa-1-74th-street-east-sidewalk-between-37th-ave-and-37t.jpg', title: 'États-Unis', meta: 'AMÉRIQUE DU NORD — 6,1 MILLIONS' },
+      { img: 'img/are/are-0-baps-shri-swaminarayan-hindu-mandir-night-view.jpg', title: 'Émirats arabes unis', meta: 'GOLFE — 4,3 MILLIONS' },
+      { img: 'img/can/can-0-gerrard-street-toronto.jpg', title: 'Canada', meta: 'AMÉRIQUE DU NORD — 3,2 MILLIONS' },
+      { img: 'img/mys/mys-0-gombak-selangor-batu-caves-01.jpg', title: 'Malaisie', meta: 'ASIE DU SUD-EST — 2,9 MILLIONS' },
+      { img: 'img/chap/lka-religion.jpg', title: 'Sri Lanka', meta: 'ASIE DU SUD — 1,6 MILLION' },
+      { img: 'img/gbr/gbr-0-neasden-baps-shri-swaminarayan-hindu-mandir-geogra.jpg', title: 'Royaume-Uni', meta: 'EUROPE — 1,3 MILLION' },
+      { img: 'img/chap/aus-religion.jpg', title: 'Australie', meta: 'OCÉANIE — 846 000' },
+      { img: 'img/sgp/sgp-2-sri-mariamman-temple-singapore-3-amk.jpg', title: 'Singapour', meta: 'ASIE DU SUD-EST — 483 000' },
+      { img: 'img/sur/sur-1-lalla-rookh-complex-3.jpg', title: 'Suriname', meta: 'AMÉRIQUE DU SUD — DEPUIS 1873' },
+      { img: 'img/chap/ken-religion.jpg', title: 'Kenya', meta: 'AFRIQUE DE L’EST — 80 000' },
+      { img: 'img/chap/fra-religion.jpg', title: 'France', meta: 'EUROPE — 109 000' }
     ],
     features: []
   },
@@ -121,9 +133,9 @@ window.SITE_I18N = {
     positioning: 'Indians of the world, country by country.',
     manifesto: { text: 'From the Antilles to the Pacific islands, millions of families carry a part of India. ZINDIEN gathers their temples, festivals and food on [[a single globe]]. Each country tells its own Indian story.' },
     proof: {
-      kicker: 'EIGHT STOPS', title: 'One origin, eight stories',
+      kicker: 'TWENTY STOPS', title: 'One origin, twenty stories',
       sub: 'Each country received India in its own way, and made it its own.',
-      meta: 'EIGHT COUNTRIES — 1834 → TODAY',
+      meta: 'TWENTY COUNTRIES — 1834 → TODAY · FIGURES: MEA',
       projects: [
         { title: 'Guadeloupe', meta: 'ANTILLES — SINCE 1854' },
         { title: 'Martinique', meta: 'ANTILLES — SINCE 1853' },
@@ -132,7 +144,19 @@ window.SITE_I18N = {
         { title: 'Trinidad and Tobago', meta: 'CARIBBEAN — SINCE 1845' },
         { title: 'Guyana', meta: 'SOUTH AMERICA — SINCE 1838' },
         { title: 'South Africa', meta: 'NATAL — SINCE 1860' },
-        { title: 'Fiji', meta: 'PACIFIC — SINCE 1879' }
+        { title: 'Fiji', meta: 'PACIFIC — SINCE 1879' },
+        { title: 'India', meta: 'ASIA — WHERE IT BEGAN' },
+        { title: 'United States', meta: 'NORTH AMERICA — 6.1 MILLION' },
+        { title: 'United Arab Emirates', meta: 'GULF — 4.3 MILLION' },
+        { title: 'Canada', meta: 'NORTH AMERICA — 3.2 MILLION' },
+        { title: 'Malaysia', meta: 'SOUTHEAST ASIA — 2.9 MILLION' },
+        { title: 'Sri Lanka', meta: 'SOUTH ASIA — 1.6 MILLION' },
+        { title: 'United Kingdom', meta: 'EUROPE — 1.3 MILLION' },
+        { title: 'Australia', meta: 'OCEANIA — 846,000' },
+        { title: 'Singapore', meta: 'SOUTHEAST ASIA — 483,000' },
+        { title: 'Suriname', meta: 'SOUTH AMERICA — SINCE 1873' },
+        { title: 'Kenya', meta: 'EAST AFRICA — 80,000' },
+        { title: 'France', meta: 'EUROPE — 109,000' }
       ]
     },
     motto: {
@@ -174,9 +198,9 @@ window.SITE_I18N = {
     positioning: 'உலக இந்தியர்கள், நாடு நாடாக.',
     manifesto: { text: 'ஆன்டிலீஸ் தீவுகள் முதல் பசிபிக் தீவுகள் வரை, லட்சக்கணக்கான குடும்பங்கள் இந்தியாவின் ஒரு பகுதியைத் தம்முடன் சுமந்து வாழ்கின்றன. அவர்களின் கோயில்கள், திருவிழாக்கள், உணவு அனைத்தையும் ZINDIEN [[ஒரே உருண்டையில்]] ஒன்றிணைக்கிறது. ஒவ்வொரு நாடும் தன் இந்திய வரலாற்றைத் தானே சொல்கிறது.' },
     proof: {
-      kicker: 'எட்டு நிறுத்தங்கள்', title: 'ஒரே வேர், எட்டு கதைகள்',
+      kicker: 'இருபது நிறுத்தங்கள்', title: 'ஒரே வேர், இருபது கதைகள்',
       sub: 'ஒவ்வொரு நாடும் இந்தியாவைத் தன் வழியில் ஏற்று, தனதாக்கிக் கொண்டது.',
-      meta: 'எட்டு நாடுகள் — 1834 → இன்று',
+      meta: 'இருபது நாடுகள் — 1834 → இன்று · எண்ணிக்கை: MEA',
       projects: [
         { title: 'குவாதலூப்', meta: 'ஆன்டிலீஸ் — 1854 முதல்' },
         { title: 'மார்டினிக்', meta: 'ஆன்டிலீஸ் — 1853 முதல்' },
@@ -185,7 +209,19 @@ window.SITE_I18N = {
         { title: 'டிரினிடாட் & டொபாகோ', meta: 'கரீபியன் — 1845 முதல்' },
         { title: 'கயானா', meta: 'தென் அமெரிக்கா — 1838 முதல்' },
         { title: 'தென்னாப்பிரிக்கா', meta: 'நடால் — 1860 முதல்' },
-        { title: 'பிஜி', meta: 'பசிபிக் — 1879 முதல்' }
+        { title: 'பிஜி', meta: 'பசிபிக் — 1879 முதல்' },
+        { title: 'இந்தியா', meta: 'ஆசியா — தொடக்கப் புள்ளி' },
+        { title: 'அமெரிக்கா', meta: 'வட அமெரிக்கா — 61 லட்சம்' },
+        { title: 'ஐக்கிய அரபு எமிரேட்ஸ்', meta: 'வளைகுடா — 43 லட்சம்' },
+        { title: 'கனடா', meta: 'வட அமெரிக்கா — 32 லட்சம்' },
+        { title: 'மலேசியா', meta: 'தென்கிழக்கு ஆசியா — 29 லட்சம்' },
+        { title: 'இலங்கை', meta: 'தெற்காசியா — 16 லட்சம்' },
+        { title: 'ஐக்கிய இராச்சியம்', meta: 'ஐரோப்பா — 13 லட்சம்' },
+        { title: 'ஆஸ்திரேலியா', meta: 'ஓசியானியா — 8.5 லட்சம்' },
+        { title: 'சிங்கப்பூர்', meta: 'தென்கிழக்கு ஆசியா — 4.8 லட்சம்' },
+        { title: 'சுரினாம்', meta: 'தென் அமெரிக்கா — 1873 முதல்' },
+        { title: 'கென்யா', meta: 'கிழக்கு ஆப்பிரிக்கா — 80,000' },
+        { title: 'பிரான்ஸ்', meta: 'ஐரோப்பா — 1.1 லட்சம்' }
       ]
     },
     motto: {
@@ -227,9 +263,9 @@ window.SITE_I18N = {
     positioning: 'दुनिया के भारतीय, देश-दर-देश।',
     manifesto: { text: 'एंटीलीज़ से लेकर प्रशांत के द्वीपों तक, लाखों परिवार अपने भीतर भारत का एक अंश लिए जीते हैं। ZINDIEN उनके मंदिरों, त्योहारों और खान-पान को [[एक ही ग्लोब]] पर लाता है। हर देश अपनी भारतीय कहानी खुद सुनाता है।' },
     proof: {
-      kicker: 'आठ पड़ाव', title: 'एक ही जड़, आठ कहानियाँ',
+      kicker: 'बीस पड़ाव', title: 'एक ही जड़, बीस कहानियाँ',
       sub: 'हर देश ने भारत को अपने ढंग से अपनाया और उसे अपना बना लिया।',
-      meta: 'आठ देश — 1834 → आज',
+      meta: 'बीस देश — 1834 → आज · आँकड़े: MEA',
       projects: [
         { title: 'ग्वादलूप', meta: 'एंटीलीज़ — 1854 से' },
         { title: 'मार्टीनिक', meta: 'एंटीलीज़ — 1853 से' },
@@ -238,7 +274,19 @@ window.SITE_I18N = {
         { title: 'त्रिनिदाद और टोबैगो', meta: 'कैरिबियन — 1845 से' },
         { title: 'गयाना', meta: 'दक्षिण अमेरिका — 1838 से' },
         { title: 'दक्षिण अफ़्रीका', meta: 'नटाल — 1860 से' },
-        { title: 'फ़िजी', meta: 'प्रशांत — 1879 से' }
+        { title: 'फ़िजी', meta: 'प्रशांत — 1879 से' },
+        { title: 'भारत', meta: 'एशिया — जहाँ से शुरुआत हुई' },
+        { title: 'अमेरिका', meta: 'उत्तरी अमेरिका — 61 लाख' },
+        { title: 'संयुक्त अरब अमीरात', meta: 'खाड़ी — 43 लाख' },
+        { title: 'कनाडा', meta: 'उत्तरी अमेरिका — 32 लाख' },
+        { title: 'मलेशिया', meta: 'दक्षिण-पूर्व एशिया — 29 लाख' },
+        { title: 'श्रीलंका', meta: 'दक्षिण एशिया — 16 लाख' },
+        { title: 'ब्रिटेन', meta: 'यूरोप — 13 लाख' },
+        { title: 'ऑस्ट्रेलिया', meta: 'ओशिनिया — 8.5 लाख' },
+        { title: 'सिंगापुर', meta: 'दक्षिण-पूर्व एशिया — 4.8 लाख' },
+        { title: 'सूरीनाम', meta: 'दक्षिण अमेरिका — 1873 से' },
+        { title: 'केन्या', meta: 'पूर्वी अफ़्रीका — 80,000' },
+        { title: 'फ़्रांस', meta: 'यूरोप — 1.1 लाख' }
       ]
     },
     motto: {
@@ -395,7 +443,7 @@ window.SITE_I18N = {
     const SPEEDS = [-0.05, 0.06, -0.028, 0.085];
     grid.innerHTML = SPEEDS.map((s, ci) =>
       `<div class="col" data-pspeed="${s}">` +
-      C.proof.projects.slice(ci * 2, ci * 2 + 2).map((p) =>
+      C.proof.projects.filter((p, i) => i % 4 === ci).map((p) =>
         `<figure class="card"><div class="card-img"><img src="${p.img}" alt="${p.title} — ${p.meta}"></div><figcaption>${p.title}<span class="mono">${p.meta}</span></figcaption></figure>`
       ).join('') + '</div>'
     ).join('');
