@@ -44,11 +44,11 @@
     Vibhishana: { skin: '#c99868', cloth: '#2f5fa8', sash: '#f2b632', top: '#c99868', crown: '#e2b13c', hair: '#14090a' },
   };
   // painted figures (cut out of the generated pictures): used when the picture is loaded, otherwise the shadow puppet below is drawn
-  const KEYS = ['rama', 'sita', 'hanuman', 'ravana', 'lakshmana', 'bharata', 'sugriva', 'vali', 'guha', 'rishi', 'shabari', 'surpanakha', 'rakshasa', 'dasharatha', 'kaikeyi', 'kumbhakarna', 'indrajit', 'vibhishana', 'vishvamitra', 'janaka', 'parashurama', 'valmiki', 'lavakusha', 'tataka', 'ahalya', 'kausalya', 'bhumi'], ALIAS = { bharadvaja: 'rishi' }, IM = {};
-  const SIZE = { ravana: 146, kumbhakarna: 180, shabari: 112, dasharatha: 122, rishi: 124, rakshasa: 132, guha: 124, hanuman: 126, tataka: 150, lavakusha: 104, parashurama: 134, vishvamitra: 126, valmiki: 124, kausalya: 118, ahalya: 116, bhumi: 130, janaka: 124 };
+  const KEYS = ['rama', 'sita', 'hanuman', 'ravana', 'lakshmana', 'bharata', 'sugriva', 'vali', 'guha', 'rishi', 'shabari', 'surpanakha', 'rakshasa', 'dasharatha', 'kaikeyi', 'kumbhakarna', 'indrajit', 'vibhishana', 'vishvamitra', 'janaka', 'parashurama', 'valmiki', 'lavakusha', 'tataka', 'ahalya', 'kausalya', 'bhumi', 'rama_sansarc', 'rama_tend', 'rama_casse', 'rama_tir', 'rama_bebe', 'sita_pleurs', 'sita_assise', 'sita_portee', 'hanuman_vol', 'hanuman_genou', 'arc_shiva'], ALIAS = { bharadvaja: 'rishi' }, IM = {};
+  const SIZE = { ravana: 146, kumbhakarna: 180, shabari: 112, dasharatha: 122, rishi: 124, rakshasa: 132, guha: 124, hanuman: 126, tataka: 150, lavakusha: 104, parashurama: 134, vishvamitra: 126, valmiki: 124, kausalya: 118, ahalya: 116, bhumi: 130, janaka: 124, rama_sansarc: 128, rama_tend: 128, rama_casse: 128, rama_tir: 128, rama_bebe: 52, sita_pleurs: 118, sita_assise: 74, sita_portee: 118, hanuman_vol: 64, hanuman_genou: 100, arc_shiva: 30 };
   window.__SZ = SIZE; KEYS.forEach(k => { const i = new Image(); i.src = 'chars/' + k + '.webp'; IM[k] = i; });
   function painted(g, p, name) {
-    const k0 = String(name || '').toLowerCase(), key = ALIAS[k0] || k0, im = IM[key];
+    const k0 = String(name || '').toLowerCase(); let key = ALIAS[k0] || k0; if (p.pose && IM[key + '_' + p.pose]) key = key + '_' + p.pose; const im = IM[key];
     if (!im || !im.complete || !im.naturalWidth) return false;
     const s = p.s || 1, f = p.face || 1, w = p.walk || 0, h = (SIZE[key] || 128) * s * (p.kneel ? .82 : 1), wd = im.naturalWidth / im.naturalHeight * h;
     const bob = Math.abs(Math.cos(w)) * 2 * s, br = Math.sin(performance.now() / 600 + p.x) * .8;
@@ -57,6 +57,7 @@
     g.translate(0, -bob - br); g.rotate(Math.sin(w) * .035 * f); g.scale(f, 1);
     g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -wd / 2, -h, wd, h); g.restore(); return true;
   }
+  function pic(g, key, x, y, h, flip, rot) { const im = IM[key]; if (!im || !im.complete || !im.naturalWidth) return false; const w = im.naturalWidth / im.naturalHeight * h; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(flip ? -1 : 1, 1); g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -w / 2, -h, w, h); g.restore(); return true; }
   function puppet(g, p) {
     const who = nameTag(g, p);
     if (painted(g, p, p.hero || who)) return;
@@ -205,7 +206,7 @@
       const dx = ddx; if (k > .5 && k < .85) arrow(g, 110 + (k - .5) / .35 * (dx - 110), H - 80); impact(g, dx, H - 48, (k - .85) / .15);
       if (k > .85) bubble(g, '« Ô Lakshmana ! »', 340, 36); },
     12(g, t) { sky(g, ...NIGHT); const cx = 300 + Math.sin(t) * 20; chariot(g, cx, 142, 1);
-      ravana(g, cx + 20, 134, .42, t, 3.3); puppet(g, { x: cx - 22, y: 134, s: .4, female: true, arm: 2.4 });
+      ravana(g, cx + 20, 134, .42, t, 3.3); puppet(g, { x: cx - 22, y: 134, s: .4, female: true, arm: 2.4, pose: 'portee' });
       bird(g, 140 + Math.sin(t * 1.4) * 60, 70 + Math.cos(t * 2) * 18, t, 1);
       for (let i = 0; i < 5; i++) { const k = (t * .45 + i / 5) % 1; g.globalAlpha = 1 - k * .7; feather(g, 165 + i * 34 + Math.sin(t * 3 + i) * 12, 85 + k * 125, Math.sin(t * 2.4 + i) * .9, .9); g.globalAlpha = 1; }
       word(g, 'KRAAA !', 150, 40, t, '#f0c24a'); },
@@ -222,7 +223,7 @@
       g.fillStyle = '#6b6a3a'; g.fillRect(W - 46, H - 84, 3, 14); g.fillRect(W - 36, H - 90, 3, 20);
       for (let i = 1; i <= 6; i++) { const kk = k - i * .025; if (kk < 0) continue; const tx = 40 + kk * 400, ty = H - 50 - Math.sin(kk * Math.PI) * 80;   // speed trail
         g.fillStyle = `rgba(255,236,190,${.35 - i * .05})`; g.beginPath(); g.ellipse(tx, ty + 10, 12 - i, 5 - i * .5, -.4 + kk, 0, TAU); g.fill(); }
-      g.save(); g.translate(x, y); g.rotate(-.6 + k * .9); puppet(g, { x: 0, y: 40, s: .85, tail: true, arm: -2.6, walk: 2 }); g.restore();
+      g.save(); g.translate(x, y); g.rotate(-.6 + k * .9); puppet(g, { x: 0, y: 34, s: .85, tail: true, arm: -2.6, walk: 2, pose: 'vol' }); g.restore();
       const sr = Math.sin(t * 1.5) * 6;                                                              // Surasa, mother of serpents, rising from the waves
       g.strokeStyle = '#2a4a2a'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(232, H - 36); g.bezierCurveTo(226, H - 80, 262, H - 86 + sr, 250, H - 112 + sr); g.stroke();
       g.fillStyle = '#2a4a2a'; g.beginPath(); g.ellipse(254, H - 116 + sr, 13, 8, -.3, 0, TAU); g.fill();
@@ -230,7 +231,7 @@
       g.fillStyle = '#f0c24a'; g.beginPath(); g.arc(252, H - 120 + sr, 1.8, 0, TAU); g.fill();
       bubble(g, '100 yojanas !', 380, 34); },
     18(g, t) { sky(g, ...NIGHT); ground(g, '#1e130a'); trunk(g, 91, H - 18, H - 64, '#1a2a14'); foliage(g, 90, 50, 54, t, '#1a2a14');
-      puppet(g, { x: 120, y: H - 18, female: true, arm: 1.6 }); puppet(g, { x: 230, y: H - 18, face: -1, s: .7, tail: true, arm: 3.4 });
+      puppet(g, { x: 120, y: H - 18, female: true, arm: 1.6 }); puppet(g, { x: 230, y: H - 18, face: -1, s: .7, tail: true, arm: 3.4, pose: 'genou' });
       const r = 3 + Math.sin(t * 4); g.strokeStyle = '#f5d36a'; g.lineWidth = 2; g.beginPath(); g.arc(196, H - 66, r + 3, 0, TAU); g.stroke();
       bubble(g, "L'anneau de Rama…", 220, 40); },
     19(g, t) { sky(g, '#3a1d18', '#c2502a'); g.fillStyle = '#1e0f08'; for (let i = 0; i < 9; i++) { const x = i * 56, h = 50 + (i * 37 % 60); g.fillRect(x, H - 18 - h, 46, h); g.beginPath(); g.moveTo(x - 4, H - 18 - h); g.lineTo(x + 23, H - 40 - h); g.lineTo(x + 50, H - 18 - h); g.fill(); fire(g, x + 23, H - 30 - h, t + i * .3, 8, .8); }
@@ -320,7 +321,7 @@
     if (B.won) { word(g, 'VICTOIRE !', W / 2, 80, Math.min((now - B.won) / 1000, 1.2), '#f0c24a'); if (!B.petals) { B.petals = 1; const c = document.getElementById('thcap'); if (c) c.textContent = matchMedia('(pointer: coarse)').matches ? L('Ravana est vaincu ! Touchez pour rejouer', 'Ravana is defeated! Tap to play again') : L('Ravana est vaincu ! Clic ou R : rejouer · Échap : fermer', 'Ravana is defeated! Click or R: play again · Esc: close'); document.getElementById('theatre').classList.add('won'); if (window.petals) petals(); if (window.MUSIC) MUSIC.sfx('win'); } }
     else B.petals = 0;
   };
-  window.SCENES = S; window.SK = { feather, arrow, impact, foliage, trunk, puppet, sky, ground, waves, bird, word, bubble, fire, ravana, chariot, deer, limb, sun, HERO, noTags: () => { tagN = 99; tagT = 9; tagI = 0; } };
+  window.SCENES = S; window.SK = { pic, feather, arrow, impact, foliage, trunk, puppet, sky, ground, waves, bird, word, bubble, fire, ravana, chariot, deer, limb, sun, HERO, noTags: () => { tagN = 99; tagT = 9; tagI = 0; } };
   let raf = null, GR = null;
   function finish(g, t) {
     const hz = g.createLinearGradient(0, H - 70, 0, H); hz.addColorStop(0, 'rgba(240,220,180,0)'); hz.addColorStop(1, 'rgba(240,220,180,.22)'); g.fillStyle = hz; g.fillRect(0, H - 70, W, 70);
@@ -360,7 +361,7 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480, TAU
       K.bubble(g, 'Goûte, elles sont sucrées !', 250, 34); },
     14(g, t) { K.sky(g, '#f3d9a0', '#c98a4a'); K.ground(g); g.fillStyle = '#5a3a1c'; g.beginPath(); g.ellipse(400, H - 18, 120, 70, 0, Math.PI, 0); g.fill();
       K.puppet(g, { x: 130, y: H - 18, bow: true, arm: 1.0 }); K.puppet(g, { x: 170, y: H - 18, bow: true, arm: 1.1 });
-      const k = Math.min(1, (t % 5) / 1.8); K.puppet(g, { x: 300 - k * 70, y: H - 18, face: -1, kneel: k >= 1, tail: true, arm: k >= 1 ? 3.6 : 3.2, walk: k < 1 ? t * 6 : 0 });
+      const k = Math.min(1, (t % 5) / 1.8); K.puppet(g, { x: 300 - k * 70, y: H - 18, face: -1, kneel: k >= 1, tail: true, arm: k >= 1 ? 3.6 : 3.2, walk: k < 1 ? t * 6 : 0, pose: k >= 1 ? 'genou' : undefined });
       K.bubble(g, 'Hanuman reconnaît Rama', 300, 34); },
     22(g, t) { K.sky(g, '#f1d39a', '#d28d4e'); K.waves(g, t, H - 52, '#3f6e78', 4); K.ground(g, '#6b5434');
       g.fillStyle = '#4a3a2c'; g.beginPath(); g.ellipse(300, H - 24, 28, 8, 0, 0, TAU); g.fill(); g.beginPath(); g.roundRect(289, H - 66, 22, 42, 11); g.fill();
@@ -415,23 +416,20 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480, TAU
       g.save(); g.globalAlpha = Math.min(1, k * 4, (1 - k) * 4); g.fillStyle = 'rgba(255,226,150,.5)'; g.beginPath(); g.arc(fx, by, 22, 0, TAU); g.fill();
       g.fillStyle = '#e8b830'; g.strokeStyle = '#8a4a10'; g.lineWidth = 1.2; g.beginPath(); g.ellipse(fx, by, 15, 6, 0, 0, Math.PI); g.lineTo(fx - 15, by); g.fill(); g.stroke();
       g.fillStyle = '#fbf3dc'; g.beginPath(); g.ellipse(fx, by, 15, 3.5, 0, 0, TAU); g.fill(); g.stroke(); g.restore();
-      K.puppet(g, { x: 120, y: H - 18, hero: 'Dasharatha' }); K.puppet(g, { x: 360, y: H - 18, hero: 'Kausalya', face: -1 });
+      K.puppet(g, { x: 120, y: H - 18, hero: 'Dasharatha' }); K.puppet(g, { x: 360, y: H - 18, hero: 'Kausalya', face: -1 }); K.pic(g, 'rama_bebe', 300, H - 18, 34 + Math.sin(t * 2) * 1.2);
       K.bubble(g, 'Quatre fils sont nés !', 240, 26); },
     2(g, t) { K.sky(g, ...DUSK); for (let i = 0; i < 9; i++) { K.trunk(g, 10 + i * 58, H - 18, 70 + (i % 3) * 14, '#3a2414'); K.foliage(g, 10 + i * 58, H - 100 - (i % 3) * 14, 26, t, '#2f4a24'); } K.ground(g, '#3a2414');
-      K.puppet(g, { x: 70, y: H - 18, s: .92, hero: 'Vishvamitra' }); K.puppet(g, { x: 170, y: H - 18, hero: 'Rama' });
+      K.puppet(g, { x: 70, y: H - 18, s: .92, hero: 'Vishvamitra' }); K.puppet(g, { x: 170, y: H - 18, hero: 'Rama', pose: 'tir', s: 1 });
       const k = (t % 2.6) / 2.6, hit = k > .62; K.puppet(g, { x: 395 + (hit ? Math.sin(t * 40) * 2 : 0), y: H - 18, hero: 'Tataka', face: -1 });
       for (let i = 0; i < 3; i++) { const q = (t * .9 + i / 3) % 1; stone(g, 360 - q * 150, 70 + q * 60 - Math.sin(q * Math.PI) * 40, 6 + i); }   // a rain of stones
       if (!hit) K.arrow(g, 205 + k / .62 * 160, 120, '#2a160a'); else K.impact(g, 380, 118, (k - .62) / .38);
       K.bubble(g, 'Protège le sacrifice, Rama !', 120, 26); },
     3(g, t) { K.sky(g, '#f4e2b4', '#e0b66e'); pillars(g, '#8a5a2c'); K.ground(g, '#6b3a1c');
       K.puppet(g, { x: 80, y: H - 18, hero: 'Janaka' }); K.puppet(g, { x: 395, y: H - 18, hero: 'Sita', face: -1 });
-      const k = (t % 4) / 4, cx = 240, cy = 112;
-      if (k < .7) { const bend = .25 + k * .9; g.strokeStyle = '#4a2a10'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy + 90 / bend * .2, 90 / Math.max(.4, bend), -Math.PI / 2 - bend * .7, -Math.PI / 2 + bend * .7); g.stroke();
-        g.strokeStyle = '#e8b830'; g.lineWidth = 2; g.stroke(); }                                                  // the bow of Shiva bends, more and more…
-      else { const f = (k - .7) / .3; g.strokeStyle = '#4a2a10'; g.lineWidth = 7; g.lineCap = 'round';           // …and snaps in two
-        [-1, 1].forEach(d => { g.save(); g.translate(cx + d * (20 + f * 40), cy - 10 + f * f * 70); g.rotate(d * f * 1.4); g.beginPath(); g.arc(-d * 40, 50, 70, -Math.PI / 2 - (d < 0 ? .75 : 0), -Math.PI / 2 + (d > 0 ? .75 : 0)); g.stroke(); g.restore(); });
-        K.impact(g, cx, cy - 20, f); K.word(g, 'CRAC !', cx, 60, (k - .7) * 4); }
-      K.puppet(g, { x: 240, y: H - 18, hero: 'Rama' }); },
+      const k = (t % 4) / 4, cx = 240;                                                                      // k<.25: the bow of Shiva waits; .25-.7: Rama bends it; then it snaps
+      if (k < .25) { K.pic(g, 'arc_shiva', 335, H - 18, 20); K.puppet(g, { x: 200, y: H - 18, hero: 'Rama', pose: 'sansarc' }); }
+      else if (k < .7) { K.puppet(g, { x: cx, y: H - 18, hero: 'Rama', pose: 'tend' }); }
+      else { const f = (k - .7) / .3; K.puppet(g, { x: cx, y: H - 18, hero: 'Rama', pose: 'casse' }); K.impact(g, cx, 70, f); K.word(g, 'CRAC !', cx, 40, (k - .7) * 4); } },
     4(g, t) { K.sky(g, ...STORM); const fl = (t % 3.2) < .12; if (fl) { g.fillStyle = 'rgba(255,250,230,.55)'; g.fillRect(0, 0, W, H); g.strokeStyle = '#fff6d8'; g.lineWidth = 2; g.beginPath(); g.moveTo(330, 10); g.lineTo(316, 40); g.lineTo(330, 44); g.lineTo(312, 80); g.stroke(); }   // lightning
       g.fillStyle = '#5a4a3a'; g.beginPath(); g.moveTo(0, H - 18); g.bezierCurveTo(120, H - 40, 300, H - 30, W, H - 50); g.lineTo(W, H - 18); g.fill(); K.ground(g, '#5a3a1c');
       K.puppet(g, { x: 70, y: H - 18, s: .9, hero: 'Dasharatha' }); K.puppet(g, { x: 200, y: H - 18, hero: 'Rama' }); K.puppet(g, { x: 380, y: H - 18, hero: 'Parashurama', face: -1 });
@@ -447,9 +445,9 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480, TAU
   function note(g, x, y, a) { g.save(); g.globalAlpha = a; g.fillStyle = '#4a2a10'; g.beginPath(); g.ellipse(x, y, 4, 3, -.4, 0, TAU); g.fill(); g.fillRect(x + 3, y - 16, 1.6, 16); g.beginPath(); g.moveTo(x + 4.6, y - 16); g.quadraticCurveTo(x + 12, y - 12, x + 9, y - 5); g.lineTo(x + 4.6, y - 12); g.fill(); g.restore(); }
   return {
     25(g, t) { K.sky(g, '#f4d9a0', '#cf9a5c'); g.fillStyle = '#b07a48'; [[10, 80], [70, 110], [150, 70]].forEach(([x, h]) => { g.fillRect(x, H - 18 - h, 56, h); g.beginPath(); g.ellipse(x + 28, H - 18 - h, 18, 16, 0, Math.PI, 0); g.fill(); }); K.ground(g, '#6b4a24');
-      K.puppet(g, { x: 110, y: H - 18, hero: 'Rama' });
+      K.puppet(g, { x: 110, y: H - 18, hero: 'Rama', pose: 'sansarc' });
       const k = Math.min(1, (t % 7) / 5), x = 260 + k * 170;                                                   // Lakshmana leads Sita away from the city
-      K.puppet(g, { x: x + 40, y: H - 18, hero: 'Lakshmana', walk: t * 5, face: -1 }); K.puppet(g, { x, y: H - 18, hero: 'Sita', walk: t * 5 + 1, face: -1 });
+      K.puppet(g, { x: x + 40, y: H - 18, hero: 'Lakshmana', walk: t * 5, face: -1 }); K.puppet(g, { x, y: H - 18, hero: 'Sita', pose: 'pleurs', walk: t * 5 + 1, face: -1 });
       K.bubble(g, 'Le peuple murmure…', 150, 26); },
     26(g, t) { K.sky(g, '#f2e6b8', '#bcd08a'); for (let i = 0; i < 6; i++) { K.trunk(g, 300 + i * 34, H - 18, 80 + (i % 2) * 20, '#4a3018'); K.foliage(g, 300 + i * 34, H - 106 - (i % 2) * 20, 26, t, '#3f6a2a'); }
       hut(g, 20, '#8a6a3a'); K.waves(g, t, H - 26, '#6a8f9a', 2); K.ground(g, '#5a4a24');
@@ -458,11 +456,11 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480, TAU
       K.bubble(g, 'Lava et Kusha sont nés', 240, 26); },
     27(g, t) { K.sky(g, '#f0d6a0', '#c98a52'); K.ground(g, '#6b3a1c');
       const k = (t % 8) / 8, open = Math.max(0, Math.min(1, (k - .2) / .2)), rise = Math.max(0, Math.min(1, (k - .35) / .25)), sink = Math.max(0, Math.min(1, (k - .65) / .25));
-      K.puppet(g, { x: 70, y: H - 18, hero: 'Rama' }); K.puppet(g, { x: 160, y: H - 18, hero: 'lavakusha', s: .9 });
+      K.puppet(g, { x: 70, y: H - 18, hero: 'Rama', pose: 'sansarc' }); K.puppet(g, { x: 160, y: H - 18, hero: 'lavakusha', s: .9 });
       if (open) { const gl = g.createRadialGradient(330, H - 18, 4, 330, H - 18, 90); gl.addColorStop(0, `rgba(255,222,140,${.9 * open})`); gl.addColorStop(1, 'rgba(255,222,140,0)'); g.fillStyle = gl; g.fillRect(230, H - 110, 200, 110);
         g.fillStyle = '#1a0d05'; g.beginPath(); g.ellipse(330, H - 16, 60 * open, 7 * open, 0, 0, TAU); g.fill(); }   // the ground splits open
       g.save(); g.beginPath(); g.rect(0, 0, W, H - 16); g.clip();
-      K.puppet(g, { x: 310, y: H - 18 + sink * 140, hero: 'Sita' });
+      K.puppet(g, { x: 310, y: H - 18 + sink * 140, hero: 'Sita', pose: 'assise' });
       K.puppet(g, { x: 385, y: rise ? H - 18 + (1 - rise) * 140 + sink * 140 : H + 400, hero: 'Bhumi', s: .95 }); g.restore();   // the Earth goddess rises, then takes Sita down
       for (let i = 0; i < 10 && sink; i++) { const q = (t * .5 + i / 10) % 1; g.fillStyle = `rgba(232,${120 + i * 10},90,${1 - q})`; g.beginPath(); g.arc(250 + i * 17, q * 150, 3, 0, TAU); g.fill(); }   // a rain of flowers
       K.bubble(g, 'Terre, ma mère, reprends-moi', 300, 26); },
@@ -470,7 +468,7 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480, TAU
       g.fillStyle = '#5a3a1c'; g.beginPath(); g.moveTo(0, H); g.lineTo(0, H - 34); g.quadraticCurveTo(120, H - 44, 190, H - 30); g.lineTo(190, H); g.fill();
       const k = Math.min(1, (t % 9) / 6), x = 150 + k * 190, y = H - 30 + k * 26;                                    // Rama walks into the river and glows
       const gl = g.createRadialGradient(x, y - 70, 6, x, y - 70, 70 + k * 30); gl.addColorStop(0, `rgba(255,236,170,${.3 + k * .6})`); gl.addColorStop(1, 'rgba(255,236,170,0)'); g.fillStyle = gl; g.fillRect(x - 110, y - 180, 220, 200);
-      g.save(); g.beginPath(); g.rect(0, 0, W, H - 30 + 4); g.clip(); g.globalAlpha = 1 - k * .55; K.puppet(g, { x, y, hero: 'Rama', walk: t * 4 }); g.restore(); K.waves(g, t + .7, H - 22, 'rgba(63,101,120,.85)', 2);   // the river closes over his feet
+      g.save(); g.beginPath(); g.rect(0, 0, W, H - 30 + 4); g.clip(); g.globalAlpha = 1 - k * .55; K.puppet(g, { x, y, hero: 'Rama', pose: 'sansarc', walk: t * 4 }); g.restore(); K.waves(g, t + .7, H - 22, 'rgba(63,101,120,.85)', 2);   // the river closes over his feet
       for (let i = 0; i < 6; i++) K.puppet(g, { x: 20 + i * 26, y: H - 32, s: .5, face: 1, walk: t * 4 + i, col: '#1a0f12', female: i % 2 === 1, norim: true, arm: 1.4 });   // all Ayodhya follows
       K.bubble(g, 'Rama retourne au ciel', 300, 26); },
   };
