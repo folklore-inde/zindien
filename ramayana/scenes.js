@@ -57,6 +57,8 @@
     g.translate(0, -bob - br); g.rotate(Math.sin(w) * .035 * f); g.scale(f, 1);
     g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -wd / 2, -h, wd, h); g.restore(); return true;
   }
+  const BI = {}; ['vanara', 'jambavan', 'surasa', 'mainaka', 'simhika'].forEach(k => { const i = new Image(); i.src = 'bestiaire/' + k + '.webp'; BI[k] = i; });
+  function bpic(g, key, x, y, h, flip, rot, al) { const im = BI[key]; if (!im || !im.complete || !im.naturalWidth) return false; const w = im.naturalWidth / im.naturalHeight * h; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(flip ? -1 : 1, 1); if (al != null) g.globalAlpha = al; g.shadowColor = 'rgba(20,8,2,.8)'; g.shadowBlur = 2; g.drawImage(im, -w / 2, -h, w, h); g.restore(); return true; }
   function pic(g, key, x, y, h, flip, rot) { const im = IM[key]; if (!im || !im.complete || !im.naturalWidth) return false; const w = im.naturalWidth / im.naturalHeight * h; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(flip ? -1 : 1, 1); g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -w / 2, -h, w, h); g.restore(); return true; }
   function puppet(g, p) {
     const who = nameTag(g, p);
@@ -223,13 +225,14 @@
       g.fillStyle = '#6b6a3a'; g.fillRect(W - 46, H - 84, 3, 14); g.fillRect(W - 36, H - 90, 3, 20);
       for (let i = 1; i <= 6; i++) { const kk = k - i * .025; if (kk < 0) continue; const tx = 40 + kk * 400, ty = H - 50 - Math.sin(kk * Math.PI) * 80;   // speed trail
         g.fillStyle = `rgba(255,236,190,${.35 - i * .05})`; g.beginPath(); g.ellipse(tx, ty + 10, 12 - i, 5 - i * .5, -.4 + kk, 0, TAU); g.fill(); }
+      const rise = (c, w) => Math.max(0, Math.min(1, 1 - Math.abs(k - c) / w));                  // each trial rises from the sea as Hanuman passes
+      const rm = rise(.22, .2), rs = rise(.52, .2), rh = rise(.8, .2);
+      if (rm > 0) { if (!bpic(g, 'mainaka', 130, H - 28 + (1 - rm) * 90, 92)) { g.fillStyle = '#b8932a'; g.beginPath(); g.moveTo(95, H - 30); g.lineTo(130, H - 90); g.lineTo(165, H - 30); g.fill(); } }
+      if (rs > 0) { const sr = Math.sin(t * 1.5) * 4; if (!bpic(g, 'surasa', 255, H - 26 + (1 - rs) * 90, 96 + sr)) { g.strokeStyle = '#2a4a2a'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(232, H - 36); g.bezierCurveTo(226, H - 80, 262, H - 86 + sr, 250, H - 112 + sr); g.stroke(); } }
+      if (rh > 0) { if (!bpic(g, 'simhika', 365, H - 26 + (1 - rh) * 90, 90 + Math.sin(t * 3) * 3)) { g.fillStyle = '#3a2a4a'; g.beginPath(); g.arc(365, H - 60, 24, 0, TAU); g.fill(); } }
+      waves(g, t + .5, H - 30, '#2d5560', 5);
       g.save(); g.translate(x, y); g.rotate(-.6 + k * .9); puppet(g, { x: 0, y: 34, s: .85, tail: true, arm: -2.6, walk: 2, pose: 'vol' }); g.restore();
-      const sr = Math.sin(t * 1.5) * 6;                                                              // Surasa, mother of serpents, rising from the waves
-      g.strokeStyle = '#2a4a2a'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(232, H - 36); g.bezierCurveTo(226, H - 80, 262, H - 86 + sr, 250, H - 112 + sr); g.stroke();
-      g.fillStyle = '#2a4a2a'; g.beginPath(); g.ellipse(254, H - 116 + sr, 13, 8, -.3, 0, TAU); g.fill();
-      g.fillStyle = '#7a1c12'; g.beginPath(); g.moveTo(262, H - 118 + sr); g.lineTo(280, H - 124 + sr + Math.sin(t * 6) * 4); g.lineTo(264, H - 112 + sr); g.fill();
-      g.fillStyle = '#f0c24a'; g.beginPath(); g.arc(252, H - 120 + sr, 1.8, 0, TAU); g.fill();
-      bubble(g, '100 yojanas !', 380, 34); },
+      bubble(g, k < .38 ? 'Mainaka : repose-toi !' : k < .68 ? 'Surasa : entre dans ma gueule !' : 'Simhika attrape son ombre…', 300, 34); },
     18(g, t) { sky(g, ...NIGHT); ground(g, '#1e130a'); trunk(g, 91, H - 18, H - 64, '#1a2a14'); foliage(g, 90, 50, 54, t, '#1a2a14');
       puppet(g, { x: 120, y: H - 18, female: true, arm: 1.6 }); puppet(g, { x: 230, y: H - 18, face: -1, s: .7, tail: true, arm: 3.4, pose: 'genou' });
       const r = 3 + Math.sin(t * 4); g.strokeStyle = '#f5d36a'; g.lineWidth = 2; g.beginPath(); g.arc(196, H - 66, r + 3, 0, TAU); g.stroke();
@@ -248,7 +251,7 @@
         g.fillStyle = 'rgba(240,215,160,.55)'; g.font = 'bold 5px serif'; g.textAlign = 'center'; g.fillText('राम', x, y + 2); }
       const end = 8 + (built - 1) * 20;
       for (let m = 0; m < 5; m++) { const mx = 30 + m * ((end - 40) / 4), ph = t * 4 + m * 1.3;  // a chain of monkeys passes the rocks along
-        puppet(g, { x: mx, y: H - 46, s: .45, tail: true, face: 1, arm: -1.2 + Math.sin(ph) * .9, walk: 0 }); }
+        if (!bpic(g, 'vanara', mx, H - 44, 46, m % 2, Math.sin(ph) * .08)) puppet(g, { x: mx, y: H - 46, s: .45, tail: true, face: 1, arm: -1.2 + Math.sin(ph) * .9, walk: 0 }); }
       const k = (t * 1.1) % 1, rx = 30 + k * (end - 10), ry = H - 92 - Math.sin(k * Math.PI) * 26;  // the rock in flight from hand to hand
       if (k < .92) { g.fillStyle = '#7b6646'; g.beginPath(); g.arc(rx, ry, 6, 0, TAU); g.fill(); }
       else { word(g, 'PLOUF', end + 14, H - 64, 0, '#2d5560'); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.2; for (let r = 0; r < 2; r++) { g.beginPath(); g.ellipse(end + 18, H - 40, 6 + r * 6 + (k - .92) * 80, 2 + r * 2, 0, 0, TAU); g.stroke(); } }
@@ -257,6 +260,8 @@
       g.beginPath(); g.moveTo(sq + 6, H - 50); g.quadraticCurveTo(sq - 2, H - 60, sq + 4, H - 62); g.lineWidth = 2.5; g.strokeStyle = '#6a4424'; g.stroke();
       bubble(g, 'Un pont en cinq jours !', 330, 30); },
     23(g, t) { sky(g, '#4b2a20', '#d7783c'); ground(g, '#1e110a');
+      for (let i = 0; i < 14; i++) { const row = i % 3, bx = 130 + (i * 23) % 170, sw = ((t * 26 + i * 37) % 60) - 30;   // the army of monkeys and bears charges
+        const hh = 60 - row * 7; bpic(g, i % 5 === 4 ? 'jambavan' : 'vanara', bx + sw * .5, H - 12 - row * 9, hh + (i % 5 === 4 ? 6 : 0), false, Math.sin(t * 8 + i) * .05); }
       const k = (t % 3.2) / 3.2; ravana(g, 360, H - 18, 1.05, t, 3.8);
       puppet(g, { x: 90, y: H - 18, bow: true, arm: -.25, draw: k < .5 ? k * 2 : 0, crown: true });
       if (k > .5 && k < .88) { const ax = 120 + (k - .5) / .38 * 230; arrow(g, ax, H - 84, '#f0c24a'); fire(g, ax + 6, H - 80, t, 6, .5); } impact(g, 358, H - 84, (k - .88) / .12);
@@ -321,7 +326,7 @@
     if (B.won) { word(g, 'VICTOIRE !', W / 2, 80, Math.min((now - B.won) / 1000, 1.2), '#f0c24a'); if (!B.petals) { B.petals = 1; const c = document.getElementById('thcap'); if (c) c.textContent = matchMedia('(pointer: coarse)').matches ? L('Ravana est vaincu ! Touchez pour rejouer', 'Ravana is defeated! Tap to play again') : L('Ravana est vaincu ! Clic ou R : rejouer · Échap : fermer', 'Ravana is defeated! Click or R: play again · Esc: close'); document.getElementById('theatre').classList.add('won'); if (window.petals) petals(); if (window.MUSIC) MUSIC.sfx('win'); } }
     else B.petals = 0;
   };
-  window.SCENES = S; window.SK = { pic, feather, arrow, impact, foliage, trunk, puppet, sky, ground, waves, bird, word, bubble, fire, ravana, chariot, deer, limb, sun, HERO, noTags: () => { tagN = 99; tagT = 9; tagI = 0; } };
+  window.SCENES = S; window.SK = { bpic, pic, feather, arrow, impact, foliage, trunk, puppet, sky, ground, waves, bird, word, bubble, fire, ravana, chariot, deer, limb, sun, HERO, noTags: () => { tagN = 99; tagT = 9; tagI = 0; } };
   let raf = null, GR = null;
   function finish(g, t) {
     const hz = g.createLinearGradient(0, H - 70, 0, H); hz.addColorStop(0, 'rgba(240,220,180,0)'); hz.addColorStop(1, 'rgba(240,220,180,.22)'); g.fillStyle = hz; g.fillRect(0, H - 70, W, 70);
