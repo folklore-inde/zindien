@@ -191,7 +191,7 @@
       puppet(g, { x: 300, y: H - 18, bow: true, arm: 1.0 }); puppet(g, { x: 230, y: H - 18, face: 1, kneel: true, arm: -.3 });
       const k = Math.min(1, (t % 4) / 2); g.fillStyle = '#c4902f'; g.fillRect(262 - k * 20, H - 24 - (1 - k) * 4, 16, 6); g.fillRect(282 - k * 20, H - 24 - (1 - k) * 4, 16, 6);
       bubble(g, 'Reviens régner, mon frère !', 190, 46); },
-    10(g, t) { sky(g, ...DAY); ground(g); bpic(g, 'banyan', 245, H - 16, 150);
+    10(g, t) { sky(g, ...DAY); ground(g); bpic(g, 'banyan', 425, H - 16, 140);
       const k = (t % 2.4) / 2.4, lunge = Math.min(1, k * 3);
       puppet(g, { x: 150 + lunge * 60, y: H - 18, face: 1, female: true, arm: -.6 + lunge * .4, walk: t * 4 });
       puppet(g, { x: 320, y: H - 18, face: -1, sword: true, arm: k > .3 ? 2.2 - (k - .3) * 4 : 3.8 });
