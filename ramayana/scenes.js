@@ -57,7 +57,7 @@
     g.translate(0, -bob - br); g.rotate(Math.sin(w) * .035 * f); g.scale(f, 1);
     g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -wd / 2, -h, wd, h); g.restore(); return true;
   }
-  const BI = {}; ['vanara', 'jambavan', 'surasa', 'mainaka', 'simhika'].forEach(k => { const i = new Image(); i.src = 'bestiaire/' + k + '.webp'; BI[k] = i; });
+  const BI = {}; ['vanara', 'jambavan', 'surasa', 'mainaka', 'simhika', 'golden-deer', 'jatayu', 'elephant', 'banyan', 'ashoka'].forEach(k => { const i = new Image(); i.src = 'bestiaire/' + k + '.webp'; BI[k] = i; });
   function bpic(g, key, x, y, h, flip, rot, al) { const im = BI[key]; if (!im || !im.complete || !im.naturalWidth) return false; const w = im.naturalWidth / im.naturalHeight * h; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(flip ? -1 : 1, 1); if (al != null) g.globalAlpha = al; g.shadowColor = 'rgba(20,8,2,.8)'; g.shadowBlur = 2; g.drawImage(im, -w / 2, -h, w, h); g.restore(); return true; }
   function pic(g, key, x, y, h, flip, rot) { const im = IM[key]; if (!im || !im.complete || !im.naturalWidth) return false; const w = im.naturalWidth / im.naturalHeight * h; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.scale(flip ? -1 : 1, 1); g.shadowColor = 'rgba(20,8,2,.9)'; g.shadowBlur = 2; g.drawImage(im, -w / 2, -h, w, h); g.restore(); return true; }
   function puppet(g, p) {
@@ -191,7 +191,7 @@
       puppet(g, { x: 300, y: H - 18, bow: true, arm: 1.0 }); puppet(g, { x: 230, y: H - 18, face: 1, kneel: true, arm: -.3 });
       const k = Math.min(1, (t % 4) / 2); g.fillStyle = '#c4902f'; g.fillRect(262 - k * 20, H - 24 - (1 - k) * 4, 16, 6); g.fillRect(282 - k * 20, H - 24 - (1 - k) * 4, 16, 6);
       bubble(g, 'Reviens régner, mon frère !', 190, 46); },
-    10(g, t) { sky(g, ...DAY); ground(g);
+    10(g, t) { sky(g, ...DAY); ground(g); bpic(g, 'banyan', 245, H - 16, 150);
       const k = (t % 2.4) / 2.4, lunge = Math.min(1, k * 3);
       puppet(g, { x: 150 + lunge * 60, y: H - 18, face: 1, female: true, arm: -.6 + lunge * .4, walk: t * 4 });
       puppet(g, { x: 320, y: H - 18, face: -1, sword: true, arm: k > .3 ? 2.2 - (k - .3) * 4 : 3.8 });
@@ -202,14 +202,14 @@
       g.fillStyle = '#5a3a1c'; g.beginPath(); g.moveTo(378, H - 60); g.lineTo(420, H - 92); g.lineTo(466, H - 60); g.fill();
       puppet(g, { x: 372, y: H - 18, s: .8, face: -1, female: true, arm: 1.6 + Math.sin(t * 3) * .15 });
       const gl = g.createRadialGradient(ddx, H - 50, 4, ddx, H - 50, 60); gl.addColorStop(0, 'rgba(255,214,110,.55)'); gl.addColorStop(1, 'rgba(255,214,110,0)'); g.fillStyle = gl; g.fillRect(ddx - 60, H - 110, 120, 120);
-      g.save(); g.translate(ddx, H - 18); g.scale(1.35, 1.35); deer(g, 0, 0, t, '#e8b43a'); g.restore();
+      if (!bpic(g, 'golden-deer', ddx, H - 16 - Math.abs(Math.sin(t * 6)) * 3, 70, Math.cos(t * 1.2) < 0)) { g.save(); g.translate(ddx, H - 18); g.scale(1.35, 1.35); deer(g, 0, 0, t, '#e8b43a'); g.restore(); }
       for (let i = 0; i < 6; i++) { const a = t * 2 + i; g.fillStyle = `rgba(255,240,170,${.5 + .5 * Math.sin(a * 3)})`; g.fillRect(ddx + Math.cos(a) * 30, H - 60 + Math.sin(a * 1.3) * 20, 2, 2); }   // sparkles
       puppet(g, { x: 80, y: H - 18, bow: true, arm: -.15, draw: k < .5 ? k * 2 : 0 });
       const dx = ddx; if (k > .5 && k < .85) arrow(g, 110 + (k - .5) / .35 * (dx - 110), H - 80); impact(g, dx, H - 48, (k - .85) / .15);
       if (k > .85) bubble(g, '« Ô Lakshmana ! »', 340, 36); },
     12(g, t) { sky(g, ...NIGHT); const cx = 300 + Math.sin(t) * 20; chariot(g, cx, 142, 1);
       ravana(g, cx + 20, 134, .42, t, 3.3); puppet(g, { x: cx - 22, y: 134, s: .4, female: true, arm: 2.4, pose: 'portee' });
-      bird(g, 140 + Math.sin(t * 1.4) * 60, 70 + Math.cos(t * 2) * 18, t, 1);
+      { const bx = 140 + Math.sin(t * 1.4) * 60, by = 70 + Math.cos(t * 2) * 18; if (!bpic(g, 'jatayu', bx, by + 30, 62, true, Math.sin(t * 2) * .12)) bird(g, bx, by, t, 1); }
       for (let i = 0; i < 5; i++) { const k = (t * .45 + i / 5) % 1; g.globalAlpha = 1 - k * .7; feather(g, 165 + i * 34 + Math.sin(t * 3 + i) * 12, 85 + k * 125, Math.sin(t * 2.4 + i) * .9, .9); g.globalAlpha = 1; }
       word(g, 'KRAAA !', 150, 40, t, '#f0c24a'); },
     15(g, t) { sky(g, ...DUSK); ground(g); trunk(g, 61, H - 18, H - 70, '#2f1a0b'); foliage(g, 60, 52, 46, t, '#2f1a0b');
@@ -233,7 +233,7 @@
       waves(g, t + .5, H - 30, '#2d5560', 5);
       g.save(); g.translate(x, y); g.rotate(-.6 + k * .9); puppet(g, { x: 0, y: 34, s: .85, tail: true, arm: -2.6, walk: 2, pose: 'vol' }); g.restore();
       bubble(g, k < .38 ? 'Mainaka : repose-toi !' : k < .68 ? 'Surasa : entre dans ma gueule !' : 'Simhika attrape son ombre…', 300, 34); },
-    18(g, t) { sky(g, ...NIGHT); ground(g, '#1e130a'); trunk(g, 91, H - 18, H - 64, '#1a2a14'); foliage(g, 90, 50, 54, t, '#1a2a14');
+    18(g, t) { sky(g, ...NIGHT); ground(g, '#1e130a'); if (!bpic(g, 'ashoka', 90, H - 16, 176)) { trunk(g, 91, H - 18, H - 64, '#1a2a14'); foliage(g, 90, 50, 54, t, '#1a2a14'); }
       puppet(g, { x: 120, y: H - 18, female: true, arm: 1.6 }); puppet(g, { x: 230, y: H - 18, face: -1, s: .7, tail: true, arm: 3.4, pose: 'genou' });
       const r = 3 + Math.sin(t * 4); g.strokeStyle = '#f5d36a'; g.lineWidth = 2; g.beginPath(); g.arc(196, H - 66, r + 3, 0, TAU); g.stroke();
       bubble(g, "L'anneau de Rama…", 220, 40); },
@@ -262,6 +262,7 @@
     23(g, t) { sky(g, '#4b2a20', '#d7783c'); ground(g, '#1e110a');
       for (let i = 0; i < 14; i++) { const row = i % 3, bx = 130 + (i * 23) % 170, sw = ((t * 26 + i * 37) % 60) - 30;   // the army of monkeys and bears charges
         const hh = 60 - row * 7; bpic(g, i % 5 === 4 ? 'jambavan' : 'vanara', bx + sw * .5, H - 12 - row * 9, hh + (i % 5 === 4 ? 6 : 0), false, Math.sin(t * 8 + i) * .05); }
+      bpic(g, 'elephant', 300, H - 34, 62, true, Math.sin(t * 3) * .02); bpic(g, 'elephant', 435, H - 12, 88, true, Math.sin(t * 3 + 1) * .02);   // Ravana's war elephants
       const k = (t % 3.2) / 3.2; ravana(g, 360, H - 18, 1.05, t, 3.8);
       puppet(g, { x: 90, y: H - 18, bow: true, arm: -.25, draw: k < .5 ? k * 2 : 0, crown: true });
       if (k > .5 && k < .88) { const ax = 120 + (k - .5) / .38 * 230; arrow(g, ax, H - 84, '#f0c24a'); fire(g, ax + 6, H - 80, t, 6, .5); } impact(g, 358, H - 84, (k - .88) / .12);
@@ -392,8 +393,8 @@ Object.assign(window.SCENES, (() => { const K = window.SK, H = 220, W = 480;
       if (k > .5 && k < .85) K.arrow(g, 100 + (k - .5) / .35 * 210, H - 84); K.impact(g, 318, H - 90, (k - .85) / .15); K.word(g, 'GRAOU !', 330, 50, t); },
     16(g, t) { K.sky(g, '#cfe0dc', '#9fb9a8'); K.waves(g, t, H - 40, '#3c6b70', 5); g.fillStyle = '#3a2a18'; g.beginPath(); g.moveTo(0, H - 18); g.lineTo(0, 84); g.bezierCurveTo(40, 70, 100, 92, 150, 108); g.bezierCurveTo(176, 118, 186, 150, 206, H - 18); g.fill();
       for (let i = 0; i < 4; i++) K.foliage(g, 14 + i * 26, 76 + i * 4, 11, t, '#2f2412');
-      const grow = Math.min(1, (t % 5) / 3); K.bird(g, 110, 92 - grow * 10, t * grow, .55 + grow * .25);
-      for (let i = 0; i < 4; i++) K.puppet(g, { x: 230 + i * 50, y: H - 30, s: .6, tail: true, arm: -.5 - i * .2, walk: t * 2 + i });
+      const grow = Math.min(1, (t % 5) / 3); if (!K.bpic(g, 'jatayu', 110, 108 - grow * 10, 44 + grow * 30, true, Math.sin(t * 3) * .05)) K.bird(g, 110, 92 - grow * 10, t * grow, .55 + grow * .25);
+      for (let i = 0; i < 4; i++) if (!K.bpic(g, i === 3 ? 'jambavan' : 'vanara', 230 + i * 50, H - 26 + Math.abs(Math.sin(t * 2 + i)) * -2, 52, false)) K.puppet(g, { x: 230 + i * 50, y: H - 30, s: .6, tail: true, arm: -.5 - i * .2, walk: t * 2 + i });
       K.bubble(g, '« Sita est à Lanka ! »', 330, 34); },
     20(g, t) { K.sky(g, '#d6c7a2', '#9a8b68'); K.waves(g, t, H - 40, '#466c72', 4); K.ground(g, '#3a2614');
       const k = Math.min(1, (t % 5) / 2.5); K.puppet(g, { x: 420 - k * 170, y: H - 18, face: -1, crown: true, kneel: k >= 1, arm: 3.4, walk: t * 5 });
